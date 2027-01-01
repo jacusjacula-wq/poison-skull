@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Poison Skull • Story Mode | v11.25</title>
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Poison Skull • Story Mode | v11.25 • ACID SKULL PREVIEW</title>
 <style>
 :root{--gold:#ffcd39;--ink:#131826;--white:#fff8e9}*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}body{font-family:Arial,Helvetica,sans-serif;background:#23263a;color:var(--white);margin:0;overflow:hidden;touch-action:none}canvas{display:block;width:100vw;height:100dvh;outline:none;background:#23263a}button{cursor:pointer;background:var(--ink);color:var(--white);border:0;font:inherit;pointer-events:auto;display:flex;justify-content:center;align-items:center}button:hover,button:focus-visible{color:var(--gold);outline:2px solid var(--gold)}button:active{transform:scale(.94)}
 #hud,#menu,#loading{position:fixed;inset:0;pointer-events:none}#hud{margin:clamp(14px,3.7vh,42px) clamp(14px,3.2vw,64px)}
@@ -274,7 +274,7 @@ body.motionOff .impact-word{display:none}
 @media(max-width:540px){#front9{align-items:flex-end;background:linear-gradient(0deg,#0a132b 0%,#121a2ded 24%,transparent 77%)}#front9 section{margin:auto 0 2vh}#front9 h1{font-size:15vw}#front9 button{font-size:11px;padding:9px}#front9 nav{gap:5px}#front9 p{margin:2vh 0}}
 @media(max-height:430px){#front9 button{padding:9px 13px;font-size:11px}#front9 nav{gap:6px}}
 </style>
-<div id=front9 hidden><section><small>FASYNTRA　 /　 MERRYBURGH　 /　 11.25</small><h1>POISON<br><em>SKULL</em></h1><p>MERRYBURGH</p><nav><button id=enter9>ENTER CITY ▶</button><button id=startV>STORY MODE</button><button id=patrol9>PATROL</button><button id=settings9>OPTIONS</button></nav><label><input type=checkbox id=skip9>Go straight to the city next time</label></section></div>
+<div id=front9 hidden><section><small>FASYNTRA　 /　 MERRYBURGH　 /　 11.25 • ACID SKULL PREVIEW</small><h1>POISON<br><em>SKULL</em></h1><p>MERRYBURGH</p><nav><button id=enter9>ENTER CITY ▶</button><button id=startV>STORY MODE</button><button id=patrol9>PATROL</button><button id=settings9>OPTIONS</button></nav><label><input type=checkbox id=skip9>Go straight to the city next time</label></section></div>
 <div id=lens9 hidden><output id=lensTip>Drag to orbit  •  Use + / − to zoom</output><nav><button id=zoomout9>−</button><button id=zoomin9>+</button><button id=filter9>NATURAL</button><button id=snap9>SAVE PHOTO</button><button id=lensBack9>BACK</button></nav></div>
 <div id=ops hidden><div id=office><header><div><small>FASYNTRA  /  MERRYBURGH</small><h2>PATROL DESK</h2></div><button id=back8 hidden>BACK</button><button id=close9>BACK TO CITY ×</button></header><div id=profile9></div><nav id=tabs9></nav><div id=files9></div></div></div>
 <style>
@@ -343,7 +343,7 @@ body.psInput #padLegend{display:block}#padLegend b{color:#ffcf41}
  <aside>
   <small>FASYNTRA　/　MODEL GALLERY</small>
   <div id="cast96">
-   <button>Poison Skull</button><button>Voltaic</button><button>Prototype Enforcer</button><button>Cryon</button><button>Absurdal Zero</button><button>Steel Badger</button><button>Mag Monarch</button><button hidden>Mag Monarch II</button><button>Phantom</button>
+   <button>Poison Skull</button><button>Voltaic</button><button>Prototype Enforcer</button><button>Cryon</button><button>Absurdal Zero</button><button>Steel Badger</button><button>Mag Monarch</button><button hidden>Mag Monarch II</button><button>Phantom</button><button>Acid Skull</button><button>Young Bryan</button><button>Young Bryce</button>
   </div>
   <p id="hint96">Drag to rotate and pan vertically. Scroll to zoom.</p>
  </aside>
@@ -359,6 +359,15 @@ body.psInput #padLegend{display:block}#padLegend b{color:#ffcf41}
 <style>
 #hub7 #nav7{grid-template-columns:repeat(6,minmax(0,1fr))}
 #gallery96[hidden]{display:none!important}
+@media(orientation:landscape){
+ #gallery96 aside{max-height:calc(100dvh - var(--bar) - 55px);display:flex;flex-direction:column}
+ #gallery96 aside #cast96{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y;min-height:0}
+ #gallery96 aside #cast96 button{touch-action:pan-y}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #gallery96 #hint96{display:none}
+ #gallery96 #tools96{max-height:calc(100dvh - 98px);overflow-y:auto}
+}
 #gallery96{display:grid;grid-template-columns:26% 1fr 19%;align-items:center;background:linear-gradient(110deg,#1b2c46,#121d30 35%,#121d30 75%,#19263d);text-align:left;border-left:4px solid var(--accent);position:relative}
 #gallery96 aside,#tools96{padding:0 clamp(7px,1.5vw,24px);min-width:0}
 #gallery96 small,#zoom96,#num96{font:bold clamp(10px,1vw,14px) monospace;letter-spacing:.09em;color:#ffcf54}
@@ -693,7 +702,7 @@ body.motionOff button{transition:none!important}
 <path fill="#ffc431" stroke="#141725" stroke-width="4" d="M50 8Q83 8 82 40L78 53Q81 61 71 63L66 80 55 88H43L33 80 29 63Q17 61 22 52L18 40Q17 9 50 8Z"/>
 <path fill="#ffe671" d="M23 36Q26 12 50 12L68 18Q38 15 34 35Z"/><path fill="#15151c" d="M25 39L46 48Q44 61 30 54Q24 51 25 39M75 39L54 48Q56 61 70 54Q76 51 75 39M50 52L44 63L50 61L56 63Z"/>
 <path fill=none stroke="#191420" stroke-width="2.2" d="M29 59L36 70Q50 75 64 70L71 59M37 66V74M42 67V76M47 68V77M53 68V77M58 67V76M63 66V74M30 33L47 43M70 33L53 43"/></svg>
-<div class=eyebrow>FASYNTRA　 /　 MERRYBURGH　 /　 11.25</div>
+<div class=eyebrow>FASYNTRA　 /　 MERRYBURGH　 /　 11.25 • ACID SKULL PREVIEW</div>
 <h1>POISON SKULL</h1>
 <p id=progress>If Standard 3D fails, choose a software resolution below, then select Compatibility. Higher resolutions may run slower.</p>
 <div id=launch73><button id=cpu73>COMPATIBILITY</button><button id=gpu73>STANDARD 3D</button><button id=res92>Software resolution · Original</button></div>
@@ -4892,7 +4901,13 @@ function software(canvas,portrait=false){let motionCopy;
     const f=(Math.abs((x+.45*pos.getZ(a/3))*12%1)>.5?1:.65)*(y*12%1>.5?1:.7);
     color=pack(64*f*light,104*f*light,160*f*light)
    }
-   if(o.material.uniforms.stress22?.value>0&&pos.getZ(a/3)>.02){
+   const stress26=o.material.uniforms.stress22?.value,type26=o.material.uniforms.heroType.value;
+   if(stress26&&[1,3,5].includes(type26)){
+    const xx=pos.getX(a/3),yy=pos.getY(a/3),zz=pos.getZ(a/3);
+    if(type26===5&&yy<.15+stress26*(.125+.082*Math.sin(xx*71)+.043*Math.sin(xx*159)))continue;
+    if(Math.sin(52*xx+21*yy+4*Math.sin(18*zz))+Math.sin(73*yy+15*zz)>1.98-.37*stress26)color=pack(85,71,54)
+   }
+   if(type26===2&&stress26>0&&pos.getZ(a/3)>.02){
     const x=Math.abs(pos.getX(a/3)),y=pos.getY(a/3),stress=o.material.uniforms.stress22.value;
     if(x>.073-.095*stress&&Math.abs(y-1.89-.66*x+.006*Math.sin(238*x))<.0035)color=pack(49,18,8)
    }
@@ -4949,7 +4964,8 @@ function software(canvas,portrait=false){let motionCopy;
     buf[i]=0xff000000|((a&0xfefefe)>>1)+((m&0xfcfcfc)>>2)+((n&0xfcfcfc)>>2)
    }
   }
-  extras();if(Nn.userData.king25?.visible)for(const child of Nn.userData.king25.children)phantomTriangles20(child);for(let mesh of meshes)actor(mesh);
+  extras();if(Nn.userData.king25?.visible)for(const child of Nn.userData.king25.children)phantomTriangles20(child);for(const family of Nn.userData.family26||[])if(family?.visible)for(const child of family.children)phantomTriangles20(child);
+  if(Xo.visible)for(let mesh of meshes)actor(mesh);
   ctx.putImageData(img,0,0);
   if(climate&& !shopInside){
    ctx.fillStyle='rgba(4,14,45,'+(.65*climate.value.x)+')';ctx.fillRect(0,0,W,H);
@@ -5405,7 +5421,9 @@ function He(i,e,t,n,s,r,o,a=0,c=0,l=0){if(a>=1&&a<3.5&&!c&&!l&&n>=5.5&&r>=5.5&&n
  }
  disc(18,'#312d28');disc(10,'#bc8145');return tex
 }
-var Ly=Py(),Ti=-16,Ei=-35;He(Ti,-15,Ei,8,56,8,8476248,1);for(let i=0;i<4;i++){let e=nn*i/2;He(Ti+3.84*Et(e)+3.84*Mt(e),-13,Ei+3.84*Mt(e)-3.84*Et(e),.72,53,.72,11174e3);let t=Kn(new ki(5.75,5.75),new zt({map:Ly,transparent:!0}),Ti+4.16*Mt(e),9.1,Ei+4.16*Et(e));t.rotation.y=e}He(Ti,9,Ei,8.26,7,8.26,4666954);for(let i of[4.8,5.5,12.5,13.5])He(Ti,i,Ei,9,.43,9,9857112);for(let i=0;i<5;i++)He(Ti,14+.75*i,Ei,8.3-.91*i,.85,8.3-.91*i,0x345453);Kn(new fo(3.1,8,4),qc(0x385951),Ti,20,Ei).rotation.y=nn/4;He(Ti,24,Ei,.23,4,.23,4338498);He(Ti,26,Ei,.35,.35,.35,16734034,-1);He(0,-26,0,2182.41,2,2182.41,6917028);var Mp=-24.8,Cu=140,Dy=244*Math.sqrt(20),Vo=[];function Mn(i,e,t,n,s,r=-80,o="building"){let a={x:i,z:e,w:t/2,d:n/2,h:s,lo:r,tag:o};return Vo.push(a),a}var BS=Mn(0,0,48,48,0,-80,"home");He(0,-12.51,0,47.96,24.98,47.96,4543339,2);for(let i of[-23,-15,-7,-.36])He(0,i,0,48.04,.54,48.04,vi);for(let s of [-1,1]){
+// Retain the tower's original vertices for replay, reconstruction and old saves.
+const towerStart26=Jc.length/3,towerDetails26=[];
+var Ly=Py(),Ti=-16,Ei=-35;He(Ti,-15,Ei,8,56,8,8476248,1);for(let i=0;i<4;i++){let e=nn*i/2;He(Ti+3.84*Et(e)+3.84*Mt(e),-13,Ei+3.84*Mt(e)-3.84*Et(e),.72,53,.72,11174e3);let t=Kn(new ki(5.75,5.75),new zt({map:Ly,transparent:!0}),Ti+4.16*Mt(e),9.1,Ei+4.16*Et(e));t.rotation.y=e;towerDetails26.push(t)}He(Ti,9,Ei,8.26,7,8.26,4666954);for(let i of[4.8,5.5,12.5,13.5])He(Ti,i,Ei,9,.43,9,9857112);for(let i=0;i<5;i++)He(Ti,14+.75*i,Ei,8.3-.91*i,.85,8.3-.91*i,0x345453);const towerCap26=Kn(new fo(3.1,8,4),qc(0x385951),Ti,20,Ei);towerCap26.rotation.y=nn/4;towerDetails26.push(towerCap26);He(Ti,24,Ei,.23,4,.23,4338498);He(Ti,26,Ei,.35,.35,.35,16734034,-1);const towerEnd26=Jc.length/3;He(0,-26,0,2182.41,2,2182.41,6917028);var Mp=-24.8,Cu=140,Dy=244*Math.sqrt(20),Vo=[];function Mn(i,e,t,n,s,r=-80,o="building"){let a={x:i,z:e,w:t/2,d:n/2,h:s,lo:r,tag:o};return Vo.push(a),a}var BS=Mn(0,0,48,48,0,-80,"home");He(0,-12.51,0,47.96,24.98,47.96,4543339,2);for(let i of[-23,-15,-7,-.36])He(0,i,0,48.04,.54,48.04,vi);for(let s of [-1,1]){
  for(let u of [-1,1]){
   He(Ti+4*s,-5,Ei+4*u,.81,37.6,.81,0xcdab77);
   He(Ti+4*s,14.3,Ei+4*u,1.04,1.22,1.04,0x385759);
@@ -5430,7 +5448,26 @@ var Ly=Py(),Ti=-16,Ei=-35;He(Ti,-15,Ei,8,56,8,8476248,1);for(let i=0;i<4;i++){le
  }
 }
 He(Ti,-24.79,Ei,22,.04,16.5,0xb9a993);
-Mn(Ti,Ei,8.8,8.8,16.8);Mn(Ti,Ei,4.65,4.65,21,16.6);Mn(Ti,Ei,1.75,1.75,24,20.8);Mn(Ti,Ei,.46,.46,26.3,23.8);const archZ=-52,archEnd=98,archStart=30;
+Mn(Ti,Ei,8.8,8.8,16.8);Mn(Ti,Ei,4.65,4.65,21,16.6);Mn(Ti,Ei,1.75,1.75,24,20.8);Mn(Ti,Ei,.46,.46,26.3,23.8);
+const towerBounds26=Vo.slice(-4).map(b=>[b,b.h,b.lo]);
+let towerData26=null,towerDown26=false;
+function tower26(down){
+ if(!spanAttr18||towerDown26===down)return;
+ towerDown26=down;
+ if(!towerData26){
+  towerData26=[];
+  for(let j=towerStart26;j<towerEnd26;j++)towerData26.push([j,spanAttr18.getY(j)]);
+  for(let j=towerEnd26;j<spanAttr18.count;j++){
+   if(Math.abs(spanAttr18.getX(j)-Ti)<4.9&&Math.abs(spanAttr18.getZ(j)-Ei)<4.9) towerData26.push([j,spanAttr18.getY(j)])
+  }
+ }
+ const height=y=>down&&y>Mp?Mp+(y-Mp)*.114:y;
+ for(let [j,y] of towerData26)spanAttr18.setY(j,height(y));
+ for(let [b,h,lo] of towerBounds26){b.h=height(h);b.lo=height(lo)}
+ for(let obj of towerDetails26)obj.visible=!down;
+ spanAttr18.needsUpdate=true
+}
+const archZ=-52,archEnd=98,archStart=30;
 function bridgeY(x){
  const t=dt(Math.abs(x)-archStart,0,68);
  const ramp=t<8?t*t/16:t>60?60-(68-t)*(68-t)/16:t-4;
@@ -5714,6 +5751,11 @@ function zy(i,e,heroType){return new en({uniforms:{...finishFX.env,aegis106:comb
    }
    rough=.95;m=0.;oc=1.;grain*=.23;
   }
+  if(stress22>.12&&heroType==5.&&pos.y<.15+stress22*(.125+.082*sin(pos.x*71.)+.043*sin(pos.x*159.)))discard;
+  if(stress22>.12&&(heroType==1.||heroType==3.||heroType==5.)){
+   float scrape=sin(52.*pos.x+21.*pos.y+4.*sin(18.*pos.z))+sin(73.*pos.y+15.*pos.z);
+   albedo=mix(albedo,vec3(.12,.095,.07),smoothstep(1.92-stress22*.51,2.,scrape)*.86);
+  }
   if(heroType==2.&&stress22>0.&&pos.z>.018){
    float dx=abs(pos.x), yy=pos.y+step(pos.x,0.)*.018;
    float branch=yy-1.889-.66*dx+.006*sin(dx*238.)+.003*sin(dx*508.);
@@ -5914,11 +5956,20 @@ const wardrobe84=(()=>{
    p.needsUpdate=true;mesh.geometry.computeVertexNormals()
   }
  }
- return {pyjamas22,animate121,source,bind,label,equip,sync,get skin(){return skin},get suitId(){return skin||(vigorous?10:super85?11:0)}}
+ let worn26=0;
+ function wear26(level){
+  if(sleeping22||(!level&&!worn26))return;
+  worn26=level;
+  for(const p of parts)if(p.player22&&[1,2,3,5].includes(p.type)){
+   p.mesh.material.uniforms.stress22.value=level*.125
+  }
+ }
+ return {wear26,pyjamas22,animate121,source,bind,label,equip,sync,get skin(){return skin},get suitId(){return skin||(vigorous?10:super85?11:0)}}
 })();
+const murkySource26=new Map();
 function Vy(i){if(halt73)return;wardrobe84.sync();status73('Preparing the first frame');let e=i.scene;Xo.add(e);let t={};e.traverse(n=>{if(n.isSkinnedMesh){n.frustumCulled=!1;let s=n.material,name=n.name;
  const type=s.name==='suit'?1:s.name==='bone'?2:/^(Boot|Toe|Ankle)/.test(name)?3:/^Sockets/.test(name)?4:/^Cape/.test(name)?5:0;
- refineHero(n,type);wardrobe84.bind(n,s,type,true);
+ refineHero(n,type);murkySource26.set(name,n.geometry);wardrobe84.bind(n,s,type,true);
  if(type===5)mantleStep=simulateMantle(n)}}),mu=new To(e);for(let n of i.animations){let s=mu.clipAction(n);s.play(),s.paused=!0,s.weight=0,gu[n.name]=s}combat.init(e),visualStage.init(e),qo=!0,ol(),cityExpansion.update(),zp(.03),Kc.render(Nn,at),studio.title(true),done73(),Qc=performance.now(),requestAnimationFrame(kp)}var Ar={},sl=0,rl=0,Yc=!1,Xi=0,Mi=!1,Pt,Sn=!0,Gi=null,mt=0,Si=.152,jc=4.6,Bo=nn,Zn=new wu,Nt=0,Ut=0,Zt=!1,Fs=0,Ht=0,bn=0,Ho=0,yi=0,_i=0,Qc=0,Yn=0,an=0,bi=2,el="Leap",Zi=!1,le=Xo.position;function ol(){if(ride18)break18(false);airMotion.reset();combat.reset();Yn=an=Fs=Ns=Oo=0,vu=0,Zi=!1,bi=2,le.set(0,0,16),Bo=.51,mt=0,Si=.152,jc=4.6,Zn.set(0,0,0),Nt=Ut=Xi=yi=Ho=Ht=_i=0,Zt=!1,Xo.rotation.y=Bo,nl(!1),Rp()}function Rp(){if(ride18){cam18();return}const orbitYaw117=mt+(orbit117||0);let i=jc*(at.aspect<.85?1.13:1),e=le.y+1.025;i*=combat.patrol.zoom();at.position.set(le.x+Mt(orbitYaw117)*i*Et(Si),Vt(Ht+1.12,e+i*Mt(Si)),le.z+Et(orbitYaw117)*i*Et(Si)),wi()&&(Ve(at.position.x)>23.3||Ve(at.position.z)>23.3)&&(at.position.y=Vt(at.position.y,2));for(let t of wp){let n=dt(((t.x-le.x)*Mt(orbitYaw117)+(t.z-le.z)*Et(orbitYaw117))/(i*Et(Si)),0,1);Ve(t.x-ko(le.x,at.position.x,n))<t.w+.35&&Ve(t.z-ko(le.z,at.position.z,n))<t.d+.35&&(at.position.y=Vt(at.position.y,2.22))}for(const h of shopDefs){
  const q=(le.z-h.z)*h.face,dx=le.x-h.x;
  if(Math.abs(dx)>15.5||Math.abs(q)>14||le.y>=Mp+6.6)continue;
@@ -6685,7 +6736,7 @@ function jy(i){if(combat.lifting111||combat.special106.active)return;
    return
   }
  }
- let originalHeading=Bo;let e=d=>Ar[d]?1:0;mt+=1.97*i*(e("ArrowLeft")-e("ArrowRight")+Au*1.35),Si=dt(Si+i*(e("ArrowDown")-e("ArrowUp")+Tu),-.127,.95);let t=e("KeyD")-e("KeyA")+sl+Su,n=e("KeyW")-e("KeyS")+rl+bu,s=Yi(t,n),r=ct?cruiseSpeed(s):e("KeyZ")?1.64:e("ShiftLeft")||e("ShiftRight")||Yc||Eu?6.8:3.95;s<.1&&(t=n=0);let heading116=keyboardBasis116(i,t,n),o=r/Vt(1,s),a=(t*Et(heading116)-n*Mt(heading116))*o,c=(-n*Et(heading116)-t*Mt(heading116))*o,l=ct?40:Zt?4.8:s>.1?11:16;if(ct&&impactLock<=.55&&r>18&&Zn.x*a+Zn.z*c<-.55*Zn.length()*Yi(a,c)){
+ let originalHeading=Bo;let e=d=>Ar[d]?1:0;mt+=1.97*i*(e("ArrowLeft")-e("ArrowRight")+Au*1.35),Si=dt(Si+i*(e("ArrowDown")-e("ArrowUp")+Tu),-.127,.95);let t=e("KeyD")-e("KeyA")+sl+Su,n=e("KeyW")-e("KeyS")+rl+bu,s=Yi(t,n),r=ct?cruiseSpeed(s)*(1+.16*combat.patrol.arc.shard26):e("KeyZ")?1.64:e("ShiftLeft")||e("ShiftRight")||Yc||Eu?6.8:3.95;s<.1&&(t=n=0);let heading116=keyboardBasis116(i,t,n),o=r/Vt(1,s),a=(t*Et(heading116)-n*Mt(heading116))*o,c=(-n*Et(heading116)-t*Mt(heading116))*o,l=ct?40:Zt?4.8:s>.1?11:16;if(ct&&impactLock<=.55&&r>18&&Zn.x*a+Zn.z*c<-.55*Zn.length()*Yi(a,c)){
  resetCruise();a*=16.67/r;c*=16.67/r;r=16.67
 }
 Zn.x=Ds(Zn.x,a,l,i),Zn.z=Ds(Zn.z,c,l,i),Zn.length()<.025&&Zn.set(0,0,0),bi+=i,Xi>0&&!ct&&!Zt&&an===0&&(el=yi>=.3&&yi<.8?"Leap":"LeapRight",an=Nt>2?.01:.066,bi=2,Zi=!1,Xi=0),an>0&&(an=Vt(0,an-i),an||(Zt=!0,Ut=6.82,Fs=0,Ki("jump"))),Xi=Vt(0,Xi-i);if(ct)rebound(i,s);combat.movement();if(!ct&&le.y<Mp-.15)Zn.multiplyScalar(Math.exp(-13*i));let h=le.x,u=le.z;if(qy(i),ct)Yy(i);else if(!Zt&&le.y>Ht+.002&&(Zt=!0,Ut=0,Fs=.38,an=0,Zi=!0),Zt){if(le.y+=Ut*i-8.4*i*i,Ut-=16.8*i,Fs+=i,Ut>0){let d=Up();le.y>d&&(le.y=d,Ut=0)}le.y<=Ht&&Ut<0&&Np()}let f=Yi(le.x-h,le.z-u)/Vt(1e-4,i);trackCruise(i,s,f,r);if(Nt=Ds(Nt,f,23,i),Nt<.02&&(Nt=0),f>.07){let d=br(le.x-h,le.z-u),g=d-Bo;Bo+=br(Mt(g),Et(g))*(1-Ru(-i*(Zt?10:18)))}Xo.rotation.y=Bo,combat.facing(),airMotion.turn(i,originalHeading),Ho=!ct&&!Zt&&Nt<.08?Ho+i:0,lp.position.set(le.x,Ht+.016,le.z),$c.position.set(le.x-.51,Ht+.011,le.z+1.12),lp.material.opacity=Vt(0,.94-Vt(0,le.y-Ht)*.32),$c.material.opacity=Ht||ct?0:.49}function zp(i){Ns=Ds(Ns,ct?1:0,ct?18:24,i),Oo=Ds(Oo,ct?dt(Nt/13.5,0,1):0,12,i);let e={Idle:0,Walk:0,Jog:0,Sprint:0,Leap:0,Hero:0},t=dt(Nt/1.64,0,1),n=dt((Nt-1.64)/2.31,0,1),s=dt((Nt-3.95)/2.85,0,1),r=Ho%14,o=dt(Lt(r-5.5,10.5-r)*1.25,0,1);Yn=Ds(Yn,o,o>Yn?9:13,i),e.Hero=Yn,e.Idle=(1-t)*(1-Yn),e.Walk=(t-n)*(1-Yn),e.Jog=(n-s)*(1-Yn),e.Sprint=s*(1-Yn);let a=ko(ko(1.64,2.844,n),4.012,s),c=yi,l=bi<.288;!ct&&!Zt&&!an&&(yi=(yi+i*Nt/a)%1);let h=0;if(an)h=.1-an*1.38,_i=dt(h/.047,0,1);else if(Zt){let d=(Ut+gp(Vt(0,Ut*Ut+33.6*Vt(0,le.y-Ht))))/16.8;h=Zi?.912-Lt(.285,d):Lt(.909,Vt(.1+Fs,.912-d)),_i=Ds(_i,1,Zi?13:24,i)}else if(l){let d=dt(Nt/4,0,1);h=Lt(1.199,.912+bi*(1+.26*d));let g=dt((bi-.076)/(.212-.092*d),0,1);_i=1-g*g*(3-2*g)}else _i=0;!ct&&!Zt&&!an&&bi>.14&&Nt>.55&&Math.floor(c*2)!==Math.floor(yi*2)&&Ki("step");let u=-1,f="";for(let d in gu){let g=gu[d],_=g.getClip().duration,m=d.startsWith("Leap");if(!(d in e)&&!m){g.weight=Ns*(d==="Fly"?Oo:1-Oo),g.time=bn%_;continue}g.weight=m?d===el?_i:0:e[d]*(1-_i),g.weight*=1-Ns,g.time=d==="Idle"||d==="Hero"?bn%_:m?Lt(h,_-.001):yi*_,g.weight>u&&(f=d,u=g.weight)}airMotion.apply(i),mu.update(0),setHud72("pose",ct?Nt>.25?"Flight":"Hover":f==="Hero"?"Idle":f.startsWith("Leap")?Zt||an?"Jump":"Landing":f),setHud72("speed",String(Math.round(Nt*3.6)))}
@@ -7094,6 +7145,10 @@ const combat=(()=>{
  function pose(){
   if(action?.move.rock){rockPose119(action.time);if(!action.dug&&action.time>=.32)patrol.dig119(action);if(action.release119){action.release119=false;patrol.launchRock119(action)}return}
   if(lift111){carryPose111();return}
+  const wear=patrol.arc.damage26;
+  if(wear>=3&&!ct&&!action&&!block&&!beamHeld&&!dodge&&!Zt&&Zn.length()<.1){
+   twist('Chest',.21+.033*Math.sin(bn*3),0,0,wear/8);twist('Head',.15,0,.06,wear/8)
+  }
   const brace=patrol.arc.brace118;
   if(brace&&!ct&&!Zt&&!action&&!dodge&&!beamHeld){
    const k=Math.min(1,brace*3),rise=brace*.5;
@@ -7559,7 +7614,13 @@ const combat=(()=>{
   });
   return {fire,step,rig,camera,fx,reset,glow,get active(){return !!move},get immune(){return shield>0}}
  })();
- function hurt106(t,amount){if(t.zero117)return t.shield117?0:Math.max(0,Math.min(amount,t.hp-t.floor117));return t.fear106>0?Math.round(amount*1.5):amount}
+ function hurt106(t,amount){
+  if(t.smith){
+   const q=t.smith;if(q.mode==='catch'){if(!beamHeld)q.hit++;return 0}
+   if(q.mode==='escape'){q.counter=beamHeld?'Beam overpowered':'Countered';return 0}
+   return q.open>0&&!q.sweep&&!q.drive?Math.min(t.hp,Math.round(amount*(1+q.shard*.65)*(t.fear106>0?1.28:1))):0
+  }
+  if(t.zero117)return t.shield117?0:Math.max(0,Math.min(amount,t.hp-t.floor117));return t.fear106>0?Math.round(amount*1.5):amount}
  // One short shared bank. Distances are measured from the hero so zooming never changes the mix.
  const foley111=(()=>{
   const tracks=new WeakMap();
@@ -7802,7 +7863,7 @@ const combat=(()=>{
    dot.next-=delta;
    while(dot.next<=.000001&&dot.ticks&&t.hp>0){
     dot.next+=.5;dot.ticks--;
-    const damage=t.zero117?hurt106(t,4):4;
+    const damage=t.zero117||t.smith?hurt106(t,4):4;
     t.hp=Math.max(0,t.hp-damage);
     if(damage){const p=t.root.position;burst(p.x,p.y+1,p.z,0xffda09,4)}
    }
@@ -8292,7 +8353,7 @@ const combat=(()=>{
   coordinate19(t);
   safe=Math.max(0,safe-t);inv=Math.max(0,inv-t);punchZoom=Math.max(0,punchZoom-t);impact=Math.max(0,impact-t);
   if((keep-=t)<0)combo=0;
-  if(!safe&&health>0)health=Math.min(maximum(),health+t*(5+save.skills[2]*2));
+  if(!safe&&health>0)health=Math.min(maximum(),health+t*(5+save.skills[2]*2)*(1+.35*arc.shard26));
   if(repel.lengthSq()>.03){let p=le.clone().addScaledVector(repel,t);if(!blocked(p.x,p.y,p.z))le.copy(p);repel.multiplyScalar(Math.exp(-6*t))}
   for(let b of chips){b.x+=t*b.vx;b.y+=t*b.vy;b.z+=t*b.vz;b.vy-=17*t;b.life-=t}
   for(let i=chips.length-1;i>=0;i--)if(chips[i].life<0)chips.splice(i,1);
@@ -9187,7 +9248,7 @@ const combat=(()=>{
  function payout113(xp,crates,bonus,clean){
   save.xp+=xp;save.crates+=crates;
   if(xp||crates)receipt114('CLEAR  •  +'+xp+' XP',0,crates);
-  if(!crates||!Sn||!jn||!Pt||!zo)return;
+  if(!crates||!Sn||!jn||!Pt||!zo||arc.quiet26)return;
   // Latch clunk, then a bright upward sweep. Routed through the game's master volume.
   try{
    for(const [offset,f,end,len,amp] of [[0,175,49,.125,.21],[.067,520,1320,.21,.135],[.154,1090,1810,.31,.083]]){
@@ -9587,7 +9648,7 @@ const combat=(()=>{
   const root=ne('gallery96'),canvas=ne('view96'),choices=[...ne('cast96').children];
   const scene=new eo(),cam=new At(32,.8,.04,25);
   scene.background=new Ae(0x121d30);
-  let phantom20=null,fireTimer=0,batch=null,index=0,yaw=0,scale=1,height=1,pending=false,held=null;
+  const smiths26={};let phantom20=null,fireTimer=0,batch=null,index=0,yaw=0,scale=1,height=1,pending=false,held=null;
   function request(){
    if(!pending){pending=true;requestAnimationFrame(render)}
   }
@@ -9598,9 +9659,9 @@ const combat=(()=>{
    cam.position.set(0,center,index===7?6.464:dark?4.3:4.04);cam.lookAt(0,center,0);cam.zoom=scale;cam.updateProjectionMatrix();cam.updateMatrixWorld();
    if(index===0){
     if(wardrobe84.skin===8){clearTimeout(fireTimer);fireTimer=setTimeout(request,40)}if(!suitView8.gallery(cam,canvas,yaw)){ne('num96').textContent='Loading…';return}
-   }else if(index===8){
-    const model=phantom20??=arc.galleryPhantom20();
-    if(!minimalMotion.matches){
+   }else if(index>=8){
+    const model=index>8?(smiths26[index]??=arc.smith26(index)):(phantom20??=arc.galleryPhantom20());
+    if(index===8&&!minimalMotion.matches){
      model.pose(performance.now()*.001);
      clearTimeout(fireTimer);fireTimer=setTimeout(request,66)
     }
@@ -9616,23 +9677,23 @@ const combat=(()=>{
     batch.commit();scene.updateMatrixWorld(true);
     Kc.portrait8(scene,cam,canvas,[{cast96:batch.mesh}])
    }
-   ne('num96').textContent='0'+choices.slice(0,index+1).filter(b=>!b.hidden).length+'  /  0'+choices.filter(b=>!b.hidden).length;
+   ne('num96').textContent=[choices.slice(0,index+1),choices].map(group=>String(group.filter(b=>!b.hidden).length).padStart(2,'0')).join('  /  ');
    ne('zoom96').textContent=Math.round(scale*100)+'%';
   }
   function preset(mode){
    yaw=mode==='back'?Math.PI:mode==='side'?Math.PI/2:0;
-   height=mode==='face'?[1.85,1.69,2,1.837,2.59,2.017,2.36,2.69,2.79][index]:[1,.97,1.15,1.03,1.53,1.135,1.26,1.80,1.57][index];
-   scale=index===8?(mode==='face'?2.15:.615):index>=6?(mode==='face'?(index===6?2.55:1.97):(index===6?.55:.396)):mode==='face'?(index===4?2.55:index===3?3.94:4.35):index===4?.68:index===2?.9:index===5?.917:1;request()
+   height=mode==='face'?[1.85,1.69,2,1.837,2.59,2.017,2.36,2.69,2.79,1.81,1.34,1.16][index]:[1,.97,1.15,1.03,1.53,1.135,1.26,1.80,1.57,1.06,.78,.67][index];
+   scale=index>8?(mode==='face'?3.8:.95):index===8?(mode==='face'?2.15:.615):index>=6?(mode==='face'?(index===6?2.55:1.97):(index===6?.55:.396)):mode==='face'?(index===4?2.55:index===3?3.94:4.35):index===4?.68:index===2?.9:index===5?.917:1;request()
   }
   function select(i){
    index=i;choices.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
-   root.style.setProperty('--accent',['#ffc94e','#62cafa','#f58c32','#8ceaff','#55eaff','#21e1cc','#ff7027','#ff4312','#ff8a29'][i]);
+   root.style.setProperty('--accent',['#ffc94e','#62cafa','#f58c32','#8ceaff','#55eaff','#21e1cc','#ff7027','#ff4312','#ff8a29','#9edc32','#ffce26','#58bc76'][i]);
    canvas.setAttribute('aria-label',choices[i].textContent+' 3D model');
    preset('front')
   }
   function adjust(turn,pan=0,z=0){
    yaw+=turn;scale=dt(scale*Math.exp(z),index===7?.38:index>=6?.41:index===4?.63:.9,6);
-   const middle=[1,.97,1.15,1.03,1.53,1.135,1.26,1.80,1.57][index],reach=Math.max(0,(index>=6?middle+.16:index===4?1.68:1.24)*(1-(index===8?.615:index===7?.396:index===6?.55:index===4?.68:1)/scale));
+   const middle=[1,.97,1.15,1.03,1.53,1.135,1.26,1.80,1.57,1.06,.78,.67][index],reach=Math.max(0,(index>=6?middle+.16:index===4?1.68:1.24)*(1-(index===8?.615:index===7?.396:index===6?.55:index===4?.68:1)/scale));
    height=dt(height+pan/scale,middle-reach,middle+reach);request()
   }
   choices.forEach((b,i)=>b.onclick=()=>select(i));
@@ -9790,7 +9851,7 @@ const arc=(()=>{
  add('flat','scene','After the Storm','Merryburgh / Power restored|The storm has passed. For once, nothing in Bryan’s apartment is buzzing.|Bryan|Right. Sofa.');
  // Preserve the original encounter identities for v9.2 saves.
  const legacy=list.splice(0),oldFirst=first.splice(0),oldTitles=titles.splice(0);
- const original=[0,2,4,6,8,10,12,13,14],number93=n=>n>=63?"PH "+String(n-62).padStart(2,"0"):n===62?"EP 63":n>=42?'MB '+String(n+1).padStart(2,'0'):n>=28?(n>=38?'AA ':n>=33?'AC ':'FM ')+String(n+1): (n>=24?'IN ':n>=19?'BZ ':n>=15?'CF ':'')+String(n>=15?n-14:n+1).padStart(2,'0');
+ const original=[0,2,4,6,8,10,12,13,14],number93=n=>n>=132?"RE "+(n-131):n>=92?"AS "+(n-91):n>=63?"PH "+String(n-62).padStart(2,"0"):n===62?"EP 63":n>=42?'MB '+String(n+1).padStart(2,'0'):n>=28?(n>=38?'AA ':n>=33?'AC ':'FM ')+String(n+1): (n>=24?'IN ':n>=19?'BZ ':n>=15?'CF ':'')+String(n>=15?n-14:n+1).padStart(2,'0');
  function issue(title){titles.push(title);chapter(titles.length-1)}
  function keep(a,b=a){for(let i=a;i<=b;i++)list.push({...legacy[i],m,legacy:i})}
  function run(from,goal,script,route,weather=false){add(from,'route',goal,script,{route,live:weather})}
@@ -10489,6 +10550,748 @@ const arc=(()=>{
  B25('flat','trace','Answer the team radio and set down the alarm','Cryon|Hey. You still coming over Thursday?|Bryan|Where have you been?|Cryon|I… Bryan? You sound awful.|Bryan|I’ll tell you after I’ve slept.','Bryan|No alarm. Let the train wake me.','Dawnbreakers • connected;Planet Protectors • checking in;Alarm off');
  add('flat','scene','One uninterrupted night','Crown Court  /  03.17|The clock changes to 03.18. Nothing else moves.|Crown Court  /  07.14|The first train rattles the glass. Bryan doesn’t stir.',{quiet25:true});
  B25('central','rest','Take the long way to breakfast','The following afternoon|For the first time in days, the streets sound busy.|Sal|You missed the first train.|Bryan|I missed lunch. Best sleep I’ve ever had.','Several quiet weeks later|A small envelope reaches the incident desk.|Officer|Something ate straight through the lock. Left a green outline. Do you recognise it?|Bryan|…Let me see that again.');
+ places.clock26=[Ti,null,Ei+9];
+ places.span26=[12,null,archZ];
+ const acts26=['The Arrival','A City Under Siege','Bloodline','The Collapse','Beyond Our Strength','The Last Resistance','No One Left','Poison and Acid','Reconstruction • First Light','Reconstruction • Home'];
+ const phases26=['Brother Against Brother','Unrestrained Destruction','Against All Odds','Power Beyond Comprehension','Failure Is Not an Option'];
+ const chapter26=(name,news,...beats)=>{
+  issue25(name,news);
+  for(const [site,code,goal,script='',after=''] of beats){
+   const loc=site==='tower'?'clock26':site==='bridge'?'span26':site;
+   if(code==='fly')add(loc,'fly',goal,script,{from:list.at(-1).loc});
+   else if(code==='scene')add(loc,code,goal,script);
+   else beat25(loc,'acid',goal,script,after,code);
+  }
+ };
+ const A26=chapter26;
+ A26("Something’s Wrong","The observatory has lost contact with its tracking stations.",
+ ['central','arrival','Help Sal put out the breakfast tables','Sal|You owe me two chairs and a table from that business with the scarecrow.|Bryan|I brought the chairs. One of them folds now.','Dispatch|CRITICAL. Planet Protectors, all channels. Impact at the works. Leave everything.'],
+ ['factory','fly','Investigate the green impact','Bryan|Sal, down behind the counter!']);
+ A26('The Impact','The liquid at the works is eating through concrete.',
+ ['factory','rescue','Pull the shift crew out of the spill','Foreman|My boots are stuck. The soles are gone.','Bryan|Leave them. Hold on to my neck.'],
+ ['factory','scan','Sample the runoff • stay clear of the pools','Iona|That’s moving against the slope.'],
+ ['factory','fight:nnccc','Stop the creatures climbing out','Dispatch|Planet Protectors level. Repeat, this is a team call.'],
+ ['road','fly','Follow the smoking rooftops','Bryan|Something up there just laughed.']);
+ A26('Familiar Blood','The intruder has identified himself as Acid Skull.',
+ ['road','meet','Approach the voice above the wreckage','Acid Skull|Last one across buys breakfast. You’ve made quite a life here, Bryan.|Bryan|…Bryce?','Bryce|Our father has been asking for you.|Bryan|What the hell have you become?|Bryce|Everything you could’ve been. He wants your skull on his steps. I kill you, take it back, and he makes me as powerful as he is.|Bryan|You came here for me. Why are you doing this to them?|Bryce|Why not, Bryan? I’m already here. Might as well leave my mark.|Bryan|There were people up there!']);
+ A26('Outmatched','A Protector was recovered from the masonry at Central.',
+ ['road','catch','Charge in • throw a punch','Bryan|Get away from them!','Bryce|Come on, Bryan. Is that really all you’ve got?'],
+ ['road','escape','Try your beams • survive the counter','Bryce|I’ll even stand still for you.','Starlien|I’ve got him. Get clear—|Bryan|Starlien!'],
+ ['hq','fly','Break contact and reach headquarters','Dispatch|He threw her through the exchange. Withdraw!']);
+ A26('The Beginning of the End','All districts have been placed under emergency command.',
+ ['hq','rescue','Carry the injured to triage','Medic|Clear a bed. Two if you can.'],['central','fly','Answer Central’s fire crew'],['central','fight:nccn/cccnns','Defend the appliances','Fire crew|They’re chewing through our hoses!'],['central','collapse','Lift the shutters before the upper floors give way','Bryce|Watch the top floor. Bet I can make it land upright.','Dispatch|Planet Protectors take west. Fire crews east. Keep the river road open.']);
+ A26('Emergency Response','Convoys are leaving by three separate routes.',
+ ['road','lift','Free the axle of the stranded bus','Len|No steering. Give me a shove and I can coast.'],['bridge','fly','Check the ambulance crossing'],['bridge','fight:nnsc/ccnnns','Clear the bridge approach'],['bridge','rescue','Carry passengers across the split deck','Dispatch|Bryce just cut the south road. Take them north.'],['train','fly','Find the evacuation platform']);
+ A26('The Two of Us','A yellow paper boat has washed up on the platform.',
+ ['flat','memory','Fold a boat • find the paper, pencil and string','Years earlier|Two boys and a wet afternoon.|Bryce|Make mine faster.|Bryan|You drew six engines. It’s going to sink.','Bryce|You can ride in mine if yours gets wet.|Bryan|Move your elbow then, Captain.'],
+ ['flat','memory','Race Bryce to the windowsill','Bryce|Last one across buys breakfast!|Bryan|We’ve got eleven pence between us.','Bryce|Half a slice each, then.|Len|Bryan? Look up the line.']);
+ A26('Off the Rails','The northbound carriages remain on their sides at Merryburgh North.',
+ ['train','wreck','Reach the emergency points','Len|Brake line’s dissolved. I can turn it away from the crowd.','Passenger|The ceiling’s on my left. Where’s the door?'],['train','lift','Peel back the carriage roof'],['train','fight:ccnsn/snnwcc','Clear the platform edge'],['platform25','rescue','Evacuate the rear carriage','Len|Count them through my window. I’ll check the names.']);
+ A26('Too Late','There was no second transmission from Shelter Six.',['hq','fly','Reach Shelter Six','Dispatch|Shelter Six calling. We can hear the roof—'],['hq','quiet','Search for the entrance','Bryan|Six, come back.','Shelter Six|The brass number is still warm. There is nothing beneath it.']);
+ A26('Infestation','Teams have marked nests along both banks.',
+ ['yard','nest:cccnns/bnn','Break the nursery at the siding','Iona|Those big ones keep moving after a direct hit.'],['dock','fly','Trace the slick to the docks'],['dock','nest:bcsn/cccbss','Burn out the harbour nest','Bryan|Hit the roots when they open. The rest comes loose.']);
+ A26('Our Father','Another block has fallen beside the clock tower.',
+ ['tower','meet','Find Bryce by the stopped clock','Bryce|I could fix the time. What was it when you last spoke to him?','Bryan|I spent half my childhood protecting you from him.|Bryce|I remember.|Bryan|And now you’re doing this for him?|Bryce|…Things change, Bryan. He showed me what I could be.'],
+ ['tower','escape','Get clear of the sweep','Bryan|He showed you what he wanted you to see.']);
+ A26('Air Superiority','The air corridor has been abandoned.',
+ ['sky','jets','Signal the interceptors to turn away','Flight lead|Three on my wing. Target steady. Weapons away.|Bryce|Oh, do that again.','Flight lead|Two? Three? I can’t see any chutes!'],
+ ['high','fly','Follow the falling canopy'],['high','lift','Divert the engine from the street'],['high','rescue','Bring the pilot to the medics','Pilot|Did we hit him?|Bryan|You did. Keep looking at me.']);
+ A26('Distress Signals','Two Protectors are missing after the defence of the river.',
+ ['bank','scan','Triangulate the broken call','Officer|Three signals on the same frequency.'],['money','rescue','Extract the bank staff','Sal|I heard a woman under the tills.'],['bridge','fly','Find the second transmitter','Dispatch|Vigorous is off the air. Starlien’s beacon is moving downstream.'],['bridge','lift','Cut the beacon free','Bryan|Just her radio. Keep searching.']);
+ A26('Nowhere Is Safe','Assembly point C has been abandoned.',
+ ['central','defend:bnsccc/bsbnnw','Keep the gate clear','Officer|We need one lane for the stretchers.'],['central','collapse','Brace the arch','Bryce|What happens if I take this bit out?'],['central','rescue','Move the last family before the arch falls','Officer|Change of plan. Through the kitchens!']);
+ A26('Beyond the City','Neighbouring villages report nests. The government has requested international aid.',
+ ['dock','fly','Meet the boats from the villages','Dispatch|The regional grid is down. We’re treating this as a potential global catastrophe.'],['dock','fight:wwscc/bwnns','Clear the slipway'],['dock','rescue','Land the families','Dawnbreakers|We’re staying upriver. Nobody else can reach those towns.']);
+ A26('Big Brother','A child at the dock asked who kept Bryan safe.',
+ ['flat','memory','Gather the pieces of the broken cup','Years earlier|A key turns downstairs.|Bryce|I can glue it. Don’t tell him.|Bryan|Go behind me. I’ll do the talking.'],
+ ['flat','memory','Close the door and sit beside Bryce','Later|The footsteps finally recede.|Bryce|Did he hurt you?|Bryan|Scoot over. I’m cold.','Bryce|Stay till morning?|Bryan|Till you kick me out.']);
+ A26('Structural Failure','The exchange and two residential blocks have collapsed.',
+ ['bank','collapse','Brace the exchange staircase','Iona|Don’t lift straight up. The stairs are holding the wall.'],['bank','rescue','Clear the stairwell'],['road','fly','Answer the second alarm','Dispatch|Forget the west block. It’s already down.'],['road','fight:bbsc/wnnsscc','Protect the crane'],['road','lift','Free the trapped operator']);
+ A26('The Fallen','A temporary ward has opened inside headquarters.',
+ ['hq','scan','Identify the injured by their transmitters','Medic|Starlien’s breathing. I need her suit open.'],['hq','lift','Remove the buckled armour','Starlien|Got him under the ribs. Heard something go.|Bryan|Save your breath.|Starlien|You first.']);
+ A26('A Brother’s Rage','The pursuit ended at the works.',
+ ['tower','meet','Find the source of the blast','Bryce|Remember when we could see your flat from here?|Dispatch|Bryan, do not pursue.'],['high','chase','Cut across the financial district'],['sky','chase','Intercept Bryce above the roofs'],['factory','chase','Dive after the green trail'],['factory','escape','Survive the ambush','Bryce|You still take the shortest way.','Bryan|I left a whole street calling for help. For a shot I never had.']);
+ A26('No Safe Haven','Hospitals are operating from buses. Tram services are suspended.',
+ ['hq','defend:bwnssc/bsbccc','Defend the field hospital','Medic|Theatre’s running on batteries.'],['hq','lift','Lift the mobile generator'],['road','fly','Reach the shelter relay'],['road','nest:ccwbss/bbwnns','Destroy the nest around the supply line'],['road','rescue','Carry the dialysis patients'],['central','fly','Divert to the last working tram'],['central','collapse','Hold the canopy above the doors'],['central','defend:bbwwss/cccbbsnw','Guard the evacuation buses'],['central','rescue','Transfer the children','Medic|That’s the lot. Switch it off now.']);
+ A26('Reinforcements','The Dawnbreakers are holding the perimeter.',
+ ['dock','scan','Lay markers for the coastal cordon','Dawnbreakers|We drove him back half a mile. He went through us on the return.'],['dock','defend:wsbbcc/nwnnbss','Protect the supply drop'],['yard','fly','Deliver the route to the convoy']);
+ A26('Heavy Resistance','A creature taller than the convoy has been sighted.',
+ ['yard','defend:bbbnss/wbwbcc','Keep the armoured column moving','Soldier|The big one’s using a lorry as a step.'],['bridge','fly','Get ahead of the column'],['bridge','fight:tccs/bbwbs','Bring down the titan • jump its shockwave','Bryan|Watch its feet. Move when they lift.']);
+ A26('The Price of Power','The city clock has stopped at twelve minutes past four.',
+ ['tower','meet','Meet Bryce beneath the dial','Bryan|Eleven pence. What did we buy?|Bryce|Half a slice each. You gave me the crust.','Bryan|You remember that but you can’t remember what he did?|Bryce|I remember every bit. When I have what he has, nobody will ever close a door on me again.'],['tower','escape','Dodge the collapsing dial']);
+ A26('Blackout','The last substation has gone dark.',
+ ['factory','lift','Isolate the ruptured feed','Iona|I can keep one block lit. Tell me which.|Bryan|The ward.'],['road','fly','Follow the emergency flares'],['road','fight:wwbbss/ccctws','Defend the battery carts'],['road','rescue','Guide the stranded night crew','Iona|The ward’s on its own now.']);
+ A26('The Last Train','Merryburgh North is closed until further notice.',
+ ['train','scan','Inspect the last departure','Len|I kept one train on the south line. No stops.'],['yard','defend:bswncc/bbbwss','Guard the points'],['bridge','fly','Inspect the river span'],['bridge','lift','Brace the track bed'],['bridge','fight:tbss/wwbbbcc','Force the titan off the line'],['train','chase','Catch up with the train','Bryce|Last one across, Bryan.'],['train','wreck','Reach the driver before impact'],['train','rescue','Recover passengers from the cutting','Len|Leave the engine. Get the people.'],['platform25','defend:tbws/ccbsbww','Cover the survivors on foot','Passenger|Where’s Len?|Bryan|He was right behind me.']);
+ A26('Broken Communications','The emergency network is down to one channel.',
+ ['hq','scan','Retune the relay','Dispatch|All wings strike on my—'],['road','fly','Follow the broken carrier'],['road','scan','Recover the flight recorder','Recording|Dawnbreakers pull out. He’s through the—']);
+ A26('City of Monsters','The boroughs are cut off from one another.',
+ ...['yard','dock','factory','high','central'].flatMap((loc,i)=>[[loc,'fly','Trace colony '+(i+1)+' of 5',i?'':'Iona|They’re connected underground. Follow the tremors.'],[loc,'nest:'+['ccccccbs/wwbsbb','wwwwnss/bbt','bsbsccc/bbtw','wbswbss/tccwwb','bbbwwss/tbtcc'][i],'Sever the colony • '+(i+1)+'/5']]));
+ A26('What’s Left of Us','The missing persons desk has moved to the field ward.',
+ ['hq','quiet','Read the names beside the ward','Sal|You carried six people past my shop. My sister was inside.|Bryan|I didn’t know.|Sal|I know you didn’t. I’m still angry.'],['hq','scan','Help the medic take inventory','Medic|Your skull’s cracking. When did you last sit down?|Bryan|I sat down pretty hard at the works.']);
+ A26('Collateral','The evacuation route has moved below street level.',
+ ['road','rescue','Move the family out of the shop','Sal|Mind the step—'],['road','crossfire','Choose a safe route between volleys','Bryce|You’re getting slow.'],['bank','fly','Follow the family to the underpass'],['bank','crossfire','Get the stretcher past Bryce','Bryan|Move on my signal. I’ll draw his eyes.']);
+ A26('A Failed Offensive','All strike teams have withdrawn.',
+ ['bridge','defend:bbwwss/tbcsw','Guard the withdrawal','Dispatch|Planet Protectors high. Dawnbreakers low. Now!'],['hq','fly','Reach the casualty station','Dispatch|Starlien’s down. Vigorous unresponsive. All remaining units withdraw.'],['hq','rescue','Carry the wounded off the pad','Dawnbreakers|His beams cut out after the last hit. Just a second. Then he took the whole ridge off.']);
+ A26('The Silence','No scheduled broadcast.',
+ ['central','quiet','Visit Sal’s empty tables','Bryan|Two chairs. Still owe you a table.'],['train','fly','Return to North Station'],['train','quiet','Listen for the platform announcement','North Station|The board still says On Time.']);
+ A26('Separate Ways','An old ticket turned up between two floorboards.',
+ ['flat','memory','Pack the last box','Years later|Two beds. One already stripped.|Bryan|You stopped coming home for tea.|Bryce|You stopped waiting up.'],['flat','memory','Walk Bryce to the door','Bryce|He says he can teach me. I want to know how far it goes.|Bryan|There’s a room above the café. We could take it together.','Bryce|Keep the key, Bry. You always lose yours.|Years later|Bryan still has both.']);
+ A26('No Backup','The remaining heroes are committed to the outer cordon.',
+ ['hq','scan','Call each team in turn','Dawnbreakers|We can keep the villages clear. That’s all.'],['hq','quiet','Collect Starlien’s recording','Starlien|Listen after each blast. That flutter wasn’t there before we hit him.']);
+ A26('The Remaining','The west convoy reached the county line. The eastern convoy is missing.',
+ ['central','lift','Clear a path for the western convoy','Officer|Last two buses. Pick the one that can still turn.'],['central','defend:tbbws/ccccbbww','Hold the turning circle'],['road','fly','Locate the eastern convoy'],['road','scan','Search the abandoned seats'],['dock','fly','Divert to the ferry'],['dock','nest:bbbwwss/tbtws','Clear the pier'],['dock','crossfire','Carry the last passengers aboard','Sal|My sister’s name came through on the list. She didn’t make it.']);
+ A26('Still Standing','A brief interruption has been recorded in the acid discharge.',
+ ['bridge','meet','Watch Bryce’s breathing','Bryce|They took turns. Like that would make a difference.'],['bridge','escape','Draw out a full discharge','Bryan|There. The same hitch.'],['bridge','lift','Drop the girder during the lull','Bryce|That almost hurt.']);
+ A26('A City in Ruins','The last calls are coming from personal radios.',
+ ['tower','scan','Survey the ruined clock','Caller|Is anyone still listening?'],['road','fly','Trace the handheld signal'],['road','rescue','Bring the caller outside','Bryan|Yeah. Still here.']);
+ A26('The Last Evacuation','The emergency crews have left Merryburgh.',
+ ['train','fight:tbbws/bbbwwcc','Break through to the platform','Medic|We’re still here. So are the things under the tracks.'],['train','lift','Lift the carriage off the stairwell'],['train','rescue','Clear the ticket hall'],['yard','fly','Find the rear guard'],['yard','defend:btbsww/ttwsscc','Keep the exit open'],['bridge','fly','Escort the medics to the river'],['bridge','crossfire','Get the medics across','Officer|That’s the last light. Shut the gate.']);
+ A26('The Fallen Protectors','Headquarters has ceased operations.',
+ ['hq','quiet','Check the empty launch floor','Medic|They’re alive. Some won’t walk for months.'],['hq','scan','Review the damage report','Starlien|We split the armour. You still can’t trade punches. Make him spend everything.|Bryan|You got me this far. Thank you.']);
+ A26('One Last Time','The last emergency channel has fallen silent.',
+ ['flat','quiet','Take the spare key from the windowsill','Bryan|All those nights I stood between you and him. I keep trying to work out which night I should’ve done something different.','Bryan|I can miss you tomorrow.'],['central','fly','Fly to City Central in silence']);
+ A26('Poison and Acid','Acid Skull has left Earth. The search for survivors continues.',
+ ...phases26.flatMap((title,i)=>[0,1].map(j=>[(j?['road','fall','bridge','hq','factory']:['central','sky','train','high','yard'])[i], 'boss:'+i+j,title,
+ j?['Bryce|Other hand this time.','Bryce|Try keeping up.','Bryan|He’s spending more than he can hold.','Bryan|Feels like my bones are coming apart.','Bryce|Get up. I need it intact.'][i]:
+ ['Bryce|Same punch, same hand?|Bryan|You’ll have to move this time.','Skyline|Bryce drives Bryan through the glass and out above the city.','Bryan|Let him hit the rail supports. Use the recoil.','Bryan|Come on. Just enough to get me up.|Bryce|That little shard did that?','Bryce|He’s waiting. I said I’d bring it. I said—'][i],
+ j?['Bryce|Let’s get a better view.','North Station|Both brothers crash through the station roof.','Bryce|Sorry, Bry.|City Central|The beam goes straight through. Bryan’s pulse stops.','Bryan|The light’s going. I can barely feel my hands.','Bryce|One more. I can still—'][i]:''])) ,
+ ['factory','finish','Redirect the last discharge','Bryan|The split in the crater. If I can turn it back…','Impact site|The blast folds back through the fracture. Bryan slips under Bryce’s fist, drives an elbow into the old break and spends the last of his flight on a single rising blow.|Bryce|You always did lose your keys.|Bryan|Bryce…|Merryburgh|A green point climbs out of the atmosphere. Bryan tries to rise. His knees give way.'],
+ ['factory','void','Beyond Earth','']);
+ A26('The Morning After','Rescue crews entered at dawn.',
+ ['central','scan','Survey the streets at first light','Dispatch|Anyone on this channel?|Bryan|I’m here. Where do we start?'],['central','rescue','Bring the survivors into daylight','Caller|I thought that was thunder.|Bryan|So did I.']);
+ A26('Familiar Faces','The first patients have regained consciousness.',
+ ['hq','quiet','Visit the recovering Protectors','Starlien|Did you do it?|Bryan|We did. I heard that flutter right at the end.'],['hq','lift','Fit the temporary ward doors','Vigorous|You’re holding it upside down.']);
+ A26('What’s Left Behind','The stationmaster has been found alive.',
+ ['train','lift','Raise the platform slabs','Rescue crew|Three taps from underneath.'],['train','rescue','Pull Len out of the service duct','Len|How late am I?|Bryan|I stopped counting.']);
+ A26('Residual Threat','The last active nests have been neutralised.',
+ ['yard','nest:wsbc/bcn','Close the siding nest','Iona|No new growth. Finish these and we can dig.'],['factory','fly','Check the crater'],['factory','nest:ccssb/twn','Seal the final vent']);
+ A26('A City Reconnected','The river road is open to ambulances.',
+ ['road','lift','Move the bus to the scrapyard','Three weeks later|The first cranes arrive.'],['bridge','fly','Join the bridge engineers'],['bridge','lift','Set the new span on its bearings','Engineer|Easy. Two inches towards me. Lovely.']);
+ A26('Back on Track','Merryburgh North has reopened one platform.',
+ ['train','lift','Remove the wrecked carriages','Two months later|Len returns in a borrowed uniform.'],['yard','scan','Test the points and signal lamps'],['train','fly','Meet the first service','Len|Stand clear of the doors. Been practising that in the mirror.']);
+ A26('A Place Called Home','The first families have moved back.',
+ ['road','rescue','Help the neighbours move back in','Sal|Keep the chair by the window empty, would you?'],['central','lift','Hang Sal’s new sign','Bryan|I brought the table, too.|Sal|Come back tomorrow. Breakfast’s on me.']);
+ A26('In Remembrance','The names will remain beside the clock.',
+ ['tower','quiet','Lay a flower beneath the clock','Sal|Read hers with me. I don’t want to be the only one saying it.','Bryan|I used to count the ones I got out. I know some of the others by name now.']);
+ A26('A New Beginning','The clock is running again.',
+ ['tower','lift','Raise the restored clock face','Six months later|The square fills before the scaffolding comes down.'],['hq','fly','Return to headquarters'],['hq','scan','Bring the roof lights back online','Starlien|Race you home once the doctor lets me.']);
+ A26('The Planet Protector','Normal service has resumed across Merryburgh.',
+ ['flat','quiet','Put the second key away','Bryan|I miss the kid who gave me this. I don’t know where you went, Bryce. You spent your life trying to be Dad. I had a pretty good example of what I didn’t want to be.'],['train','fly','Patrol the reopened lines'],['central','fly','Stop for breakfast'],['central','quiet','Join Sal at the window','Sal|You can’t hold the whole city up yourself, Bryan.|Bryan|Good job there’s a few of us, then.','Sal|Toast?|Bryan|Two slices. I’m feeling extravagant.']);
+ // Shared indexed surfaces for the gallery and both renderers.
+ // Use the same bind geometry as the live hero and Murky outfit. Every
+ // instance owns its colours and pose so dressing Bryce never changes Bryan.
+ function acidModel26(){
+  const scene=new eo(),parts=[],arms=[];
+  scene.background=new Ae(0x121d30);
+  const palette={
+   Arms:0x414147,Anatomy:0x3c3c42,Gauntlets:0x70ed03,Gloves:0x83f808,
+   Glove:0x3c9204,Boots:0x66dd05,Boot:0x92ff10,Toe:0x6cec04,Soles:0x368602,
+   Ankle:0x469800,Belt:0x7bf507,Mantle:0x38383e,KitHood:0x38383e,
+   KitHem:0x55555b,KitFold:0x47474b,Cape:0x343439
+  };
+  const skull={Cranium:0x65ff00,Mandible:0x5ef500,Teeth:0x84ff0d,Sockets:0x070b02,Nasal:0x080c03,Mouth:0x132600};
+  function piece(g,kind,rgb,slot=''){
+   const {position:src,normal,skinIndex,skinWeight}=g.attributes;
+   const geo=new vt(),pos=new tt(src.count*3,3),col=new tt(src.count*3,3);
+   const limb=['Arms','Gauntlets','Gloves','Glove'].includes(kind);
+   const lining=slot==='lining',badge=slot==='chest'||slot==='belt';
+   for(let j=0;j<src.count;j++){
+    let x=src.getX(j),y=src.getY(j),z=src.getZ(j);
+    let nx=normal.getX(j),ny=normal.getY(j),nz=normal.getZ(j);
+    const side=Math.sign(x);
+    if(limb){
+     // Rotate around the same elbow and upper-arm pivots as the Idle clip.
+     let fore=0;
+     for(let k=0;k<4;k++)if([8,9,15,16].includes(skinIndex.array[4*j+k]))fore+=skinWeight.array[4*j+k];
+     for(const [px,py,angle] of [[.434,1.374,1.13*fore],[.279,1.615,-.32]]){
+      const c=Math.cos(angle),s=side*Math.sin(angle),dx=x-px*side,dy=y-py;
+      x=px*side+c*dx-s*dy;y=py+s*dx+c*dy;
+      [nx,ny]=[c*nx-s*ny,s*nx+c*ny]
+     }
+    }
+    if(kind in skull){
+     if(badge){
+      const chest=slot==='chest',scale=chest?.91:.53;
+      x*=scale*1.22;y=(y-1.87)*scale+(chest?1.545:1.236);
+      z=(chest?.165:.143)+z*scale*.41;
+     }else{
+      x*=1.13;y=1.875+(y-1.875)*1.025;z+=.025
+     }
+    }
+    let paint=rgb;
+    if(kind==='KitHood'&&lining){
+     x*=.97;z=z*.965;y-=.006;
+     paint=Math.abs(x)>.102?0x59cd00:0x17240c
+    }
+    if(kind==='Cape'){
+     // The last few centimetres of the hem fold towards the viewer.
+     const edge=dt((Math.abs(x)-(.286+.43*dt((1.72-y)/1.4,0,1))+.075)/.08,0,1);
+     x*=.98;z+=.11*edge*edge;
+     if(lining&&edge>.61)paint=palette.Cape;
+     z+=lining?.007:0;
+     if(lining){nx=-nx;ny=-ny;nz=-nz}
+    }
+    pos.setXYZ(j,x,y,z);
+    const light=Math.max(.12,.57+.48*ny-.32*nx+.31*Math.abs(nz));
+    const shade=(kind in skull) ? .16+light**1.45 : light**1.35;
+    for(let k=0;k<3;k++)col.array[j*3+k]=Math.pow(((paint>>(16-8*k))&255)/255,2.2)*shade
+   }
+   geo.setAttribute('position',pos);geo.setAttribute('color',col);geo.setIndex(g.index);
+   geo.setDrawRange(0,g.index.count);
+   const mesh=new Rt(geo,new zt({side:2,vertexColors:true,toneMapped:false}));
+   mesh.userData.count20=src.count;mesh.frustumCulled=false;
+   scene.add(mesh);parts.push({phantom20:mesh});
+   if(limb)arms.push([pos,pos.array.slice()])
+  }
+  for(const [name,g] of murkySource26){
+   const kind=name.split('_')[0];
+   if(kind in skull){
+    piece(g,kind,skull[kind]);
+    for(const slot of ['chest','belt'])piece(g,kind,skull[kind],slot)
+   }else if(kind in palette){
+    piece(g,kind,/seam|base/i.test(name)?0x367c00:palette[kind]);
+    if(kind==='Cape'||kind==='KitHood')piece(g,kind,0x69e600,'lining')
+   }
+  }
+  const eyes=fabric19(scene,600);
+  for(let i of [-1,1]){
+   eyes.frame((x,y,z)=>[i*x,1.87+y+(x-.035)*.27,.136+z-(x-.035)*.39]);
+   eyes.ball(.036,0,0,.021,.007,.005,0xddff24,14)
+  }
+  eyes.commit();parts.push({phantom20:eyes.mesh});
+  let last=-1;
+  scene.userData.motion=(_,reach)=>{
+   if(reach===last)return;
+   last=reach;
+   for(const [pos,bind] of arms){
+    for(let j=0;j<bind.length;j+=3){
+     const angle=bind[j]>0?reach:reach*.42,c=Math.cos(angle),s=Math.sin(angle);
+     const y=bind[j+1]-1.615,z=bind[j+2];
+     pos.array[j+1]=1.615+y*c+z*s;pos.array[j+2]=-y*s+z*c
+    }
+    pos.needsUpdate=true
+   }
+  };
+  return {scene,parts,pose(){}}
+ }
+ function smith26(id,low=false){
+  if(id===9)return acidModel26();
+  const scene=new eo(),g=fabric19(scene,low?17000:49000),{ball,tube,loft}=g;
+  const bry=id===10,cloth=bry?0xffc522:0x399559,
+   trim=bry?0xffec8b:0x73bf72,skin=0xd69a70,
+   ink=0x292f38,hair=0x593420,N=low?10:24;
+  const orb=(x,y,z,w,h,d,c,n=N)=>ball(x,y,z,w,h,d,c,n);
+  const cut=(x,y,z,w,h,d,c)=>orb(x,y,z,w,h,d,c,low?6:12);
+  const joints=[];
+  const seam=(c,...pts)=>tube(c,pts,low?6:12);
+  loft(cloth,[[.86,.195,.14],[1,.16,.12],[1.19,.176,.13],[1.36,.26,.17],[1.48,.275,.14],[1.55,.13,.11]],N*2);
+  loft(ink,[[.8,.18,.12],[.91,.215,.14],[1,.17,.122]],N);
+  orb(0,.86,0,.206,.087,.133,ink);
+  loft(trim,[[.968,.185,.136],[1.003,.175,.132]],N);
+  orb(0,1.56,0,.093,.14,.092,skin);
+  for(const i of [-1,1]){
+   const x=i*.125,leg=g.count;
+   seam(ink,[x,.9,0,.102],[x,.7,.014,.11],[x*1.18,.51,.03,.078],[x*1.28,.33,0,.085],[x*1.4,.1,0,.061]);
+   orb(x*1.4,.083,.048,.09,.083,.148,cloth);
+   cut(x*1.4,.031,.05,.094,.027,.154,trim);
+   for(let k=0;k<4;k++)cut(x*1.4,.122+k*.01,.137-k*.014,.056,.006,.009,0xffefcf);
+   const arm=g.count;
+   orb(i*.265,1.413,0,.111,.123,.12,cloth);
+   seam(cloth,[i*.264,1.435,0,.106],[i*.32,1.21,0,.088],[i*.33,1.176,0,.09]);
+   seam(skin,[i*.324,1.2,0,.073],[i*.34,1.107,.03,.08],[i*.355,.94,.089,.046]);
+   orb(i*.355,.896,.092,.06,.077,.057,skin);
+   for(let k=0;k<4;k++)cut(i*(.321+k*.022),.855,.121,.014,.044,.022,skin);
+   cut(i*.303,.91,.124,.022,.044,.026,skin);
+   joints.push([arm,g.count,i,true]);
+   joints.push([leg,arm,i,false]);
+  }
+  loft(skin,[[1.611,.058,.052,.067],[1.651,.128,.099,.033],[1.746,.156,.144],[1.858,.16,.153],[1.98,.134,.126],[2.023,.055,.054]],N*2);
+  for(let i of [-1,1]){
+   cut(i*.062,1.797,.136,.042,.023,.021,0xfff5dc);
+   cut(i*.062,1.797,.155,.014,.016,.009,0x503121);
+   seam(hair,[i*.012,1.842,.157,.012],[i*.11,1.837,.114,.016]);
+   cut(i*.154,1.755,0,.025,.044,.025,skin);
+
+  }
+  cut(0,1.738,.15,.021,.029,.024,skin);
+  cut(0,1.686,.138,.069,.012,.007,0x934937);
+   orb(0,1.93,-.017,.173,.117,.173,hair);
+   for(let j=0;j<(bry?84:114);j++){
+    let a=j*2.39996,y=j/(bry?84:114),r=Math.sqrt(1-y*y),w=bry?.042:.012;
+    cut(.163*r*Math.sin(a),1.921+.118*y+.041*r*Math.cos(a),.166*r*Math.cos(a)-.014,w,w,w,j%3?hair:0x784929)
+   }
+   for(let k=0;k<3;k++)cut(0,1.44-k*.055,.16,.011,.011,.01,trim)
+  g.commit();scene.scale.setScalar(bry?.745:.643);
+  scene.background=new Ae(0x121d30);
+  if(low){
+   const attr=g.mesh.geometry.attributes.position,bind=attr.array.slice(0,g.count*3);
+   scene.userData.motion=(swing,reach)=>{
+    for(const [start,end,i,arm] of joints){
+     const angle=arm?(i>0?reach:reach*.42)-swing*i:swing*i,c=Math.cos(angle),sn=Math.sin(angle),pivot=arm?1.426:.89;
+     for(let j=start*3;j<end*3;j+=3){
+      const y=bind[j+1]-pivot,z=bind[j+2];
+      attr.array[j+1]=pivot+y*c+z*sn;attr.array[j+2]=-y*sn+z*c
+     }
+    }
+    attr.needsUpdate=true
+   }
+  }
+  return {scene,parts:[{phantom20:g.mesh}],pose(){}}
+ }
+ const actors26=[];
+ function show26(id,p,yaw){
+  let a=actors26[id];
+  if(!a){
+   a=actors26[id]=smith26(id,true).scene;a.background=null;Nn.add(a);
+   Nn.userData.family26=actors26
+  }
+  a.visible=true;a.position.copy(p);a.rotation.y=yaw;
+  const q=q25,moving=id===10&&Zn.length()>.2;
+  if(!minimalMotion.matches){
+   const reach=id!==9?0:q.caught?1.63:q.open?.05:q.aim?1.12+Math.sin(q.wait*6)*.48:.2;
+   a.userData.motion(moving?.57*Math.sin(hauntClock25*10):0,reach);
+   a.rotation.x=id===9&&q.open?.32:.02*Math.sin(hauntClock25*2)
+  }
+  a.updateMatrixWorld(true)
+ }
+ // Scene index is the save key. Each half bar is an independent, reconstructible scene.
+ function landmarks26(){
+  const a=s||list[save.book119.last],id=a?.m;
+  tower26(!!(id>=114&&id<=140&&a.args!=='memory'));
+  if(id>=92||!s)bend18(id>=116&&id<=136&&a.args!=='memory'?1:0)
+ }
+ function damage26(){
+  const a=s||list[save.book119.last];
+  if(!a||a.m<92||a.visit||a.side||a.args==='memory'||save.book119.finished&&!s)return 0;
+  if(a.m===92&&a.args==='arrival'&&!q25?.struck)return 0;
+  return a.m<132?1+Math.floor((a.m-92)/5):[8,8,7,7,6,5,4,3,2,1][a.m-132]||0
+ }
+
+ const hp26={c:42,n:110,w:90,s:85,b:770,t:2640};
+ const acid26=0xa7ef36;
+ function army26(q){
+  const group=q.waves[q.loop++];
+  [...group].forEach((type,i)=>{
+   const a=i*2.4,p=spot24(5*Math.sin(a),3*Math.cos(a));
+   let f=spawn(p.x,p.z,p.y,0);
+   f.crown=true;f.acid=type;f.big=type==='t'?2:type==='b'?1:0;
+   f.base=f.hp=Math.round(hp26[type]*(1+.055*damage26()));
+   f.cool=1+i*.39;
+  })
+ }
+ function setup26(q){
+  const [kind,data]=s.args.split(':');
+  Si=indoor()?.29:.39;
+  q.mode=kind;q.pools=[];q.prev=le.clone();q.enemy=base.clone();q.cue=0;q.last=0;
+  q.sites=[[-3,-2],[3,-2],[0,2]].map(a=>spot24(...a));
+  q.guard=100;q.wait=1.6;
+  if(['boss','meet','escape','catch','crossfire','finish'].includes(kind))le.x-=1.65;
+  if(kind==='memory'){q.kid=q.sites[0].clone();q.kid.x+=.55}
+  if(kind==='arrival')q.tables=0;
+  if(kind==="jets"){nl(true);Ls=false}
+  if(kind==="chase"){
+   const [x,y,z]=places[list[stage-1].loc];le.set(x,Math.max(80,y||0),z);nl(true);Ls=false;
+   q.enemy.copy(le);q.enemy.z-=8
+  }
+  if(kind==='boss'){
+   q.part=+data[0];q.mid=+data[1];q.turn=0;
+   let p=q.enemy;
+   boss=spawn(p.x,p.z,p.y,0);q.enemy=boss.root.position;boss.crown=true;boss.big=1;
+   hp=boss.base=[16000,18000,20000,24000,26000][q.part];
+   boss.hp=hp*(q.mid?.5:1);boss.smith=q;invuln=true;
+   q.shard=q.part===3?1:q.part===4&&!q.mid?.5:0;
+   if(q.part===1){nl(true);Ls=false}
+  }
+  if(['fight','nest','defend'].includes(kind)){q.waves=data.split('/');army26(q)}
+  if(kind==='catch'||kind==='escape'){
+   const f=spawn(base.x,base.z,base.y,0);f.crown=true;f.smith=q;q.enemy=f.root.position
+  }
+  if(kind==='void'){
+   q.end=document.createElement('div');
+   q.end.style.cssText='position:fixed;inset:0;z-index:90;background:#020305;display:grid;place-items:center;pointer-events:none;color:#d0c9bf;font:italic clamp(16px,3vw,36px) Georgia';
+   q.end.innerHTML='<svg viewBox="0 0 800 400" style="position:absolute;width:100%;height:100%"><defs><radialGradient id="lair26"><stop stop-color="#5b3b40"/><stop offset="1" stop-color="#020305"/></radialGradient></defs><rect width="800" height="400" fill="url(#lair26)"/><path fill="#100f15" d="M305 260V58L400 25 495 58V260Z"/><path fill="#030305" d="M0 326H208V301H251V276H300V191H335L343 145 382 131 376 99 389 85H411L424 99 418 131 457 145 465 191H500V276H549V301H592V326H800V400H0Z"/></svg><span style="position:relative;top:32%"></span>';
+   document.body.append(q.end)
+  }
+ }
+ function use26(q){
+  if(q.mode==='arrival'){q.tables++;q.step++;chime93();return}
+  if(q.mode==='finish'){
+   q.finalStrike=0;armed=false;prompt.hidden=true;blastSound(true);burst(base.x,base.y+1,base.z,acid26,38);return
+  }
+  if(q.mode==='nest'&&!alive().length){burst(base.x,base.y,base.z,acid26,20);return finish25()}
+  if(q.mode==='defend'){q.guard=Math.min(100,q.guard+30);q.wait=4;chime93();return}
+  chime93();
+  if(++q.step>=q.count)return finish25()
+ }
+ function armyStep26(q,t){
+  const live=alive(),def=q.mode==='defend';
+  if(!live.length){
+   if(q.loop<q.waves.length){army26(q);return}
+   if(q.mode==='nest'){mark=base;put24('Seal the exposed roots',le.distanceTo(mark)<3?'SEAL':'');return}
+   return finish25()
+  }
+  let nearest=Infinity;
+  for(const f of live){
+   const p=f.root.position,k=f.acid,titan=k==='t',heavy=titan||k==='b',d=p.distanceTo(le);
+   if(d<nearest){mark=p;nearest=d}
+   const attackSite=def&&f.brain%2&&d>3&&q.guard>0,target=attackSite?base:le;
+   f.root.rotation.y=Math.atan2(target.x-p.x,target.z-p.z);
+   f.flash=Math.max(0,f.flash-t);f.stun=Math.max(0,f.stun-t*(heavy?4:1));
+   if((f.stun>0&&!heavy)||f.frozen106>0)continue;
+   f.cool-=t;
+   if(f.aim){
+    if((f.timer-=t)>0)continue;
+    const a=f.aim;f.aim=null;
+    if(f.site&&a.distanceTo(base)<3){q.guard-=heavy?19:7;if(q.guard<=0)return retry('Evacuation line breached')}
+    if(k==='s')q.pools.push({p:a,time:5});
+    if(titan){q.wave=p.clone();q.radius=0;blastSound(true)}
+    if(le.distanceTo(a)<(heavy?3.4:2)){
+     const push=heavy&&!block&&!dodge&&!inv;
+     shock(titan?24:heavy?17:k==='c'?5:9);
+     if(push){le.addScaledVector(le.clone().sub(p).normalize(),5);le.y=Math.max(le.y,Dp(le.x,le.z,139));fracture19(le.x,le.y,le.z)}
+    }
+    burst(a.x,a.y+.4,a.z,acid26,7);f.cool=heavy?2.4:1.8;continue
+   }
+   if(p.distanceTo(target)<(k==='s'?20:heavy?4:2.2)&&f.cool<=0){
+    f.aim=target.clone();f.site=attackSite;f.timer=heavy?1.5:k==='c'?.55:.96
+   }else if(p.distanceTo(target)>1.35){
+    const speed=t*({c:6,w:9,n:3.4,b:2.7,t:2,s:2.8}[k])*(1+.04*damage26());
+    if(k==='w')p.lerp(target,Math.min(1,speed/Math.max(.1,p.distanceTo(target))));
+    else move25(p,target,speed)
+   }
+  }
+  if(q.wave){
+   q.radius+=t*6;
+   if(Math.abs(le.distanceTo(q.wave)-q.radius)<.8&&le.y<q.wave.y+1.35)shock(18);
+   if(q.radius>22)q.wave=null
+  }
+  const giant=live.find(f=>f.acid==='t');
+  meter.hidden=!giant;
+  if(giant){ne('enemyV').textContent='ACID TITAN';ne('powerV').style.width=100*giant.hp/giant.base+'%'}
+  q.wait-=t;
+  put24(s.goal+' • '+live.length+' left • '+q.loop+'/'+q.waves.length+(def?' • Gate '+q.guard+'%':''),def&&le.distanceTo(base)<3&&q.wait<=0?'REINFORCE':'')
+ }
+ const patterns26=[
+  ['Hook','Grab','Eye beam','Slam'],
+  ['Intercept','Sweep','Rain','Dive'],
+  ['Rupture','Barrage','Slam','Rail strike'],
+  ['Blitz','Rain','Eye beam','Eruption','Grab'],
+  ['Intercept','Feint','Sweep','Barrage','Rupture','Blitz','Eruption']
+ ];
+ function boss26(q,t){
+  const p=q.enemy,i=q.part,d=p.distanceTo(le),ratio=boss.hp/hp;
+  if(ratio<=(q.mid?0:.5)){
+   if(i===2&&q.mid&&!q.revived){
+    q.revived=true;health=0;setBeam(false);blastSound(true);
+    q.fake=2.8;message('NO PULSE');return
+   }
+   if(q.fake>0){health=1;if((q.fake-=t)>0)return;health=maximum();burst(le.x,le.y+1,le.z,0xffcc22,32)}
+   return finish25()
+  }
+  if(i===4)q.shard=Math.max(0,ratio-.5);
+  if(q.shard&&q.u>=q.next){q.next=q.u+.23;burst(le.x,le.y+1.2,le.z,0xffca28,1)}
+  mark=p;meter.hidden=false;
+  ne('powerV').style.width=ratio*100+'%';
+  ne('enemyV').textContent='ACID SKULL   '+(i+1)+'/5   •   '+Math.ceil(boss.hp)+' / '+hp+(q.shard?'  ◆ SHARD':i===4?'  • SPENT':'');
+  q.wait-=t;q.flash=Math.max(0,(q.flash||0)-t);
+  const v=le.clone().sub(q.prev).multiplyScalar(1/Math.max(.001,t));q.prev.copy(le);
+  const style=beamHeld?'beam':slamming?'slam':action?.move?.name;
+  if(style&&q.last!==style){q.repeat=q.style===style?q.repeat+1:1;q.style=style}
+  q.last=style;q.beam=beamHeld?(q.beam||0)+t:0;
+  if(q.wave){
+   q.radius+=t*11;
+   if(Math.abs(le.distanceTo(q.wave)-q.radius)<1.1&&le.y<q.wave.y+1.7)shock(10);
+   if(q.radius>29)q.wave=null
+  }
+  if(q.drive>0){
+   q.drive=Math.max(0,q.drive-t);const f=1-q.drive/.48;
+   le.copy(q.launch).addScaledVector(q.path,f);le.y=Math.min(135,Math.max(le.y,Dp(le.x,le.z,139)));
+   p.copy(le).addScaledVector(q.path,-.052);
+   if(!q.drive){fracture19(le.x,le.y,le.z);blastSound(true)}
+   put24('Thrown • recover before the next strike');return
+  }
+  if(q.sweep>0){
+   q.sweep=Math.max(0,q.sweep-t);
+   const offset=q.line==='Sweep'?Math.sin(q.sweep*4)*5:0;
+   q.ray.copy(q.impact);q.ray.x+=offset*Math.cos(mt);q.ray.z-=offset*Math.sin(mt);
+   if(beamHeld&&q.shard&&q.clash>0){
+    q.clash-=t;burst(q.ray.x,q.ray.y+1,q.ray.z,0xffcb38,2);
+    put24('Shard holding • release and evade');return
+   }
+   if(q.ray.distanceTo(le)<1.7)shock(9);
+   put24('Sustained beam • keep moving');return
+  }
+  if(q.open>0){
+   q.open-=t;invuln=false;boss.stun=.2;
+   put24('UNSTABLE • strike now  '+Math.max(0,q.open).toFixed(1)+'s');return
+  }
+  invuln=true;boss.stun=0;
+  if(!q.attack){
+   if(d>2.3)p.lerp(le,Math.min(1,t*(i===1?48:16+i*4)/d));
+   else if(d<1.45){p.x+=Math.cos(mt)*t*5;p.z-=Math.sin(mt)*t*5}
+   if(q.wait>0){put24('Guard up • keep moving');return}
+   const chain=patterns26[i];
+   const healing=health<maximum()&&!safe&&q.turn%3===2;
+   const repeated=q.beam>1||q.repeat>=3||healing;
+   q.attack=repeated?(q.beam>1?'Eye beam':'Intercept'):chain[q.turn%chain.length];
+   if(repeated){message(healing?'Bryce is cutting off your recovery':'Bryce reads your attack • change tactics');p.x+=Math.cos(mt)*3;p.z-=Math.sin(mt)*3}
+   q.repeat=0;q.turn++;
+   q.aim=le.clone().add(v.clampLength(0,8).multiplyScalar(.36));
+   q.wait=(1.38-.105*i)*(ratio<.5?.91:1);
+   if(i===1&&q.turn%3===0){p.y=Math.min(132,le.y+12);q.attack='Dive'}
+   if(q.attack==='Intercept'){p.x+=Math.cos(mt)*4;p.z-=Math.sin(mt)*4}
+   if(q.attack==='Slam'||q.attack==='Dive')p.y=Math.min(135,p.y+6);
+   if(q.attack==='Rain'||q.attack==='Sweep'){p.y=Math.min(135,p.y+3);p.z-=5}
+   if(i===3&&q.turn%4===0){
+    // The shard can sustain a short clash. Holding longer burns through the guard.
+    q.attack='Eye beam';q.clash=1.2
+   }
+   if(q.attack==='Barrage'||q.attack==='Eruption')q.salvo=5;
+   if(q.attack==='Grab'||q.attack==='Hook')p.lerp(q.aim,.45);
+   if(['Barrage','Rain','Eruption'].includes(q.attack)){
+    for(let j=0;j<8;j++){let a=j*Math.PI/4;q.pools.push({p:q.aim.clone().add(V(Math.sin(a)*5,0,Math.cos(a)*5)),time:6})}
+   }
+   if(['Eye beam','Sweep'].includes(q.attack))blastSound(false);else chime93()
+  }
+  const a=q.attack,wave=['Slam','Rupture','Dive'].includes(a),linear=['Sweep','Eye beam','Blitz','Rail strike'].includes(a);
+  put24(a.toUpperCase()+' • '+(wave?'rise above the blast':linear?'dodge sideways':a==='Feint'?'wait for the second strike':'leave the ring')+' '+Math.max(0,q.wait).toFixed(1));
+  if(q.salvo&&q.wait<q.salvo*.13){
+   q.pools.push({p:le.clone(),time:3.6,warn:.72});q.salvo--
+  }
+  if(q.wait>0)return;
+  const target=q.aim,delta=le.clone().sub(target);
+  const hit=wave?Math.hypot(delta.x,delta.z)<10&&delta.y<1.8:linear?delta.length()<3.6||beamHeld&&i!==3:delta.length()<3;
+  if(a==='Feint'){q.attack='Grab';q.wait=.7;q.aim=le.clone();return}
+  if(hit){
+   let thrown=!inv&&!block&&!dodge&&['Grab','Blitz','Intercept'].includes(a);
+   shock((i===4&&!q.shard?14:9)+Number(a==='Grab')*3);
+   if(thrown){
+    q.drive=.48;q.launch=le.clone();
+    q.path=V(Math.sin(mt),.21,Math.cos(mt)).multiplyScalar(a==='Grab'?9:24)
+   }
+  }
+  if(wave){q.wave=target.clone();q.radius=0}
+  if(linear){
+   q.line=a;q.impact=target;q.ray=target.clone();
+   q.sweep=a==='Sweep'||a==='Eye beam'?1.65:0;q.flash=.38+q.sweep
+  }
+  else {p.copy(target);p.x+=1.13*Math.cos(mt);p.z-=1.13*Math.sin(mt)}
+  if(wave||i>1)q.pools.push({p:target.clone(),time:3});
+  burst(target.x,target.y+1,target.z,acid26,16);blastSound(true);
+  const rail=i===2&&q.sites.some(r=>r.distanceTo(target)<2.8);
+  q.open=rail?5:q.turn%(i===4?3:2)===0?2.25+i*.13:0;
+  q.wait=.78-i*.09;q.attack=q.aim=null;
+  if(q.open&&!q.sweep&&!q.drive){invuln=false;boss.stun=q.open;message(rail?'Rail support shattered • extended opening':'Energy unstable')}
+ }
+ function task26(q,t){
+  const k=q.mode;q.u+=t;
+  q.pools=q.pools.filter(a=>(a.time-=t)>0);
+  for(const a of q.pools)if(a.warn>0)a.warn-=t;
+  if(q.pools.some(a=>!(a.warn>0)&&le.distanceTo(a.p)<1.65))shock(3);
+  if(k==='memory')q.kid.lerp(q.sites[Math.min(2,q.step)],1-Math.exp(-t*2.4));
+  if(k==='boss')return boss26(q,t);
+  if(q.waves)return armyStep26(q,t);
+  if(k==='void'){
+   if(q.u>3)q.end.lastChild.textContent='“All that power… and still, you failed me.”';
+   if(q.u>11){q.end.remove();finish25()}return
+  }
+  if(k==='chase'){
+   q.enemy.lerp(base,Math.min(1,t*50/Math.max(1,q.enemy.distanceTo(base))));
+   if(!q.gates){
+    const [x,y,z]=places[list[stage-1].loc],from=V(x,Math.max(80,y||0),z);
+    q.gates=[.25,.5,.75].map((v,j)=>{
+     const gate=from.clone().lerp(base,v);gate.x+=Math.sin(j*3.7)*32;gate.y=Math.max(78+18*j,Dp(gate.x,gate.z,139)+9);return gate
+    });q.gates.push(base)
+   }
+   mark=q.gates[q.step];put24(s.goal+' • '+(q.step+1)+'/4');
+   if(le.distanceTo(mark)<14&&++q.step===4)finish25();return
+  }
+  if(k==='arrival'){
+   const radio=['Observatory  /  Unscheduled entry over the bay','Dispatch  /  Why has everyone stopped?','Planet Protectors  /  Central, respond. Central?','Channel 8  /  Pressure wave over the river…'];
+   if(q.u>q.cue*4+2&&q.cue<4){message(radio[q.cue++]);if(q.cue===4)blastSound(false)}
+   mark=q.sites[q.step%3];q.count=4;
+   if(q.u>=18){q.struck=true;impact=1;blastSound(true);burst(base.x,base.y+2,base.z,acid26,45);return finish25()}
+   put24(s.goal,le.distanceTo(mark)<2.5&&q.step<3?'SET TABLE':'');return
+  }
+  if(k==='catch'){
+   mark=q.enemy;
+   if(q.caught){if(q.u-q.caught>1.6){le.z+=7;blastSound(true);fracture19(le.x,le.y,le.z);finish25()}return}
+   if(q.hit){le.copy(base);le.z+=.97;Bo=Xo.rotation.y=Math.PI;q.caught=q.u;message('He caught it. One hand.');setBeam(false)}
+   put24(s.goal);return
+  }
+  if(k==='escape'||k==='crossfire'){
+   if(q.counter){
+    if(!q.aim){q.next=q.u+.12;message(q.counter+' • dodge!')}
+    q.counter=null
+   }
+   if(!q.aim&&q.u>q.next){q.aim=le.clone();blastSound(false)}
+   if(q.aim&&q.u>q.next+1.2){
+    if(le.distanceTo(q.aim)<3&&(s.m!==95||health>45))shock(12);
+    q.ray=q.aim;q.aim=null;q.next=q.u+2;q.flash=.5;burst(q.ray.x,q.ray.y,q.ray.z,acid26,20)
+   }
+   q.flash=Math.max(0,(q.flash||0)-t);
+   if(k==='escape'){
+    mark=q.enemy;
+    if(q.u>14)mark=q.sites[0];
+    if(s.m===126&&q.flash>0){q.open=q.flash;message('Power dip • only half a second')}
+    put24(q.u>14?'Break away • reach the marker':q.aim?'Dodge the acid beam':s.goal);
+    if(q.u>14&&le.distanceTo(mark)<3)finish25();return
+   }
+  }
+  if(k==='jets'||k==='wreck'||k==='collapse'){
+   if(q.u>3&&!q.struck){q.struck=true;blastSound(true);impact=.68;burst(base.x,base.y+2,base.z,acid26,30)}
+   if(!q.struck){mark=base;put24(s.goal);return}
+  }
+  const carry=k==='rescue'||k==='crossfire';
+  q.count=carry?6:['memory','scan','lift'].includes(k)?3:1;
+  mark=carry&&q.step%2?q.sites[2]:q.sites[carry?Math.floor(q.step/2):q.step];
+  if(carry&&q.step===4)mark=spot24(0,-3);
+  if(k==='meet'||k==='catch'||k==='finish')mark=base;
+  if(k==='lift'||k==='collapse'){
+   const close=le.distanceTo(mark)<3;
+   q.hold=close&&block?Math.min(1,q.hold+t*.76):Math.max(0,q.hold-t*.4);
+   if(q.hold===1){q.hold=0;burst(mark.x,mark.y+.3,mark.z,0xada299,8);return use26(q)}
+   put24(s.goal+' • '+(q.step+1)+'/'+q.count+' • '+(close?'Hold BLOCK '+Math.floor(q.hold*100)+'%':'Reach the brace'));return
+  }
+  if(k==='jets')mark=base;
+  if(k==='finish'&&q.finalStrike!=null){
+   q.finalStrike+=t;const u=q.finalStrike;
+   if(u>3)return finish25();
+   q.flash=0;q.open=1;
+   if(u<1){q.ray=base;q.flash=1;burst(base.x,base.y+1,base.z,acid26,3)}
+   else if(u<2){le.lerp(base,.19);le.z+=.18;if(u>1.6)burst(base.x,base.y+1,base.z,0xffd232,4)}
+   else{q.enemy.y=base.y+Math.sin((u-2)*Math.PI)*5;le.y=base.y+Math.sin((u-2)*Math.PI)*3}
+   put24(u<1?'Discharge redirected':u<2?'Break his guard':'One last strike');return
+  }
+  if(k==='finish'&&q.u<3){q.aim=le.clone();put24('Wait for the beam to fracture');return}
+  if(k==='finish'){q.aim=null;q.flash=1;q.ray=q.sites[0]}
+  const d=le.distanceTo(mark);
+  const verb=carry?(q.step%2?'SET DOWN':'RESCUE'):({memory:'REMEMBER',scan:'CHECK',lift:'LIFT',finish:'REDIRECT',meet:'SPEAK'})[k]||'INSPECT';
+  put24(s.goal+(q.count>1?' • '+(q.step+1)+'/'+q.count:''),d<2.7?verb:'')
+ }
+ function draw26(q,put,o,ring,face,t){
+  const level=damage26(),M=o.model;
+  if(level&&!indoor()){
+   for(let [x,z,threshold] of [[places.central[0],places.central[2],1],[places.factory[0],places.factory[2],1],[212,246,2],[places.hq[0],places.hq[2],2],[places.high[0],places.high[2],3],[-23,31,4],[0,-52,5],[Ti,Ei+9,5],[210,181,6],[126,-111,7]]){
+    if(level<threshold||Math.hypot(x-le.x,z-le.z)>95)continue;
+    const mission=(s||list[save.book119.last]).m;
+    if(x===212&&(mission<99||mission===99&&stage===first[99]&&!q?.struck||mission>136))continue;
+    if(x===places.high[0]&&mission<103)continue;
+    if(x===Ti&&!towerDown26)continue;
+    const p=V(x,Dp(x,z,139),z);
+    put(p,.46);for(let j=0;j<14;j++){
+     const w=.32+j%4*.36;
+     o(Math.sin(j*9)*5,w*.33,Math.cos(j*3)*6,w,w*.72,w*.91,j%2?0x554f49:0x393e40,0,j,1)
+    }
+    if(x===212||x===-23){
+     o(6,1,0,2.8,3,11,0x774233,0,.25);
+     for(let i=-3;i<=3;i++)o(4.56,1.54-i*.32,i*1.3,.06,.8,1,0x263039,0,.25)
+    }
+    if(x===places.high[0]){o(3,1,0,1,1,8,0x636870,0,.2);o(3,1,0,9,.25,2,0x414648)}
+    if(mission>=135)continue;
+    o(-4,.045,0,3.1,.07,3.2,0x76ab22,-1);
+    for(let j=0;j<9;j++)o(-6+Math.sin(j+t),1+(j+t)%9*1.8,4,1+j*.32,2,2+j*.32,j?0x444844:0xff692a,j?0:-1,t+j,1)
+   }
+   if(raining26()){
+    put(le);for(let j=0;j<52;j++)o(9*Math.sin(j*6.12),10-(t*14+j*3.17)%10,9*Math.cos(j*4),.022,.7,.022,acid26,-1,.14)
+   }
+  }
+  if(save.wins93.includes(139)&&Math.hypot(le.x-Ti,le.z-Ei)<65&&!indoor()){
+   put(V(Ti+4,Mp,Ei+9));o(0,.93,0,1.6,1.86,.36,0x333846);
+   for(let i=0;i<11;i++)o(0,.35+.12*i,.19,1.1-.22*Math.cos(i),.023,.02,0xc3a76c)
+  }
+  if(q?.k!=='acid')return;
+  const k=q.mode,p=q.enemy;
+  if(k==='memory'){
+   Xo.visible=false;show26(10,le,Bo);show26(11,q.kid,face(q.kid))
+  }
+  if(['boss','meet','catch','escape','crossfire','chase','finish','jets'].includes(k)){
+   const departure=k==='finish'&&q.done&&label.textContent==='Merryburgh';
+   if(departure){
+    const v=p.clone();v.y+=Math.min(100,cin*cin*9);
+    if(cin<1.2)show26(9,v,face(p));put(v);o(0,-3,0,.5,6,.5,acid26,-1)
+   }else show26(9,p,face(p));if(q.open>0&&!q.sweep&&!q.drive)ring(p,1,0xffd448);
+   if(q.flash>0&&q.ray){
+    const a=face(p),b=q.ray;
+    if(M.begin(p.x,p.y,p.z,0))for(let i of [-1,1])M.rod([.136*Math.sin(a)+i*.036*Math.cos(a),1.87,.136*Math.cos(a)-i*.036*Math.sin(a)],[b.x-p.x,b.y-p.y+1,b.z-p.z],.032,.17,acid26,-1)
+   }
+  }
+  if(k==='arrival')for(let j=0;j<q.tables;j++){put(q.sites[j]);o(0,.84,0,1.46,.07,1.13,0xb8824d);o(0,.42,0,.135,.84,.135,0x343038)}
+  if(k==='arrival'&&q.u>13){put(base);o(0,(18-q.u)*8,-6,1.3,12,1.3,acid26,-1,.59)}
+  if(k==='jets'&&!q.struck&&q.u>2.2){
+   q.flash=.4;q.ray=point(Math.round(Math.sin(q.u*9))*9,10-q.u*5,5)
+  }else if(k==='jets')q.flash=0;
+  if(k==='jets')for(let i=-1;i<2;i++){
+   put(base);let y=q.struck?Math.max(0,6-(q.u-3)*9):6;
+   o(i*9,y,10-q.u*5,1,1,6,0x607181,0,q.struck?1:0);o(i*9,y,10-q.u*5,7,.22,2,0x888e9a)
+  }
+  if(k==='chase'&&mark){
+   put(mark,face(mark));for(let j=0;j<26;j++)o(10*Math.cos(j*.24166),10*Math.sin(j*.24166),0,1.12,1.12,.8,acid26,-1)
+  }
+  if(k==='lift'||k==='collapse'||k==='wreck'){
+   put(base);o(0,(k==='lift'?1+q.step:q.struck?1:4),-4,7,1,2,0x676461,0,.24);
+  }
+  if(k==='defend'){
+   for(let i of [-1,1])M.human(base.x+i*.87,base.y,base.z-.2,0,36+i,s.m===113?0x526445:0xea9933,t,0,'distress111')
+  }
+  if(k==='defend'||k==='nest'){put(base);o(0,.75,0,1.5,1.5,1.5,k==='nest'?acid26:0xffae26,0,.25,1)}
+  if(k==='rescue'||k==='crossfire'){
+   let b=q.step%2?le:mark||base;M.human(b.x,b.y+(q.step%2?.58:0),b.z-.35,0,36+q.step,0xe08753,t,0,'distress111')
+  }
+  if(q.aim)ring(q.aim,3,0xff563a);
+  if(q.part===2)for(let a of q.sites){put(a);o(0,1,0,.45,2,.46,0xffc74b)}
+  if(q.wave)ring(q.wave,q.radius,acid26);
+  for(let a of q.pools){if(a.warn>0){ring(a.p,1.65,0xff5040);continue}put(a.p);o(0,.08,0,2.7,.08,2.7,acid26,-1)}
+  if(mark&&!callback&&!boss&&!q.waves)ring(mark,.78,0xffcf4b);
+  for(let f of foes){
+   if(!f.acid||!f.hp)continue;
+   let b=f.root.position,k=f.acid,h=({b:1.55,t:3.3,c:.52,w:.85,n:1,s:.94})[k],c=f.flash?0xfffaf0:0x315434;
+   if(M.begin(b.x,b.y,b.z,face(b))){
+    const ball=(x,y,z,w,r,d,col)=>M.oval(x*h,y*h,z*h,w*h,r*h,d*h,col,0,8);
+    ball(0,1,0,.4,.61,.32,c);ball(0,1.51,.17,.31,.32,.29,0x638a34);
+    for(let i of [-1,1]){
+     let v=i*.12*Math.sin(7*t);
+     ball(i*.139,1.56,.428,.085,.045,.038,acid26);
+     ball(i*.2,.41,v,.145,.42,.16,c);
+     ball(i*.42,1.02,f.aim?.42:-v,.162,.39,.205,c);
+     ball(i*.35,1.34,0,.21,.14,.19,acid26);
+     if(k==='w')ball(i*.79,1.4+v,-.22,.66,.085,.38,acid26);
+     if(k==='s')ball(i*.22,1.5,-.26,.24,.29,.25,acid26)
+    }
+   }
+   put(b);o(0,2*h,0,1.2,.076,.07,0x212425);o(0,2*h,.05,1.2*f.hp/f.base,.056,.08,acid26,-1);
+   if(f.aim)ring(f.aim,f.big?3.4:2,0xff543e)
+  }
+ }
+ function raining26(){return damage26()>=3&&s?.m<132&&!indoor()&&hauntClock25%32<damage26()*1.6}
+ const haze26=document.createElement('div');
+ haze26.style.cssText='position:fixed;inset:0;z-index:2;pointer-events:none;background:linear-gradient(#506511aa,transparent 80%),radial-gradient(transparent 34%,#0c1209cc);display:none';
+ document.body.append(haze26);
+ let wet26=0;
+ // A sparse procedural score. Leave the silent calls and memorial unscored.
+ let pulse26=0,bar26=0;
+ function soundscape26(t,level){
+  if(!Pt||!Sn||!jn||!zo||callback||indoor()||!level||[100,122,130,139].includes(s?.m)||q25?.mode==='void')return;
+  pulse26-=t;if(pulse26>0)return;
+  const recovering=s?.m>=132,rate=boss?1.25:recovering?4:2.4+level*.32;
+  pulse26=rate;
+  const play=(start,end,len,vol,wave)=>{
+   const a=Pt.createOscillator(),g=Pt.createGain(),now=Pt.currentTime;
+   a.type=wave;a.frequency.setValueAtTime(start,now);a.frequency.exponentialRampToValueAtTime(end,now+len);
+   g.gain.setValueAtTime(.0001,now);g.gain.linearRampToValueAtTime(vol*jn/100,now+.15);
+   g.gain.exponentialRampToValueAtTime(.0001,now+len);
+   a.connect(g).connect(zo);a.start(now);a.stop(now+len+.02)
+  };
+  const note=(recovering?[146.83,185,220,164.81]:[73.42,69.3,55,51.91,55,73.42])[bar26++%(recovering?4:6)];
+  play(note,note,rate,.054,'triangle');play(note*1.5,note*(recovering?1.5:1.47),rate,.04,'sine');
+  if(!recovering&&level<=4&&bar26%3===0)play(650,385,1.7,.022,'triangle');
+  if(!recovering&&bar26%4===0)play(108,28,1.48,.04,'sawtooth')
+ }
+ function weather26(t){
+  landmarks26();const level=damage26();wardrobe84.wear26(level);soundscape26(t,level);haze26.style.display=level?'block':'none';haze26.style.opacity=String(level*.104);
+  if(!callback&&raining26()&&!boss){wet26+=t;if(wet26>4){shock(2);wet26=2.5}}else wet26=0
+ }
  let q25=null,model25=null,hauntClock25=0,visit25=null,due25=8;
  const veil25=document.createElement('div'),banner25=document.createElement('div');
  veil25.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at center,transparent 18%,#68271142 61%,#12091bee);display:none';
@@ -10510,10 +11313,11 @@ const arc=(()=>{
   let src=Pt.createBufferSource();src.buffer=n;src.connect(zo);src.onended=()=>src.disconnect();src.start()
  }
  function clear25(){
+  q25?.end?.remove();for(let a of actors26)if(a)a.visible=false;
   q25=visit25=null;banner25.hidden=true;veil25.style.display='none';if(model25)model25.scene.visible=false;
  }
  function ambient25(t){
-  let h=mood25();hauntClock25+=t;
+  weather26(t);let h=mood25();hauntClock25+=t;
   veil25.style.display=h?'block':'none';
   if(!!q25?.sun!==veil25.hot){veil25.hot=!!q25?.sun;veil25.style.background=veil25.hot?'radial-gradient(transparent,#ffcd87ba)':'radial-gradient(ellipse at center,transparent 18%,#68271142 61%,#12091bee)'}if(h)veil25.style.opacity=String(Math.min(.95,h*.145+(minimalMotion.matches?0:.084*Math.sin(hauntClock25*.47))));
   if(!h||callback||indoor()||q25?.fake||boss){visit25=null;return}
@@ -10537,6 +11341,7 @@ const arc=(()=>{
   const a=s.args.split('/'),n=+s.args;
   q25={k,n,a,items:a[0].split(';'),step:0,u:0,hold:0,open:0,loop:0,hit:0,next:2,ix:0,slots:[],hint:'',fake:0};
   const q=q25;
+  if(k==="acid")return setup26(q);
   if(['watch','pick','choose','echo','loop','mask'].includes(k))Si=.34;
   if(['guide','tail','dark'].includes(k)){q.follow=spot24(0,k==='tail'?-2:4);q.safe=le.clone();q.prevPos=le.clone();q.dist=0}
   if(k==='stalk'){le.z=base.z+1;q.hunter=spot24(0,-6)}
@@ -10563,6 +11368,7 @@ const arc=(()=>{
  function decide25(){
   const q=q25;if(!q||q.done)return;
   const {k,n,ix:i,a}=q;armed=false;prompt.hidden=true;
+  if(k==='acid')return use26(q);
   if(k==='choose')return finish25(a[i+1]);
   if(k==='trace'){
    message(q.items[q.step]);chime93();
@@ -10688,7 +11494,7 @@ const arc=(()=>{
   put24(task,verb)
  }
  function task25(t){
-  const q=q25,{k,n,a,items}=q;
+  const q=q25,{k,n,a,items}=q;if(k==="acid")return task26(q,t);
   if(s.loc==='bridge'&&(Math.abs(le.z-base.z)>4.4||le.y<base.y-1)){le.copy(point(0,2));Zn.set(0,0,0);message('Back on the bridge')}
   if(s.loc==='bridge')for(const f of foes){f.root.position.z=dt(f.root.position.z,base.z-4,base.z+4);f.root.position.y=base.y}
   if(s.loc==='hollow'&&age>q.next&&!boss){q.next=age+4+Math.random()*10;hush25()}
@@ -10827,6 +11633,9 @@ const arc=(()=>{
    }
    for(let j=-2;j<=2;j++)box(j*.065,2.08+.011*j*j,.28,.047,.068,.03,ink,.21*j)
   }
+  for(let a of actors26)if(a)a.visible=false;
+  draw26(q,put,o,ring,face,t);
+  if(q?.k==='acid')return;
   if(visit25){let p=visit25.p;if(visit25.model)show25(p,face(p));else crow(p)}
   if(h>1&&!indoor()){
    for(let [x,z] of [[-24,35],[44,36],[3,45],[215,244],[-74,32],[-143,145],[11,-53],[122,-111]]){
@@ -11707,7 +12516,7 @@ const arc=(()=>{
     return [x+w*Math.sin(a),y,z+d*Math.cos(a)]
    })
   }
-  return {mesh,ball,tube,face,sheet,loft,reset(){m=n=0;xf=null},frame(f){xf=f},commit(){
+  return {mesh,ball,tube,face,sheet,loft,get count(){return n},reset(){m=n=0;xf=null},frame(f){xf=f},commit(){
    mesh.userData.count20=n;geo.setDrawRange(0,m);pos.needsUpdate=col.needsUpdate=geo.index.needsUpdate=true
   }}
  }
@@ -11983,7 +12792,12 @@ const arc=(()=>{
   cin+=t;clockV+=t;bn+=t;if(end112){cut112(t);return}zp(t);
   let p=boss?.root.position||base,ang=minimalMotion.matches?0:Math.min(cin,5)*.16;
   perform118();
-  if(q25&&(label.textContent==='Phantom'||q25.k==='mask')&&(boss||q25.k==='mask')){
+  if(q25?.mode==='finish'&&q25.done&&label.textContent==='Merryburgh'){
+   at.position.set(p.x+3,p.y+1,p.z+7);at.lookAt(p.x,p.y+Math.min(50,cin*cin*8),p.z)
+  }else if(q25?.k==='acid'&&['Bryce','Acid Skull'].includes(label.textContent)&&['memory','meet','boss','catch','escape','crossfire','finish','jets'].includes(q25.mode)){
+   let v=q25.kid||q25.enemy,a=Math.atan2(le.x-v.x,le.z-v.z)+.33-ang*.38,y=q25.kid?1.14:1.76;
+   at.position.set(v.x+1.53*Math.sin(a),v.y+y+.13,v.z+1.53*Math.cos(a));at.lookAt(v.x,v.y+y-.1,v.z)
+  }else if(q25&&(label.textContent==='Phantom'||q25.k==='mask')&&(boss||q25.k==='mask')){
    at.position.set(p.x+1.2+ang,p.y+2.1,p.z+3.7);at.lookAt(p.x,p.y+1.7,p.z)
   }else if(s.kind==='chase'&&!minimalMotion.matches){
    const q=van23(0);at.position.set(q.x-10+ang*7,q.y+3.8-ang,q.z+7);at.lookAt(q.x,q.y+1.1,q.z)
@@ -12263,6 +13077,7 @@ const arc=(()=>{
  let suspended114=null;
  function suspend114(){
   if(q25?.fake||q25?.reveal){Go('WAIT FOR THE VISION TO CLEAR');return false}if(s?.kind==='grab'){Go('FINISH THE BRIDGE CROSSING FIRST');return false}
+  if(q25?.mode==='void')return false;
   if(s?.side){Go('FINISH THE EVACUATION FIRST');return false}
   if(s?.visit){Go('LEAVE CRYON’S HOUSE FIRST');return false}
   if(callback||!s||end112){Go('FINISH THE SCENE FIRST');return false}
@@ -12284,7 +13099,7 @@ const arc=(()=>{
   Zt=q.Zt;Ut=q.Ut;Ht=q.Ht;Bo=q.Bo;Xo.rotation.y=Bo;mt=q.mt;Si=q.Si;inv=1.4;Rp();Go('STORY RESUMED')
  }
  function remember119(i){
-  const b=save.book119,part=i>=first[63]?12+act25(list[i].m):i>=first[42]?7+Math.floor((list[i].m-42)/4):i>=first[38]?6:i>=first[33]?5:i>=first[28]?4:i>=first[24]?3:i>=first[19]?2:Number(i>=cut119);
+  const b=save.book119,part=i>=first[92]?18+Math.floor((list[i].m-92)/5):i>=first[63]?12+act25(list[i].m):i>=first[42]?7+Math.floor((list[i].m-42)/4):i>=first[38]?6:i>=first[33]?5:i>=first[28]?4:i>=first[24]?3:i>=first[19]?2:Number(i>=cut119);
   if(!list[i])return;
   b.last=i;
   if(!b.seen.includes(i))b.seen.push(i);
@@ -12309,7 +13124,7 @@ const arc=(()=>{
   const b=save.book119,r=b.replay23;if(!r)return;
   Object.assign(b,{last:r.last,cold:r.cold,finished:r.finished,mode:r.mode});
   save.voltaic=r.voltaic;save.hurt113=r.hurt;delete b.replay23;
-  if(save.wins93.length===titles.length&&save.wins93.includes(62)){b.last=first[91];b.finished=true;b.cold=0}
+  if(save.wins93.length===titles.length&&save.wins93.includes(62)){b.last=first[141];b.finished=true;b.cold=0}
   saveRecord()
  }
  function return23(){
@@ -12349,7 +13164,7 @@ const arc=(()=>{
    remember119(i);saveRecord()
   }
   document.body.classList.add('playingV','patrolling');ne('track9').hidden=radar.hidden=false;
-  let [x,y,z]=places[s.enterSite||s.loc];
+  landmarks26();let [x,y,z]=places[s.enterSite||s.loc];
   if(s.enterSite){const v=venues16[s.enterSite];x=v.x;z=v.z+9;y=null}
   le.set(x,125,z);for(let n=0;n<12;n++)cityExpansion.update();
   if(s.kind==='fly'&&s.loc==='clinic')y=null;
@@ -12460,6 +13275,9 @@ const arc=(()=>{
   }
   if(s.visit){abort();ol();return}
   let n=stage+1;
+  if(s.haunt==='acid'&&s.args.startsWith('boss:')&&list[n]?.args?.startsWith('boss:')){
+   const carry=health;openScene(n);health=Math.min(maximum(),carry+Math.ceil(maximum()*.2));return
+  }
   if(s.haunt==='final'&&list[n]?.haunt==='final'){
    const carry=health;openScene(n);health=Math.min(maximum(),carry+Math.ceil(maximum()*.11));return
   }
@@ -12475,7 +13293,10 @@ const arc=(()=>{
   else if(save.wins93.length===titles.length)save.book119.finished=true;
   else {save.book119.mode='full';n=first[timeline119.find(i=>!save.wins93.includes(i))];remember119(n)}
   saveRecord();
-  if(!replayEnd&&[66,69,73,80,81,84,87,88,89].includes(id)&&list[n]){
+  if(!replayEnd&&id===141){
+   abort();ol();Go('MERRYBURGH   /   FREE ROAM');return
+  }
+  if(!replayEnd&&[92,93,94,95,99,100,109,115,121,129,130,131,139,66,69,73,80,81,84,87,88,89].includes(id)&&list[n]){
    if(unlockText){save.seen114=false;intro114=3}openScene(n);return
   }
   speak('Channel 8|'+bulletins118[id]+'|Mission complete  /  '+number93(id)+'|'+titles[id]+(replayEnd?'   •   Replay complete. Campaign checkpoint restored.':list[n]?'   •   Next up — '+titles[list[n].m]:'   •   Campaign complete. Free roam is open.'),()=>{
@@ -12982,7 +13803,7 @@ const arc=(()=>{
    if(smash112(p,1.1)){boss.stun=Math.max(.95,boss.stun||0);message('Debris hit • Strike now')}
   }
   rubble112(t);rest112=Math.max(0,rest112-t);age+=t;clockV+=t;lock=Math.max(0,lock-t);delay-=t;cue.hidden=delay<=0;
-  if(health<=0){restart108();return}
+  if(health<=0&&!q25?.revived){restart108();return}
   if(s.loc==='plant'&&indoor()&&s.kind!=='wire'&&!invuln){
    const dx=Math.abs(Math.abs(le.x-base.x)-6.5),z=le.z-base.z;
    foley111.buzz(Math.hypot(dx,z-5*dt(Math.round(z/5),-1,1))+4)
@@ -14478,16 +15299,17 @@ const arc=(()=>{
   },true));
   if(!b.replay23)intro.append(button('PLAY PHANTOM • ALL 6 ACTS',()=>replay23(first[63],'catch',91),true));
   if(!stored)intro.querySelector('p').textContent+=' • Session only. Export a save in Settings.';
-  for(let part=0;part<18;part++){
-   const begin=part>=12?63+(part-12)*5:part>=7?42+4*(part-7):[0,15,19,24,28,33,38][part],end=part>=12?Math.min(92,begin+5):part>=7?begin+4:[15,19,24,28,33,38,42][part],index=first[begin];
-   const el=card(part>=12?"PHANTOM   /   ACT "+(part-11):part>=7?"MERRYBURGH   /   ACT "+(part-6):part===6?'07   /   ABSURDAL ZERO   •   ACT VI':part===5?'06   /   ABSURDAL ZERO   •   ACT V':part===4?'05   /   ABSURDAL ZERO   •   ACT IV':part===3?'04   /   ABSURDAL ZERO   •   ACT III':part===2?'03   /   ABSURDAL ZERO   •   ACT II':part?'02   /   ABSURDAL ZERO   •   ACT I':'01   /   15 MISSIONS',part>=12?acts25[part-12]:part>=7?ashActs[part-7]:part===6?'Absolute Authority':part===5?'Against the Cold':part===4?'Frozen Minds':part===3?'The Invader':part===2?'Below Zero':part?'Cold Front':'Voltaic',part>=12?"Phantom "+(begin-62)+"–"+(end-63)+" • "+list[index].goal:part>=7?"Missions "+(begin+1)+"–"+end+" • "+list[index].goal:part===6?'Missions 39–42 • Breach the stronghold, confront Absurdal Zero and help the survivors.':part===5?'Missions 34–38 • Brave the whiteout, test the prototype and breach the perimeter.':part===4?'Missions 29–33 • Find the missing fourteen and defend the evacuation line.':part===3?'Track the freeze through Merryburgh and keep an evacuation route open.':part===2?'Visit Cryon, rescue stranded residents and trace the ice across five missions.':part?'Three playable flashbacks lead into the aftermath of Voltaic and onwards to Below Zero.':'Follow Bryan from the Royal Exchange to the rail yard. Early Cold Front missions unfold along the way.',part?'#81e2ff':'#ffcc43');
-   el.append(button(part>=12?"START ACT "+(part-11):part>=7?"START ACT "+(part-6):part===6?'START ACT VI':part===5?'START ACT V':part===4?'START ACT IV':part===3?'START ACT III':part===2?'START ACT II':part?'START WITH FLASHBACK':'START VOLTAIC',()=>replay23(index,part?'catch':'full',end-1)));
+  if(!b.replay23)intro.append(button('PLAY ACID SKULL • WITH EPILOGUE',()=>replay23(first[92],'catch',141),true));
+  for(let part=0;part<28;part++){
+   const begin=part>=18?92+(part-18)*5:part>=12?63+(part-12)*5:part>=7?42+4*(part-7):[0,15,19,24,28,33,38][part],end=part>=18?begin+5:part>=12?Math.min(92,begin+5):part>=7?begin+4:[15,19,24,28,33,38,42][part],index=first[begin];
+   const el=card(part>=26?"EPILOGUE   /   "+(part-25):part>=18?"ACID SKULL   /   ACT "+(part-17):part>=12?"PHANTOM   /   ACT "+(part-11):part>=7?"MERRYBURGH   /   ACT "+(part-6):part===6?'07   /   ABSURDAL ZERO   •   ACT VI':part===5?'06   /   ABSURDAL ZERO   •   ACT V':part===4?'05   /   ABSURDAL ZERO   •   ACT IV':part===3?'04   /   ABSURDAL ZERO   •   ACT III':part===2?'03   /   ABSURDAL ZERO   •   ACT II':part?'02   /   ABSURDAL ZERO   •   ACT I':'01   /   15 MISSIONS',part>=18?acts26[part-18]:part>=12?acts25[part-12]:part>=7?ashActs[part-7]:part===6?'Absolute Authority':part===5?'Against the Cold':part===4?'Frozen Minds':part===3?'The Invader':part===2?'Below Zero':part?'Cold Front':'Voltaic',part>=18?number93(begin)+" – "+number93(end-1)+" • "+list[index].goal:part>=12?"Phantom "+(begin-62)+"–"+(end-63)+" • "+list[index].goal:part>=7?"Missions "+(begin+1)+"–"+end+" • "+list[index].goal:part===6?'Missions 39–42 • Breach the stronghold, confront Absurdal Zero and help the survivors.':part===5?'Missions 34–38 • Brave the whiteout, test the prototype and breach the perimeter.':part===4?'Missions 29–33 • Find the missing fourteen and defend the evacuation line.':part===3?'Track the freeze through Merryburgh and keep an evacuation route open.':part===2?'Visit Cryon, rescue stranded residents and trace the ice across five missions.':part?'Three playable flashbacks lead into the aftermath of Voltaic and onwards to Below Zero.':'Follow Bryan from the Royal Exchange to the rail yard. Early Cold Front missions unfold along the way.',part?'#81e2ff':'#ffcc43');
+   el.append(button(part>=26?"START RECONSTRUCTION":part>=18?"START ACT "+(part-17):part>=12?"START ACT "+(part-11):part>=7?"START ACT "+(part-6):part===6?'START ACT VI':part===5?'START ACT V':part===4?'START ACT IV':part===3?'START ACT III':part===2?'START ACT II':part?'START WITH FLASHBACK':'START VOLTAIC',()=>replay23(index,part?'catch':'full',end-1)));
    el.querySelector('p').append(' • Section replay keeps your campaign checkpoint.');
    const best=b.best[part];
    if(Number.isInteger(best)&&list[best]&&best>index)el.append(button('FURTHEST  /  '+number93(list[best].m),()=>replay23(best,part?'catch':'full',end-1),true));
    const pick=button('CHOOSE MISSION',()=>{
     lists.replaceChildren();
-    const head=card('STORY MODE',part>=12?acts25[part-12]:part>=7?ashActs[part-7]:part===6?'Absolute Authority':part===5?'Against the Cold':part===4?'Frozen Minds':part===3?'The Invader':part===2?'Below Zero':part?'Cold Front':'Voltaic','Start any mission at its opening or return to a recent objective. Your furthest checkpoint stays available.','#78e6ff');
+    const head=card('STORY MODE',part>=18?acts26[part-18]:part>=12?acts25[part-12]:part>=7?ashActs[part-7]:part===6?'Absolute Authority':part===5?'Against the Cold':part===4?'Frozen Minds':part===3?'The Invader':part===2?'Below Zero':part?'Cold Front':'Voltaic','Start any mission at its opening or return to a recent objective. Your furthest checkpoint stays available.','#78e6ff');
     head.style.gridColumn='1 / -1';head.append(button('‹ SECTIONS',()=>board(5),true));
     for(let m=begin;m<end;m++){
      const i=first[m],recent=seen.filter(k=>list[k].m===m&&k!==i).sort((a,b)=>b-a);
@@ -14538,7 +15360,7 @@ const arc=(()=>{
   scene.background=new Ae(0x121d30);
   return {scene,pose:(t,r=0)=>grip19(arms,t,r,0,0),parts:[{phantom20:king.mesh},{phantom20:arms.mesh}]}
  }
- return {ambient25,get dread25(){return mood25()},get back25(){return q25?.k==="stalk"},get lost25(){return q25&&['hide','run','stalk','dark'].includes(q25.k)},galleryPhantom20,get night22(){return s?.m===62},get spanClosed18(){return gap18>0||s?.loc==="span18"},get grabbing18(){return !!deadline18},get seam121(){
+ return {smith26,get quiet26(){return [100,122,130,139].includes(s?.m)},get recovered26(){return save.wins93.includes(141)},get looking26(){return q25?.mode==='arrival'&&q25.u>6},get damage26(){return damage26()},get shard26(){return q25?.shard||0},ambient25,get dread25(){return mood25()},get back25(){return q25?.k==="stalk"},get lost25(){return q25?.mode==="memory"||q25&&['hide','run','stalk','dark'].includes(q25.k)},galleryPhantom20,get night22(){return s?.m===62},get spanClosed18(){return gap18>0||s?.loc==="span18"},get grabbing18(){return !!deadline18},get seam121(){
  if(op24&&mark&&!callback){
   if(op24.type==='thaw'&&!op24.wait&&le.distanceTo(mark)<10)return mark.clone().add(V(0,1,0));
   if(op24.type==='intercept'&&phase%2===0&&ct&&le.distanceTo(mark)<35)return mark
@@ -14555,7 +15377,7 @@ const arc=(()=>{
    if(enter>=0&&enter<Math.min(l+u,r+v,k))k=enter
   }
   if(k<1){p.x=le.x+x*k;p.z=le.z+z*k}
- },get brace118(){return s?.gate118&&mark&&le.distanceTo(mark)<2.25?used:0},leads111,stop95,entry,story119,migrate93,briefing(){
+ },get brace118(){if(q25?.mode==='lift'||q25?.mode==='collapse')return q25.hold;return s?.gate118&&mark&&le.distanceTo(mark)<2.25?used:0},leads111,stop95,entry,story119,migrate93,briefing(){
   if(!s)return ['',''];
   if(q25)return [s.goal,s.script?.split('|')[1]||'',q25.hint];if(s.m===62||s.bed19)return [s.bed19?'Walk to the bed and select Sleep.':s.change19?'Open the wardrobe by the bedroom window.':'Descend to the Crown Court entrance and land.','Dispatch has taken over the night shift.',s.bed19?'The bed is beside the bedside table.':s.change19?'Your pyjamas are in the wardrobe.':'The radio is quiet.'];
   if(op24)return [op24.tip||'Keep attackers away from the blue ring. Return to the ring to repair damage.',s.risk||s.script?.split('|')[1]||s.goal,s.lead];
@@ -14576,7 +15398,7 @@ const arc=(()=>{
   const context=!callback&&lines[1]?lines[0]+' — '+lines[1]:'';
   const tip={route:'Fly through the marked checkpoints in order.',fly:'Follow the marker to your destination.',walk:s.rescue?'Bring each person to the marked safe point.':'Move to each marked spot in sequence.',fight:'Defeat the marked attackers and clear each wave.',wire:'Follow the displayed colour sequence to reconnect the circuit.'}[s.kind];
   return [[s.goal!==job.task?s.goal:'',tip].filter(Boolean).join('  •  '),context]
- }, get vault117(){return s?.loc==="vault117"?base:null},get chamber117(){return s?.loc==="vault117"&&!callback},get invasion116(){return s?.m>=28&&s.m<42},get whiteout116(){if(s?.style==='zero'&&phase===3&&boss?.attack117&&!callback)return .64;return s?.storm116&&!callback?(s.kind==="route"?.51+phase*.047:.73):0},get ashLevel(){return ashLevel()},get cold119(){return save.book119?.cold||0},closed121(x,z){return (s?.m>=24&&s.m<63&&!indoor()||s?.m>=63&&s.m<=89&&!indoor())&&s.kind!=='route'&&s.kind!=='fly'&&Math.hypot(x-base.x,z-base.z)<24},launch:()=>startArc(save.book119.last||0),clean,draw,step,intro,get live(){return !!s},get scene(){return !!callback||!!op24?.show},get locked(){return lock>0||!!q25&&(this.lost25||s.loc==='hollow'||s.args==='sleep')},get storm(){return !!s&&s.m>=8&&s.m<14},get covered(){return indoor()},pad(hit){
+ }, get vault117(){return s?.loc==="vault117"?base:null},get chamber117(){return s?.loc==="vault117"&&!callback},get invasion116(){return s?.m>=28&&s.m<42},get whiteout116(){if(s?.style==='zero'&&phase===3&&boss?.attack117&&!callback)return .64;return s?.storm116&&!callback?(s.kind==="route"?.51+phase*.047:.73):0},get ashLevel(){return ashLevel()},get cold119(){return save.book119?.cold||0},closed121(x,z){return (s?.m>=24&&s.m<63&&!indoor()||s?.m>=63&&s.m<=89&&!indoor())&&s.kind!=='route'&&s.kind!=='fly'&&Math.hypot(x-base.x,z-base.z)<24},launch:()=>startArc(save.book119.last||0),clean,draw,step,intro,get live(){return !!s},get scene(){return !!callback||!!op24?.show},get locked(){return q25?.mode==="memory"||lock>0||!!q25&&(this.lost25||s.loc==='hollow'||s.args==='sleep')},get storm(){return !!s&&s.m>=8&&s.m<14},get covered(){return indoor()},pad(hit){
   if(op24?.show){for(const k of [0,1,9,12,13,14,15])if(hit(k))return key24(k);return true}
   if(armed&&(op24||q25)&&(hit(0)||hit(12))){use();return true}
   if(callback){if(hit(0)||hit(9))next(hit(9));return true}
@@ -14975,20 +15797,22 @@ let wet114=false,entry114=-99;const canals114=[];let streetStep;const cityExpans
  }
  function dist(c,x,z){return Math.hypot(Math.max(c.x0-x,0,x-c.x1),Math.max(c.z0-z,0,z-c.z1));}
  function build(c,far=false,atlas=null){
-  const put8=atlas?((x,z,w,d,hi,lo=-80)=>{if(w>=1.4&&d>=1.4&&hi-lo>2)atlas.buildings.push([x,z,w,d,hi-lo])}):Mn;
+  const put8=atlas?((x,z,w,d,hi,lo=-80)=>{if(w>=1.4&&d>=1.4&&hi-lo>2)atlas.buildings.push([x,z,w,d,hi-lo])}):((x,z,w,d,hi,lo=-80,...args)=>Mn(x,z,w,d,compress(hi),compress(lo),...args));
   const financeSigns=[],parked=[];
   let seed=(c.a*83219+c.b*17381+941)>>>0;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
   const first=Vo.length, {x0,x1,z0,z1,x,z,kind}=c,w=x1-x0,d=z1-z0;
-  const box=(x,y,z,w,h,d,color,fac=0)=>{if(!far)He(x,y,z,w,h,d,color,fac)},tiers=[];box.near=!far;
+  const ruined=!atlas&&ruin26&&kind!=='canal'&&Math.abs(c.a*37+c.b*19)%10<ruin26;
+  const compress=y=>ruined&&y>-24.8?-24.8+(y+24.8)*.14:y;
+  const box=(x,y,z,w,h,d,color,fac=0)=>{if(!far)He(x,compress(y),z,w,compress(y+h/2)-compress(y-h/2),d,ruined&&y>-23?0x53514b:color,ruin26>=5&&fac?0:fac)},tiers=[];box.near=!far;
   const floor=-24.8;
   const steel=0x32404b,sand=0xe0caaa,snow=0xe4e4d9,coal=0x192731,gold=0xe1a844,bulb=0xffdf94,lime=0xaddb36,leaf=0x356443;
   const pick=a=>a[Math.floor(rand()*a.length)];
-  const beam=(...p)=>{if(!far)cu(...p)};
+  const beam=(...p)=>{if(!far&&!ruined)cu(...p)};
   function solid(a,b,W,D,lo,hi,col,f=0){
    box(a,floor+(lo+hi)/2,b,W,hi-lo,D,col,f);put8(a,b,W,D,floor+hi,floor+lo,'district')
   }
   function sign(text,a,h,b,W,H,face,bg='#192a34',fg='#ffdf9a'){
-   if(far)return;
+   if(far||ruined)return;
    const [g,t]=Er(384,72);g.fillStyle=bg;g.fillRect(0,0,384,72);g.strokeStyle=g.fillStyle=fg;
    g.lineWidth=2;g.strokeRect(4,4,376,64);g.textAlign='center';g.font='bold 37px sans-serif';g.fillText(text,192,49,348);
    const o=Kn(new ki(W,H),new zt({map:t}),a,floor+h,b);o.rotation.y=face>0?0:Math.PI;
@@ -15189,7 +16013,7 @@ let wet114=false,entry114=-99;const canals114=[];let streetStep;const cityExpans
     box(a,floor+.067,b,1.86,.032,D+2,0xcbb89b)
    }
    function gable(A,B,U,V,h,r){
-    if(!far){
+    if(!far&&!ruined){
      let start=Jc.length;
      box(A,floor+h+r/2,B,U,r,V,brick);
      for(let i=start;i<Jc.length;i+=3)if(Jc.data[i+1]>floor+h+r/2)Jc.data[i]=A;
@@ -15558,10 +16382,16 @@ let wet114=false,entry114=-99;const canals114=[];let streetStep;const cityExpans
   const a=active.get(c.id);if(keep)preview(c,a.colliders);unload(c)
  }
  function cell(x){let i=0;while(i<25&&cuts[i+1]<=x)i++;return i-10}
- let last='',badge,prevX=Infinity,prevZ=Infinity,queue=[];
+ let ruin26=0,last='',badge,prevX=Infinity,prevZ=Infinity,queue=[];
  function update(){
   if(shopInside)return;
   const x=le.x,z=le.z,streamStart=performance.now();
+  const damage=combat.patrol.arc.damage26;
+  if(damage!==ruin26){
+   ruin26=damage;prevX=Infinity;
+   for(const a of active.values())unload(a.c);
+   for(const id of distant.keys())removeFar(id)
+  }
   if(Math.abs(x-prevX)+Math.abs(z-prevZ)>7){
    prevX=x;prevZ=z;
    for(const id of active.keys()){const c=byId.get(id),d=dist(c,x,z);if(d>215)release(c,d<390)}
@@ -17501,6 +18331,10 @@ if(k!==last){last=k;if(!badge){badge=document.createElement('div');badge.style.c
    let pair=[['Did we miss the tram?','Next one’s coming.'],['Fancy a coffee?','I’ll get this one.'],['Hear that thunder?','I left my coat at home.']][sunClock.y>.4?2:Math.floor(index/4)%2];
    line=pair[index%2];if(index%2)p=other
   }
+  const arc=combat.patrol.arc;
+  if(arc.looking26)line='Is that getting closer?';
+  else if(arc.damage26&&index%3===0)line=arc.damage26>3?'Keep moving. We can’t go back.':'The street is burning!';
+  else if(!arc.damage26&&arc.recovered26&&index%6===0)line='Thanks for bringing us home, Poison Skull.';
   if(!line)return;
   let v=new wu(p.px,Mp+2.07,p.pz).project(at);
   if(v.z>1||v.z<0||Math.abs(v.x)>.74||v.y>.57)return;
@@ -17715,7 +18549,7 @@ if(k!==last){last=k;if(!badge){badge=document.createElement('div');badge.style.c
    }
    beeps17++;nextBell17=clock+.662
   }
-  if(shopInside)return;
+  if(shopInside||combat.patrol.arc.damage26>=6)return;
   for(let line of lines17){
    let {z,v,dir}=train17(line,clock);
    if(Math.hypot(le.x-line.x,le.z-z)>166)continue;
@@ -17750,7 +18584,7 @@ if(k!==last){last=k;if(!badge){badge=document.createElement('div');badge.style.c
   if(!ride18&&!ct&&!Zt&&le.y<Mp+1.2&&!roadHit&&combat.canRide()&&(!offer18||d<offer18.d))offer18={...r,d}
  }
  function busOffer18(q,bus,x,z,a){
-  if(bus.dwell<=.12)return;
+  if(bus.dwell<=.12||combat.patrol.arc.damage26>=4)return;
   let d=Math.hypot(le.x-x,le.z-z);
   if(d<6.35&&Math.abs(le.z-z)<4.95)offerRide({q,bus,x,z,a,open:true},d)
  }
@@ -18155,6 +18989,7 @@ if(k!==last){last=k;if(!badge){badge=document.createElement('div');badge.style.c
     if(ride18?.bus===car)continue;
     const [px,pz,ang,elevation,tilt]=drive14(q,car,t,!q.express&&(red||amber));
     if(combat.patrol.arc.closed121(px,pz)||combat.patrol.arc.dread25>=3&&q.id%4<combat.patrol.arc.dread25-2)continue;
+    if(car.stop!=null&&combat.patrol.arc.damage26>=4)continue;
     if(car.stop!=null)busOffer18(q,car,px,pz,ang);
     let range=distance(px,pz);
     if(range<(q.express?110:80))traffic.push({range,px,pz,ang,car,halt:car.velocity<.25,elevation,tilt})
@@ -18198,10 +19033,17 @@ if(k!==last){last=k;if(!badge){badge=document.createElement('div');badge.style.c
   rideHUD18();
   const near=(a,b)=>a.range-b.range;
   traffic.sort(near);people.sort(near);
+  const damage=combat.patrol.arc.damage26,density=[1,.9,.65,.45,.30,.15,.08,.03,.01][damage];
+  if(damage){
+   people.length=Math.floor(Math.min(people.length,18)*density);
+   traffic.length=Math.floor(Math.min(traffic.length,16)*density);
+   if(damage>=4)circles.length=0;
+   if(damage>=5)signals.length=0
+  }
   trafficNoise=Math.min(1,traffic.filter(k=>k.range<24).length*.26);
   if(!ride18&&people.length&&people[0].range<11&&le.y<Mp+8)conversation(people);
   const limited=xi===1||Is<.74;
-  if(Math.abs(le.z-68)<82&&Math.abs(le.x)<177){
+  if(damage<4&&Math.abs(le.z-68)<82&&Math.abs(le.x)<177){
    const phase=clock%52,dir=phase<26?1:-1,f=dt((phase%26-2)/22,0,1);
    let px=dir*(f*166-83);
    combat.railContact18(tracks,px,68,true,dir,f>0&&f<1?7.55:0,13.3,t);
