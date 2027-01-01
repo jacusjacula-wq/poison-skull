@@ -8554,7 +8554,7 @@ const combat=(()=>{
   }else if(locked)head.append(button('CONTINUE STORY',()=>arc.launch()));
   for(const [id,[title,brief,,,,route]] of cases108.entries()){
    const done=a.done.includes(id);
-   const el=card((done?'✓ CLOSED':locked?'LOCKED':'CASE '+String(id+1).padStart(2,'0'))+'   /   '+districts108[route[0]][0],title,brief+'  •  '+(done?'Replay +0.3':'First clear +1.5')+' SP on completion',done?'#7de3be':locked?'#707d96':'#73ceff');
+   const el=card((done?'✓ CLOSED':locked?'LOCKED':'CASE '+String(id+1).padStart(2,'0'))+'   /   '+districts108[route[0]][0],title,brief+'  •  '+(done?'Replay +0.3':'First clear +0.8')+' SP on completion',done?'#7de3be':locked?'#707d96':'#73ceff');
    if(!locked&&(!job||arc.live))el.append(button(done?'REPLAY  ↗':'ENTER  ↗',()=>begin108(id)))
   }
  }
@@ -8577,7 +8577,7 @@ const combat=(()=>{
  function next108(j){
   clear();down.length=0;
   if(++j.index>=j.route.length){
-   const a=progress108(),repeat=a.done.includes(j.id),caseSP=repeat?3:15;
+   const a=progress108(),repeat=a.done.includes(j.id),caseSP=repeat?3:8;
    if(!repeat)a.done.push(j.id);
    save.sp10+=caseSP;
    if(!free108())a.used++;
@@ -9138,8 +9138,7 @@ const combat=(()=>{
   cue114('sp')
  }
  function reward118(clean,name){
-  const wave=name.startsWith('WAVE ');
-  const amount=wave?(clean?10:5):(clean?30:20);
+  const amount=clean?6:3;
   save.sp10+=amount;
   receipt114(name+(clean?' • NO DAMAGE':''),amount/10)
  }
@@ -13535,7 +13534,7 @@ const arc=(()=>{
     buy.disabled=max||save.sp10<cost;el.append(ranks,stat,buy)
    });
 
-   card('PROGRESSION','Patrol rewards','Waves pay 0.5 SP, or 1 SP with no damage. Bosses pay 2 SP, or 3 SP with no damage. Side cases pay only on completion. First clear +1.5 SP, replay +0.3 SP. XP raises your level. Ranks start at 1.1 SP and rise to 6.6 SP. Slam radius and Throws cap at rank 8.','#85b9f7')
+   card('PROGRESSION','Patrol rewards','Story and patrol waves or bosses give 0.3 SP, doubled for no damage. Side cases pay only on completion. First clear +0.8 SP, replay +0.3 SP. XP raises your level. Ranks start at 1.1 SP and rise to 6.6 SP. Slam radius and Throws cap at rank 8.','#85b9f7')
   }else if(tab===2){
    casePanel81();
    card('SKIN POINTS',save.skp+' SKP','Every crate gives a skin. Trade spare copies below. Your first copy always stays yours.','#ffcc42');
