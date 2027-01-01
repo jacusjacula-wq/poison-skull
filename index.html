@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Poison Skull • Story Mode | v11.16</title>
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Poison Skull • Story Mode | v11.17</title>
 <style>
 :root{--gold:#ffcd39;--ink:#131826;--white:#fff8e9}*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}body{font-family:Arial,Helvetica,sans-serif;background:#23263a;color:var(--white);margin:0;overflow:hidden;touch-action:none}canvas{display:block;width:100vw;height:100dvh;outline:none;background:#23263a}button{cursor:pointer;background:var(--ink);color:var(--white);border:0;font:inherit;pointer-events:auto;display:flex;justify-content:center;align-items:center}button:hover,button:focus-visible{color:var(--gold);outline:2px solid var(--gold)}button:active{transform:scale(.94)}
 #hud,#menu,#loading{position:fixed;inset:0;pointer-events:none}#hud{margin:clamp(14px,3.7vh,42px) clamp(14px,3.2vw,64px)}
@@ -253,7 +253,7 @@ body.motionOff .impact-word{display:none}
 @media(max-width:540px){#front9{align-items:flex-end;background:linear-gradient(0deg,#0a132b 0%,#121a2ded 24%,transparent 77%)}#front9 section{margin:auto 0 2vh}#front9 h1{font-size:15vw}#front9 button{font-size:11px;padding:9px}#front9 nav{gap:5px}#front9 p{margin:2vh 0}}
 @media(max-height:430px){#front9 button{padding:9px 13px;font-size:11px}#front9 nav{gap:6px}}
 </style>
-<div id=front9 hidden><section><small>FASYNTRA　 /　 MERRYBURGH　 /　 11.16</small><h1>POISON<br><em>SKULL</em></h1><p>MERRYBURGH</p><nav><button id=enter9>ENTER CITY ▶</button><button id=startV>STORY MODE</button><button id=patrol9>PATROL</button><button id=settings9>OPTIONS</button></nav><label><input type=checkbox id=skip9>Go straight to the city next time</label></section></div>
+<div id=front9 hidden><section><small>FASYNTRA　 /　 MERRYBURGH　 /　 11.17</small><h1>POISON<br><em>SKULL</em></h1><p>MERRYBURGH</p><nav><button id=enter9>ENTER CITY ▶</button><button id=startV>STORY MODE</button><button id=patrol9>PATROL</button><button id=settings9>OPTIONS</button></nav><label><input type=checkbox id=skip9>Go straight to the city next time</label></section></div>
 <div id=lens9 hidden><output id=lensTip>Drag to orbit  •  Use + / − to zoom</output><nav><button id=zoomout9>−</button><button id=zoomin9>+</button><button id=filter9>NATURAL</button><button id=snap9>SAVE PHOTO</button><button id=lensBack9>BACK</button></nav></div>
 <div id=ops hidden><div id=office><header><div><small>FASYNTRA  /  MERRYBURGH</small><h2>PATROL DESK</h2></div><button id=back8 hidden>BACK</button><button id=close9>BACK TO CITY ×</button></header><div id=profile9></div><nav id=tabs9></nav><div id=files9></div></div></div>
 <style>
@@ -672,7 +672,7 @@ body.motionOff button{transition:none!important}
 <path fill="#ffc431" stroke="#141725" stroke-width="4" d="M50 8Q83 8 82 40L78 53Q81 61 71 63L66 80 55 88H43L33 80 29 63Q17 61 22 52L18 40Q17 9 50 8Z"/>
 <path fill="#ffe671" d="M23 36Q26 12 50 12L68 18Q38 15 34 35Z"/><path fill="#15151c" d="M25 39L46 48Q44 61 30 54Q24 51 25 39M75 39L54 48Q56 61 70 54Q76 51 75 39M50 52L44 63L50 61L56 63Z"/>
 <path fill=none stroke="#191420" stroke-width="2.2" d="M29 59L36 70Q50 75 64 70L71 59M37 66V74M42 67V76M47 68V77M53 68V77M58 67V76M63 66V74M30 33L47 43M70 33L53 43"/></svg>
-<div class=eyebrow>FASYNTRA　 /　 MERRYBURGH　 /　 11.16</div>
+<div class=eyebrow>FASYNTRA　 /　 MERRYBURGH　 /　 11.17</div>
 <h1>POISON SKULL</h1>
 <p id=progress>If Standard 3D fails, choose a software resolution below, then select Compatibility. Higher resolutions may run slower.</p>
 <div id=launch73><button id=cpu73>COMPATIBILITY</button><button id=gpu73>STANDARD 3D</button><button id=res92>Software resolution · Original</button></div>
@@ -4843,7 +4843,8 @@ function software(canvas,portrait=false){let motionCopy;
    if(nx*x+ny*y+nz*z>=0||z>=-.04||p[h+2]>=-.04||p[c+2]>=-.04)continue;
    let len=1/Math.sqrt(nx*nx+ny*ny+nz*nz),light=.71+.18*(ny*len>-.19)+.28*((ny-nx)*len>.42)+.16*(ny*len>.68);
    let ao=g.attributes._cavity,oc=ao?.getX(a/3)??1;
-   light*=.67+.33*oc;
+   if(o.printMode85===4||o.printMode85===11)light=.86+.14*ny*len+.12*(ny-nx)*len;
+   else light*=.67+.33*oc;
    let color=nz*len<.125?0xff21151b:pack(r*light,gc*light,b*light);
    if(o.material.uniforms.heroType.value===4){
     const px=Math.abs(pos.getX(a/3))-.0368,py=pos.getY(a/3)-1.86956-.244*px;
@@ -4851,6 +4852,7 @@ function software(canvas,portrait=false){let motionCopy;
     color=pack(24+heat*580,9+heat*342,9+heat*105)
    }
    let az=-1/z,bz=-1/p[h+2],cz=-1/p[c+2];
+   if(o.printMode85===9)color=pack(151,153,159);
    if(o.printMode85===6)color=pack(1,1,2);
    if(o.printMode85===7||o.printMode85===10)color=nz*len<.24?pack(53,52,65):pack(5,5,10);
    if(o.printMode85&&(o.printMode85<=4||o.printMode85===8))patterned85(W/2+x*F*az,H/2-y*F*az,az,W/2+p[h]*F*bz,H/2-p[h+1]*F*bz,bz,W/2+p[c]*F*cz,H/2-p[c+1]*F*cz,cz,color,o.printMode85,a/3,h/3,c/3,pos,light);else   tri(W/2+x*F*az,H/2-y*F*az,az,W/2+p[h]*F*bz,H/2-p[h+1]*F*bz,bz,W/2+p[c]*F*cz,H/2-p[c+1]*F*cz,cz,color,false)
@@ -5534,9 +5536,9 @@ function zy(i,e,heroType){return new en({uniforms:{...finishFX.env,aegis106:comb
    float edge=pow(1.-clamp(dot(n,v),0.,1.),3.);
    gl_FragColor=vec4(vec3(.002,.002,.004)+vec3(.085,.083,.11)*edge,1.);return;
   }
-  if(style85==9.){gl_FragColor=vec4(.74,.75,.83,1.);return;}
+  if(style85==9.){gl_FragColor=vec4(.585,.595,.62,1.);return;}
   float nearDetail=1.-smoothstep(1.5,5.8,length(vDir));
-  float oc=clamp(recess,0.,1.);
+  float oc=(style85==4.||style85==11.)?1.:clamp(recess,0.,1.);
   float fres=clamp(dot(n,v),0.,1.);
   vec3 albedo=pow(shadeColor,vec3(.454545));
   float rough=.52,m=metal,glint=0.,emission=0.;
@@ -5627,6 +5629,10 @@ function zy(i,e,heroType){return new en({uniforms:{...finishFX.env,aegis106:comb
    float edge85=.988+min(.175,abs(pos.x)*1.14);
    albedo=mix(albedo,vec3(.91,.054,.122),smoothstep(edge85-.002,edge85+.002,pos.y));
   }
+  if(style85==4.||style85==11.){
+   rough=.76;m=0.;grain*=.2;
+   albedo*=vec3(1.,.985,.975);
+  }
   vec3 micro=normalize(n+(grain.x*tangent+grain.y*bitangent)*nearDetail*.68);
   float d=max(0.,dot(micro,l));
   float fill=max(0.,dot(micro,normalize(vec3(-.48,.48,.82))));
@@ -5715,7 +5721,7 @@ const wardrobe84=(()=>{
   if(/^Kit/.test(name)){
    const part=name.slice(3);
    mesh.visible=/^(Hood|Hem|Void|Fold|Amber)$/.test(part)?skin===9:/^(Mark|Fire|Wisp)$/.test(part)?skin===8:part==='Bare'?skin===7:/^(Buckle|Orbit)$/.test(part)?skin===5||skin===6:skin===5;
-   c.setHex(kit[part]);if(part==='Glow')mode=5;
+   c.setHex(kit[part]);if(part==='Bare')mode=11;if(part==='Glow')mode=5;
    if(part==='Void')mode=6;
    if(part==='Fire'||part==='Wisp')mode=7;
    if(part==='Fold'&&skin===8){mesh.visible=true;c.setHex(0x10101b)}
@@ -5729,7 +5735,7 @@ const wardrobe84=(()=>{
    if(/^(Chest|P_?emblem|Belt|Chain|Clasps)/.test(name))mesh.visible=false;
    c.setHex(({suit:0x45434f,cape:0x0d0d14,bone:0x090910,tooth:0x4c4c56,red:0x17161d,yellow:0x141419})[kind]??0x07070c);
    if(/^Anatomy/.test(name))mode=8;
-   if(/^Sockets/.test(name)){mode=9;c.setHex(0xe6e7fc)}
+   if(/^Sockets/.test(name)){mode=9;c.setHex(0x999ba1)}
    if(kind==='bone')mode=10
   }else if(skin===5){
    if(/^(Arms|Gauntlet|Glove|Cape|Mantle|Chain|Clasps)/.test(name))mesh.visible=false;
@@ -5742,7 +5748,7 @@ const wardrobe84=(()=>{
   }else if(skin===7){
    mesh.visible=/^(Anatomy|Arms|Cranium|Sockets|Nasal|Mandible|Mouth|Teeth|Gloves)/.test(name);
    if(kind==='suit'||name.startsWith('Gloves'))c.setHex(kit.Bare);
-   if(name.startsWith('Anatomy'))mode=4
+   if(kind==='suit'||name.startsWith('Gloves'))mode=name.startsWith('Anatomy')?4:11
   }
   mesh.material.uniforms.heroType.value=(skin===7&&kind==='suit'||skin===8&&(kind==='bone'||part.type===3||part.type===4))?0:part.type;
   mesh.printMode85=mesh.material.uniforms.style85.value=mode;
@@ -7032,7 +7038,7 @@ const combat=(()=>{
   }
  }
 
- function hit(){let m=action.move,chosen=null,dist=m.range+.001;for(let t of targets){let dx=t.root.position.x-le.x,dz=t.root.position.z-le.z,d=Math.max(0,Math.hypot(dx,dz)-(t.big||0));if(t.hp>0&&Math.abs(le.y-t.root.position.y)<(t.big?2.4:1.5)&&d<dist&&(d<.3||(dx*Math.sin(action.heading)+dz*Math.cos(action.heading))/(Math.hypot(dx,dz)||1)>.30)){chosen=t;dist=d;}}if((action.follow19||m.air)&&action.target?.foe&&action.target.hp&&!action.target.thrown&&le.distanceTo(action.target.root.position)<=m.range+.05+(action.target.big||0)){chosen=action.target}action.contact19=chosen;if(!chosen){if(m.heavy||m.charged||m.kick)patrol.arc.smash112(le.clone().add(new wu(Math.sin(Bo)*1.35,0,Math.cos(Bo)*1.35)),1.4);patrol.breakAt(le.x+Math.sin(Bo)*1.2,le.z+Math.cos(Bo)*1.2,le.y,1.85);return}
+ function hit(){let m=action.move,chosen=null,dist=m.range+.001;for(let t of targets){let dx=t.root.position.x-le.x,dz=t.root.position.z-le.z,d=Math.max(0,Math.hypot(dx,dz)-(t.big||0));if(t.hp>0&&Math.abs(le.y-t.root.position.y)<(t.giant17?4.64:t.big?2.4:1.5)&&d<dist&&(d<.3||(dx*Math.sin(action.heading)+dz*Math.cos(action.heading))/(Math.hypot(dx,dz)||1)>.30)){chosen=t;dist=d;}}if((action.follow19||m.air)&&action.target?.foe&&action.target.hp&&!action.target.thrown&&le.distanceTo(action.target.root.position)<=m.range+.05+(action.target.big||0)){chosen=action.target}action.contact19=chosen;if(!chosen){if(m.heavy||m.charged||m.kick)patrol.arc.smash112(le.clone().add(new wu(Math.sin(Bo)*1.35,0,Math.cos(Bo)*1.35)),1.4);patrol.breakAt(le.x+Math.sin(Bo)*1.2,le.z+Math.cos(Bo)*1.2,le.y,1.85);return}
  let t=chosen;if(t.foe&&patrol.strike(t,m))return;
  const dealt8=Math.round(m.damage*patrol.boost(0));t.hp=Math.max(0,t.hp-hurt106(t,dealt8));if(!m.kick)patrol.coat119(t);t.flash=.16;t.vx=Math.sin(action.heading)*(m.charged?13:m.heavy||m.kick?5:2.5);t.vz=Math.cos(action.heading)*(m.charged?13:m.heavy||m.kick?5:2.5);hits++;hitFlash=.22;psFx.hit(t.root.position.clone().add(new wu(0,1.25,0)),!!(m.charged||m.heavy||m.kick),m.charged);strikeWord(m,t);sound(true,m);Go(t.hp?`${m.name}  •  ${dealt8} DMG`:'TARGET DOWN  •  RESETTING');if(!t.hp)t.respawn=2.2;for(let i=0;i<5;i++){let mesh=Kn(new Oi(.055,.055,.055),qc(patrol.fxColor()),t.root.position.x,t.root.position.y+1.3,t.root.position.z);effects.push({mesh,life:.22,v:new wu((Math.random()-.5)*5,Math.random()*3,(Math.random()-.5)*5)});}}
  // Shared by live fights and rooftop training. A clear lane is required
@@ -7176,6 +7182,17 @@ const combat=(()=>{
   // Only targets actually in front of the sockets can intercept the beam.
   for(const t of targets){
    if(t.hp<=0||t.thrown||t.returnTimer>0||t===held)continue;
+   if(t.giant17){
+    for(const [y,radius] of [[1.05,.95],[2.23,.99],[3.33,1.24],[4.41,.6]]){
+     const delta=t.root.position.clone().add(new wu(0,y,0)).sub(origin),along=delta.dot(ray);
+     if(along<=.12)continue;
+     const d2=delta.addScaledVector(ray,-along).lengthSq();
+     if(d2>=radius*radius)continue;
+     const near=Math.max(.12,along-Math.sqrt(radius*radius-d2));
+     if(near<length){length=near;hitTarget=t}
+    }
+    continue
+   }
    const center=t.root.position.clone().add(new wu(0,1.27,0));
    const delta=center.clone().sub(origin),along=delta.dot(ray);
    if(along<=.12||along>=length)continue;
@@ -7593,7 +7610,7 @@ const combat=(()=>{
   if(!targets.includes(t)||!t.hp||t.thrown||t.root.position.distanceTo(le)>26)t=rockTarget119();
   if(!t)return;
   const p=fist119('R'),end=t.root.position.clone();
-  end.y+=t.big?1.51:1.06;
+  end.y+=t.giant17?2.62:t.big?1.51:1.06;
   const duration=dt(p.distanceTo(end)/25,.14,1.05);
   // Lead running targets slightly, then leave the projectile on a ballistic path.
   end.x+=dt((t.vx||0)*duration,-1.6,1.6);end.z+=dt((t.vz||0)*duration,-1.6,1.6);
@@ -7613,7 +7630,7 @@ const combat=(()=>{
    if(!wall)for(const t of targets){
     if(!t.hp||t.driver||t.returnTimer>0)continue;
     const q=t.root.position;
-    if(Math.abs(p.y-q.y-(t.big?1.5:1))<(t.big?1.6:1.15)&&Math.hypot(p.x-q.x,p.z-q.z)<.79+(t.big||0)){struck=t;break}
+    if(Math.abs(p.y-q.y-(t.giant17?2.44:t.big?1.5:1))<(t.giant17?2.45:t.big?1.6:1.15)&&Math.hypot(p.x-q.x,p.z-q.z)<.79+(t.big||0)){struck=t;break}
    }
    if(!wall&&!struck&&a.t<1.45&&p.y>Mp-.5)continue;
    if(struck){
@@ -8293,7 +8310,7 @@ const combat=(()=>{
   }else if(locked)head.append(button('CONTINUE STORY',()=>arc.launch()));
   for(const [id,[title,brief,,,,route]] of cases108.entries()){
    const done=a.done.includes(id);
-   const el=card((done?'✓ CLOSED':locked?'LOCKED':'CASE '+String(id+1).padStart(2,'0'))+'   /   '+districts108[route[0]][0],title,brief,done?'#7de3be':locked?'#707d96':'#73ceff');
+   const el=card((done?'✓ CLOSED':locked?'LOCKED':'CASE '+String(id+1).padStart(2,'0'))+'   /   '+districts108[route[0]][0],title,brief+'  •  '+(done?'Replay +0.3':'First clear +0.8')+' SP on completion',done?'#7de3be':locked?'#707d96':'#73ceff');
    if(!locked&&(!job||arc.live))el.append(button(done?'REPLAY  ↗':'ENTER  ↗',()=>begin108(id)))
   }
  }
@@ -8316,12 +8333,14 @@ const combat=(()=>{
  function next108(j){
   clear();down.length=0;
   if(++j.index>=j.route.length){
-   const a=progress108();if(!a.done.includes(j.id))a.done.push(j.id);
+   const a=progress108(),repeat=a.done.includes(j.id),caseSP=repeat?3:8;
+   if(!repeat)a.done.push(j.id);
+   save.sp10+=caseSP;
    if(!free108())a.used++;
    payout113(350,2,1,!j.hurt113);save.rep+=25;save.done++;
    const end=cases108[j.id][4];saveRecord();abort();nextCall=40;if(arc.paused114)arc.resume114();
    impactWord('CASE CLOSED',le.clone().add(new wu(0,2,0)),'slam');
-   news108(end,'+350 XP  •  2 CRATES  •  +25 REP  /  '+quota108());return
+   news108(end,'+'+(caseSP/10)+' SP  •  +350 XP  •  2 CRATES  •  +25 REP  /  '+quota108());return
   }
   const [area,x,z]=districts108[j.route[j.index]];
   Object.assign(j,{area,x,z,mode:j.modes[j.index],arrived:false,wave:0,part:0,elapsed:0,hold:0,carrying:false,points:[],last:le.clone(),wait:0});
@@ -8876,7 +8895,7 @@ const combat=(()=>{
   if(wave.every(f=>f.hp<=0)){
    const clean=!wave.some(f=>f.waveHit115);
    save.xp+=clean?100:50;
-   reward118(clean,'WAVE '+wave[0].round118)
+   if(job?.type!=='side108')reward118(clean,'WAVE '+wave[0].round118)
   }
   saveRecord()
  }
@@ -9259,8 +9278,8 @@ const combat=(()=>{
     }
     const {target,render,camera,batch}=badgeStudio;
     const hero=/^(Bryan|Poison Skull)/.test(who),villain=/^(Voltaic|Jim Parkins)$/.test(who),royal=who==='Mag Monarch',zero=who==='Absurdal Zero'||who==='Stranger',jay=who==='Steel Badger',cry=who==='Cryon',mech=who==='Enforcer';
-    const h=hero?1.82:villain?1.68:royal?(beast?2.69:2.36):zero?2.56:jay?2.01:cry?1.82:mech?2:1.61;
-    camera.position.set(0,h,4.04);camera.lookAt(0,h,0);camera.zoom=royal?(beast?1.69:2.24):zero?2.3:jay||mech?3:4.08;
+    const h=hero?1.82:villain?1.68:royal?(beast?4.34:2.36):zero?2.56:jay?2.01:cry?1.82:mech?2:1.61;
+    camera.position.set(0,h,royal&&beast?6.464:4.04);camera.lookAt(0,h,0);camera.zoom=royal?(beast?1.69:2.24):zero?2.3:jay||mech?3:4.08;
     camera.updateProjectionMatrix();camera.updateMatrixWorld();
     if(hero){
      if(!suitView8.gallery(camera,target,.08,render)){icon.dataset.key='';icon.hidden=true;host.hidden=false;setTimeout(()=>{if(icon.title===who&&!icon.dataset.key&&icon.isConnected)speakerIcon(host,who,spec,beast)},180);return}
@@ -9298,8 +9317,8 @@ const combat=(()=>{
   function render(){
    pending=false;
    if(!Mi||root.hidden||ne('menu').hidden||document.hidden)return;
-   const dark=index===0&&wardrobe84.skin===8,center=height+(dark?.09:0);
-   cam.position.set(0,center,dark?4.3:4.04);cam.lookAt(0,center,0);cam.zoom=scale;cam.updateProjectionMatrix();cam.updateMatrixWorld();
+   const dark=index===0&&wardrobe84.skin===8,center=(height+(dark?.09:0))*(index===7?1.6:1);
+   cam.position.set(0,center,index===7?6.464:dark?4.3:4.04);cam.lookAt(0,center,0);cam.zoom=scale;cam.updateProjectionMatrix();cam.updateMatrixWorld();
    if(index===0){
     if(wardrobe84.skin===8){clearTimeout(fireTimer);fireTimer=setTimeout(request,40)}if(!suitView8.gallery(cam,canvas,yaw)){ne('num96').textContent='Loading…';return}
    }else{
@@ -9318,7 +9337,7 @@ const combat=(()=>{
   function preset(mode){
    yaw=mode==='back'?Math.PI:mode==='side'?Math.PI/2:0;
    height=mode==='face'?[1.85,1.69,2,1.837,2.59,2.017,2.36,2.69][index]:[1,.97,1.15,1.03,1.53,1.135,1.26,1.80][index];
-   scale=index>=6?(mode==='face'?(index===6?2.55:1.97):(index===6?.55:.435)):mode==='face'?(index===4?2.55:index===3?3.94:4.35):index===4?.68:index===2?.9:index===5?.917:1;request()
+   scale=index>=6?(mode==='face'?(index===6?2.55:1.97):(index===6?.55:.396)):mode==='face'?(index===4?2.55:index===3?3.94:4.35):index===4?.68:index===2?.9:index===5?.917:1;request()
   }
   function select(i){
    index=i;choices.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
@@ -9327,8 +9346,8 @@ const combat=(()=>{
    preset('front')
   }
   function adjust(turn,pan=0,z=0){
-   yaw+=turn;scale=dt(scale*Math.exp(z),index>=6?.41:index===4?.63:.9,6);
-   const middle=[1,.97,1.15,1.03,1.53,1.135,1.26,1.80][index],reach=Math.max(0,(index>=6?middle+.16:index===4?1.68:1.24)*(1-(index===7?.435:index===6?.55:index===4?.68:1)/scale));
+   yaw+=turn;scale=dt(scale*Math.exp(z),index===7?.38:index>=6?.41:index===4?.63:.9,6);
+   const middle=[1,.97,1.15,1.03,1.53,1.135,1.26,1.80][index],reach=Math.max(0,(index>=6?middle+.16:index===4?1.68:1.24)*(1-(index===7?.396:index===6?.55:index===4?.68:1)/scale));
    height=dt(height+pan/scale,middle-reach,middle+reach);request()
   }
   choices.forEach((b,i)=>b.onclick=()=>select(i));
@@ -10171,7 +10190,8 @@ const arc=(()=>{
   let p=boss?.root.position||base,ang=minimalMotion.matches?0:Math.min(cin,5)*.16;
   perform118();
   if((s.regal||s.style==='monarch')&&label.textContent==='Mag Monarch'){
-   at.position.set(p.x+1.7-ang,p.y+2.05,p.z+3.1);at.lookAt(p.x,p.y+1.65,p.z)
+   if(s.beast){at.position.set(p.x+2.8-ang,p.y+3.71,p.z+6.45);at.lookAt(p.x,p.y+3.48,p.z)}
+   else{at.position.set(p.x+1.7-ang,p.y+2.05,p.z+3.1);at.lookAt(p.x,p.y+1.65,p.z)}
   }else if(s.remains){
    at.position.copy(point(2.5-ang,3,1.7+ang));at.lookAt(point(0,0,.36))
   }else if(s.style==='zero'&&label.textContent==='Absurdal Zero'){
@@ -10535,7 +10555,7 @@ const arc=(()=>{
    }
   }
   if(s.kind==='boss'){
-   boss=spawn(x,z,y,2);boss.hp=boss.base=hp=s.hp;boss.crown=true;boss.cool=0;boss.big=s.style==='suit'?.55:0;boss.root.rotation.y=0;invuln=!!s.shield;
+   boss=spawn(x,z,y,2);boss.hp=boss.base=hp=s.hp;boss.crown=true;boss.giant17=!!s.beast;boss.cool=0;boss.big=s.beast?1.09:s.style==='suit'?.55:0;boss.root.rotation.y=0;invuln=!!s.shield;
    if(s.style==='zero'){le.x=x-1.8;boss.root.position.x=x+1.2;boss.root.position.z=z-1.8}if(s.style==='zero')Object.assign(boss,{zero117:true,floor117:hp*.75,big:.32,attack117:0,next117:3.6,shield117:false,turn117:0,cell117:0})
   }
   if(s.kind==='lure'){anchor=point(2,0);if(!indoor())anchor.y=Dp(anchor.x,anchor.z,139)}
@@ -11018,10 +11038,14 @@ const arc=(()=>{
    if(!b.paid114){b.paid114=true;reward118(!b.waveHit115,'MAG MONARCH');saveRecord()}
    advance();return
   }
-  b.big=large?.66:.29;b.flash=Math.max(0,b.flash-t);b.stun=Math.max(0,b.stun-t);
+  b.big=large?1.09:.29;b.flash=Math.max(0,b.flash-t);b.stun=Math.max(0,b.stun-t);
   b.punch=Math.max(0,(b.punch||0)-t);
   const dx=le.x-p.x,dz=le.z-p.z,d=Math.hypot(dx,dz)||.01;
-  const reach=large?3.5:2.6;
+  const reach=large?2.59:2.6;
+  if(b.contact17&&age>=b.contact17){
+   b.contact17=0;
+   if(!b.frozen106&&!b.stun&&d<reach&&Math.abs(le.y-p.y)<3)hurt(b,10)
+  }
   b.root.rotation.y=Math.atan2(dx,dz);
   const cycle=b.ash||(b.ash={due:age+2.6,turn:0,vents:[],rest:0});
   if(!b.frozen106){
@@ -11046,10 +11070,10 @@ const arc=(()=>{
    if(!cycle.vents.length&&age>=cycle.rest&&b.stun<=0){
     const step=Math.min(Math.max(0,d-reach*.59),t*(large?4.5:3.4));
     p.x=dt(p.x+dx/d*step,base.x-8,base.x+8);p.z=dt(p.z+dz/d*step,base.z-8,base.z+8);
-    if(d<reach&&Math.abs(le.y-p.y)<3&&age>shot){b.punch=.42;shot=age+1.7;hurt(b,large?10:8)}
+    if(d<reach&&Math.abs(le.y-p.y)<3&&age>shot){b.strike=1-(b.strike||0);b.punch=large?.62:.42;shot=age+1.7;if(large)b.contact17=age+.31;else hurt(b,8)}
    }
   }
-  if(d<1.1){le.x=p.x+dx/d*1.1;le.z=p.z+dz/d*1.1}
+  const gap=large?1.55:1.1;if(d<gap){le.x=p.x+dx/d*gap;le.z=p.z+dz/d*gap}
   meter.hidden=false;ne('powerV').style.width=b.hp/hp*100+'%';
   ne('enemyV').textContent='MAG MONARCH   /   '+Math.ceil(b.hp)+' • '+hp;
   job.task=cycle.vents.length?(cycle.ring?'Rise above the ground surge':'Dodge the marked eruptions'):age<cycle.rest?'Strike while Monarch recovers':s.goal;
@@ -11459,8 +11483,8 @@ const arc=(()=>{
   if(!M.begin(p.x,p.y,p.z,yaw)&&!preview)return;
   if(preview)M.full96();
   const t=preview||minimalMotion.matches?0:clockV;
-  const reach=preview?0:boss?.ash?.vents.length?.55:Math.sin((boss?.punch||0)*7)*.85;
-  M.monarchMesh(preview?preview.beast:!!s.beast,t,reach,!preview&&!!boss?.flash,!preview&&boss?.ash?.rest>age,!!preview)
+  const reach=preview?0:s.beast?Math.sin(Math.PI*Math.min(1,(boss?.punch||0)/.62)):boss?.ash?.vents.length?.55:Math.sin((boss?.punch||0)*7)*.85;
+  M.monarchMesh(preview?preview.beast:!!s.beast,t,reach,!preview&&!!boss?.flash,!preview&&boss?.ash?.rest>age,!!preview,boss?.strike||0)
  }
  function draw(place,part,vehicle,preview96=null){
   if(!preview96)ashStreet(place,part);
@@ -12524,7 +12548,7 @@ const arc=(()=>{
     buy.disabled=max||save.sp10<cost;el.append(ranks,stat,buy)
    });
 
-   card('PROGRESSION','Patrol rewards','Each wave or boss earns 0.3 SP, doubled to 0.6 SP for no damage. XP raises your level. Ranks cost 1, 1.5, 2, 2.5 and 3 SP.','#85b9f7')
+   card('PROGRESSION','Patrol rewards','Story and patrol waves or bosses give 0.3 SP, doubled for no damage. Side cases pay only on completion. First clear +0.8 SP, replay +0.3 SP. XP raises your level. Ranks cost 1, 1.5, 2, 2.5 and 3 SP.','#85b9f7')
   }else if(tab===2){
    casePanel81();
    card('SKIN POINTS',save.skp+' SKP','Every crate gives a skin. Trade spare copies below. Your first copy always stays yours.','#ffcc42');
@@ -14108,87 +14132,120 @@ if(k!==last){last=k;if(!badge){badge=document.createElement('div');badge.style.c
      })
     }
    }else{
-   const W=beast?1.32:1,arm=beast?.64:.435;
-   group=1;
-   forge([[0,.74,0,.16,.13],[0,.86,0,.3,.19],[0,1,0,.23*W,.166],[0,1.23,0,.285*W,.192],[0,1.46,0,.435*W,.25],[0,1.58,-.02,.44*W,.213],[0,1.68,-.03,.21,.16],[0,1.81,0,.137,.13]],jet,32);
-   for(let j=0;j<4;j++){
-    const y=.94+j*.094,w=(.23+j*.018)*W;
-    forge([[0,y-.062,0,w*.78,.175],[0,y-.025,0,w,.205],[0,y+.036,0,w*1.035,.208],[0,y+.046,0,w,.201,brass]],j%2?iron:rock,20)
-   }
-   for(const k of [-1,1]){
-    group=0;
-    const x=k*(beast?.326:.227),z=.057*k;
-    forge([[x,.01,z+.06,.137,.206],[x,.06,z+.06,.15,.22],[x,.15,z+.025,.126,.149],[x,.21,z,.095,.1],[x,.395,z,.137,.139],[x,.53,z,.112,.113],[x*.87,.68,0,.161,.152],[x*.72,.885,0,.17,.146],[x*.69,.95,0,.114,.11]],rock,20);
-    plate(x,.5,z+.09,.134,.135,.088,ridge,k*.14);
-    for(let i=0;i<3;i++)plate(x,.211+i*.077,z+.081,.116+i*.008,.064,.071,iron,k*.26);
-    seam([[x-.05*k,.5,z+.179],[x+.04*k,.408,z+.154],[x,.37,z+.16],[x+.03*k,.23,z+.153]],.012,ember);
-    forge([[.31*k,.58,0,.07,.12],[.29*k,.68,0,.135,.185],[.225*k,.91,0,.14,.194],[.21*k,.95,0,.106,.18]],iron);
+    function sweep(path,c,n=12){
+     grid(fine?n:Math.max(5,n>>1),path.length-1,true,(u,v)=>{
+      const j=Math.round(v*(path.length-1)),[x,y,z,r,d=r,col=c]=path[j],
+       a=path[Math.max(0,j-1)],b=path[Math.min(j+1,path.length-1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,
+       t=u*tau,q=Math.sin(t)*r*(1+.04*Math.cos(t*5+v*4));
+      return [x+q*dy/l,y-q*dx/l,z+d*Math.cos(t),col,.93+.07*Math.cos(t*4+v*6)]
+     })
+    }
+    // Twin jaws with incandescent throats, a basalt lip and individually tapered teeth.
+    const coal=0x1e1019,crust=0x46252a,edge=0x693538,fire=0xff4806;
+    const split=(p,r=.009)=>{seam(p,r,fire);if(fine)seam(p.map(([x,y,z])=>[x,y,z+r*.82]),r*.34,sun)};
+    function maw(y,z,w,h){
+     plate(0,y,z,w*1.19,h*1.12,.065,crust,0,30);
+     plate(0,y,z+.051,w,h,.037,0x17060b,0,32);
+     for(let i=0;i<3;i++)plate(0,y-h*(.39+.117*i),z+.092+i*.005,w*(.78-i*.15),h*(.46-i*.125),.008,[0xad1909,fire,sun][i],0,20);
+     for(let k of [-1,1]){
+      const arc=[];
+      for(let i=-8;i<=8;i++){
+       const a=i*Math.PI/16;
+       arc.push([w*Math.sin(a),y+k*h*Math.cos(a),z+.107,.026,.024])
+      }
+      sweep(k>0?arc.reverse():arc,crust,10);
+      for(let i=-5;i<=5;i++){
+       const u=i/5.6,x=w*u,Y=y+k*h*Math.sqrt(1-u*u),l=h*(.25+.15*(i%2===0)+.12*Math.abs(u)),t=w*.102;
+       const rows=[[x*.9,Y-k*l,z+.163,.001,.001,white],[x*.98,Y-k*l*.38,z+.149,t*.68,t*.66,sun],[x,Y,z+.12,t,t,ember],[x,Y+k*.024,z+.113,t*.75,t*.8,iron]];
+       forge(k>0?rows:rows.reverse(),sun,10,.016)
+      }
+      for(let j=0;j<3;j++){
+       const X=k*w*(.29+.3*j),Y=y-h*(.98-.19*j);
+       forge([[X,Y-.11-(j%2)*.079,z+.14,.002],[X,Y-.048,z+.134,.009],[X,Y+.057,z+.118,.02]],j===1?sun:fire,8)
+      }
+     }
+    }
+    function eye(x,y,z,w,k){
+     plate(x,y,z,w*1.28,w*.62,.036,coal,k*.24,18);
+     plate(x,y,z+.029,w,w*.39,.022,ember,k*.24,18);
+     plate(x,y,z+.039,w*.85,w*.32,.018,sun,k*.24,18);
+     plate(x,y,z+.058,.007,w*.33,.006,coal,0,9)
+    }
     group=1;
-    plate(.207*k*W,1.45,.156,.234*W,.151,.122,iron,k*.255,22);
-    plate(.244*k*W,1.56,.124,.227*W,.066,.132,ridge,k*.28);
-    for(let i=0;i<3;i++)plate(k*W*(.216+i*.02),1.135+i*.099,.129,.1,.07,.093,rock,k*.42);
-    seam([[.022*k,1.36,.276],[.172*k*W,1.51,.284],[.23*k*W,1.49,.283],[.407*k*W,1.61,.209]],.018,ember);
-    seam([[.176*k*W,1.51,.29],[.244*k*W,1.412,.28],[.23*k*W,1.36,.271]],.009,sun);
-    forge([[.23*k,1.48,-.11,.1],[.27*k,1.65,-.13,.155],[.32*k,1.84,-.17,.079],[.4*k,1.976,-.21,.002]],ridge);
-    group=k<0?2:3;
-    const X=k*arm,E=X+k*.159,H=E+k*.045,R=beast?1.37:1;
-    forge([[H,.786,.154,.09*R],[H,.93,.105,.131*R],[E,1.12,.042,.159*R],[E,1.22,.018,.115*R],[X+k*.085,1.38,0,.146*R],[X,1.56,0,.18*R],[X,1.64,0,.09]],rock,18);
-    for(let j=0;j<3;j++){
-     plate(X+k*(.075-j*.033),1.448+j*.088,-.008,(.205+j*.012)*R,.105,.221*R,j===1?iron:ridge,-k*.22,18);
-     plate(H, .88+j*.092,.111,.144*R,.081,.141*R,j===2?ridge:iron,k*.39);
+    forge([[0,.72,0,.18,.16],[0,.9,0,.35,.211],[0,1.12,0,.42,.24],[0,1.42,0,.62,.29],[0,1.54,-.03,.6,.267],[0,1.69,-.05,.302,.182],[0,1.92,0,.2,.17]],coal,32);
+    forge([[0,1.58,.052,.16,.13],[0,1.74,.077,.207,.18],[0,1.95,.075,.218,.191],[0,2.045,.046,.18,.16],[0,2.11,.06,.036]],crust,28);
+    maw(1.778,.224,.154,.178);maw(.951,.236,.196,.19);
+    eye(0,1.236,.296,.131,0);
+    for(const k of [-1,1]){
+     const side=p=>p.map(([x,...r])=>[x*k,...r]);
+     const vein=(p,w)=>split(side(p),w);
+     const spike=(x,y,z,a,b,r)=>sweep(side([[x,y,z,r,r],[x+a*.62,y+b*.48,z-.017,r*.68,r*.78],[x+a*.91,y+b*.8,z-.03,r*.3,r*.32],[x+a,y+b,z-.01,.001,.001,ember]]),crust);
+     group=0;
+     forge(side([[.427,.002,.068,.264,.308],[.422,.07,.04,.225,.244],[.391,.19,.014,.143,.162],[.36,.39,0,.16,.153],[.362,.52,.03,.141,.156],[.313,.69,.012,.206,.19],[.246,.85,0,.198,.209],[.187,.965,0,.142,.163]]),crust,24);
+     for(let j=-2;j<=2;j++){
+      const x=.43+j*.098;
+      forge(side([[x,0,.301-.028*j*j,.085,.15],[x,.065,.284-.026*j*j,.083,.138],[.405+j*.063,.174,.115,.052,.088],[.394+j*.05,.23,.055,.016]]),j%2?crust:rock,12);
+      if(j<2)vein([[x+.043,.012,.45-.028*j*j],[x+.045,.079,.385-.025*j*j],[.403+j*.057,.163,.217]])
+     }
+     for(let j=0;j<3;j++){
+      plate(.367*k,.263+j*.12,.116,.151,.103,.08,iron,k*.37);
+      spike(.46,.266+j*.123,.031,.132,.154,.078);
+      spike(.418,.65+j*.106,0,.174,.16,.089)
+     }
+     plate(.32*k,.706,.121,.182,.173,.099,crust,k*-.26);
+     vein([[.211,.823,.206],[.317,.744,.225],[.306,.674,.224],[.411,.52,.198],[.358,.417,.196],[.403,.385,.207],[.368,.292,.201],[.406,.214,.181],[.431,.117,.29]],.016);
+     vein([[.323,.742,.229],[.399,.729,.211],[.44,.686,.177]],.007);
+     vein([[.393,.384,.204],[.487,.343,.173],[.498,.3,.149]],.007);
+     group=1;
+     for(let j=0;j<4;j++)plate(k*(.283+.03*j),1.012+.095*j,.159,.128,.087,.109,crust,k*.4);
+     plate(k*.282,1.462,.175,.319,.169,.148,crust,k*.24,26);
+     plate(k*.308,1.585,.116,.286,.096,.144,iron,k*.21,22);
+     vein([[0,1.53,.304],[.135,1.531,.326],[.203,1.49,.332],[.328,1.484,.331],[.416,1.436,.307],[.525,1.456,.25]],.016);
+     vein([[.01,1.52,.32],[.09,1.45,.323],[.151,1.431,.323],[.197,1.366,.298],[.244,1.346,.265]]);
+     vein([[.186,1.49,.333],[.25,1.549,.309],[.312,1.552,.318],[.378,1.62,.257]]);
+     eye(k*.238,1.182,.262,.091,k);eye(k*.286,1.065,.254,.074,k);eye(k*.095,1.995,.231,.072,k);
+     sweep(side([[.139,1.975,.08,.093],[.246,1.995,.057,.11],[.466,1.98,.02,.093],[.603,2.04,-.013,.072],[.617,2.132,-.031,.048],[.546,2.221,-.028,.024],[.413,2.262,0,.002]]),coal,24);
+     vein([[.18,2.01,.162],[.239,1.984,.171],[.344,2.006,.145],[.419,1.982,.124],[.566,2.031,.082],[.609,2.117,.03],[.551,2.217,0]],.008);
+     for(let j=0;j<3;j++)spike(.276+.109*j,1.648,-.1,.095,.235+j*.044,.118);
+     for(let j=0;j<3;j++)forge(side([[.3+j*.11,1.785+j*.043,.056,.002],[.3+j*.11,1.9,.056,.01],[.3+j*.11,1.952,.051,.02]]),ember,7);
+     // Shoulder, elbow, wrist and digits are independent rigid plates with overlapping joints.
+     group=k<0?2:3;
+     sweep(side([[.835,1.07,.025,.148],[.794,1.222,.02,.2],[.693,1.399,0,.207],[.62,1.544,0,.184]]),crust,22);
+     plate(.682*k,1.52,0,.309,.196,.292,rock,-k*.18,24);
+     plate(.697*k,1.615,.02,.293,.146,.281,crust,-k*.28,22);
+     for(let j=0;j<4;j++)spike(.56+j*.106,1.692-j*.038,(j-1)*.074,.037+j*.035,.319-j*.029,.091);
+     vein([[.447,1.594,.207],[.616,1.641,.302],[.71,1.601,.315],[.768,1.641,.295],[.939,1.527,.194]],.015);
+     vein([[.702,1.581,.306],[.739,1.496,.297],[.799,1.466,.276],[.733,1.34,.212],[.816,1.237,.226],[.846,1.117,.18]]);
+     group=k<0?6:7;
+     plate(.83*k,1.118,.041,.173,.168,.17,iron);
+     forge(side([[.963,.751,.158,.128],[.95,.84,.14,.184],[.915,1,.083,.223],[.853,1.143,.046,.181],[.829,1.209,.027,.068]]),crust,24);
+     for(let i=0;i<3;i++)spike(1.038,.856+i*.115,.09,.173,.187,.097);
+     vein([[.857,1.143,.243],[.898,1.018,.32],[1.005,.994,.29],[.977,.912,.326],[1.042,.828,.316],[.955,.749,.302]],.014);
+     vein([[.898,1.018,.32],[.841,.97,.312],[.839,.914,.292],[.792,.872,.234]],.008);
+     vein([[.99,.977,.308],[1.068,.948,.26],[1.107,.91,.221]],.007);
+     group=k<0?8:9;
+     plate(k*.958,.701,.179,.188,.172,.181,crust,0,20);
+     for(let j=0;j<4;j++){
+      const x=.842+j*.079;
+      plate(x*k,.658,.305,.059,.079,.067,iron);
+      spike(x,.686,.337,.033,.103,.042);
+      group=k<0?10:11;
+      const l=.032*Math.abs(j-1.6);
+      sweep(side([[x+.053,.469+l,.246,.047,.05,jet],[x+.034,.556,.203,.056],[x,.643,.191,.051]]),crust,12);
+      group=14+2*j+(k>0?1:0);
+      sweep(side([[x-.136,.337+l,.32,.002,.002,white],[x-.022,.34+l,.306,.028,.028,sun],[x+.036,.391+l,.28,.037,.041,ember],[x+.053,.469+l,.246,.047,.05,jet],[x+.047,.49+l,.237,.039,.041,jet]]),crust,12);
+      group=k<0?8:9
+     }
+     vein([[.823,.73,.311],[.917,.702,.366],[.969,.655,.378],[1.066,.681,.35]],.012);
+     group=k<0?12:13;
+     sweep(side([[.699,.469,.353,.001,.001,sun],[.685,.556,.343,.031,.032,ember],[.702,.633,.293,.054],[.784,.681,.241,.077],[.86,.709,.18,.055]]),crust)
     }
-    for(let j=0;j<(beast?5:3);j++){
-     const x=X+k*(.08+j*.045),y=1.64-.035*j,z=(j-1)*.084;
-     forge([[x,y-.14,z,.089],[x,y,z,.085, .074],[x+k*.079,y+.091,z-.029,.047],[x+k*(.137+j*.019),y+.22+(beast?.14:0)-j*.036,z-.06,.002]],rock,12)
+    group=1;split([[0,1.303,.331],[.027,1.445,.336],[0,1.527,.334],[0,1.619,.29]],.021);
+    group=4;
+    for(let j=-3;j<=3;j++){
+     const x=j*.052,h=2.175+.126*(1-Math.abs(j)/3)+.052*Math.cos(j*3.14);
+     forge([[x,2.037,.187,.038],[x,2.103,.171,.032,.029,sun],[x*1.23,h-.039,.172,.018,.018,sun],[x*1.3,h,.172,.002,.002,white]],fire,10)
     }
-    seam([[X-.096*k,1.68,.207*R],[X+.107*k,1.558,.221*R],[X+.109*k,1.484,.222*R],[X+.216*k,1.409,.162*R]],.013,sun);
-    seam([[H,1.15,.114+.14*R],[H+.047*k,1.024,.12+.139*R],[H,.986,.12+.145*R],[H+.046*k,.879,.119+.14*R]],.014,ember);
-    plate(H,.74,.184,.119*R,.151,.12*R,jet);
-    for(let i=-1;i<=1;i++)plate(H+i*.061*R,.753,.297,.029,.061,.026,ridge,k*.32);
-    seam([[H-.11*k,.817,.251],[H,.791,.33],[H+.086*k,.756,.309]],.008,ember);
-    for(let j=0;j<5;j++){
-     const x=H+k*(j-2)*.051*R,z=.25-Math.abs(j-2)*.026;
-     plate(x,.708,z,.041*R,.082,.069,iron);
-     forge([[x-k*.043,beast?.272+.036*Math.abs(j-2):.508,z+(beast?.32:.083),.002],[x,.444+(beast?0:.095),z+(beast?.214:.078),.019*R],[x,.568,z+.092,.03*R],[x,.628,z+.036,.038*R],[x,.719,z,.037*R]],beast?brass:ridge,10)
-    }
-   }
-   group=1;
-   forge([[0,1.155,.235,.002],[0,1.401,.246,.082,.061],[0,1.591,.226,.003]],ember,12);
-   plate(0,1.409,.304,.028,.085,.013,sun);
-   if(beast)for(const k of [-1,1]){
-    plate(k*.315,1.382,.269,.151,.075,.024,ember,k*.21);
-    for(let i=-3;i<=3;i++)seam([[k*(.315+i*.034),1.44+i*.007,.293],[k*(.31+i*.034),1.38+i*.007,.301]],.016,white)
-   }
-   forge([[0,1.63,.12,.066,.08],[0,1.707,.084,.161,.154],[0,1.816,.048,.195,.187],[0,1.93,.028,.212,.202],[0,2.037,.006,.192,.189],[0,2.123,-.015,.116,.118],[0,2.145,0,.003]],rock,32,.031);
-   plate(0,1.745,.244,.115,.034,.012,ember);
-   for(let i=-4;i<=4;i++)seam([[i*.021,1.769,.26],[i*.02,1.747-(i%2)*.01,.263]],.009,white);
-   forge([[0,1.596,.197,.012],[0,1.69,.199,.096,.073],[0,1.711,.193,.113,.066]],iron);
-   forge([[0,1.785,.254,.044,.031],[0,1.94,.216,.028,.055],[0,2.08,.168,.002]],ridge);
-   for(let k of [-1,1]){
-    plate(k*.117,1.804,.178,.092,.048,.061,ridge,k*.53);
-    plate(k*.099,1.877,.211,.088,.049,.044,jet,k*.34,20);
-    plate(k*.093,1.878,.251,.062,.017,.012,white,k*.34,20);
-    plate(k*.108,1.929,.218,.115,.034,.056,iron,k*.42,20);
-    if(beast)for(let j of [-1,1]){
-     plate(k*.137,1.884+j*.078,.256,.051,.025,.021,jet,k*.28);
-     plate(k*.137,1.884+j*.078,.275,.036,.013,.009,sun,k*.28)
-    }
-    seam([[k*.071,1.852,.25],[k*.106,1.805,.244],[k*.146,1.805,.241],[k*.123,1.737,.204]],.008,ember);
-    const t=beast?1.27:1;
-    forge([[k*.166,1.893,0,.058],[k*.212,2.012,0,.101],[k*.29*t,2.083,-.039,.087],[k*.37*t,2.175,-.073,.065],[k*.386*t,2.285,-.051,.042],[k*.351*t,2.397,.023,.002]],jet,20);
-    for(let j=0;j<3;j++)plate(k*(.231+.049*j)*t,2.028+j*.059,-.018-.018*j,.093-j*.009,.022,.098-j*.009,j===1?brass:ridge,-k*.61)
-   }
-   group=4;
-   forge([[0,1.984,0,.19,.195],[0,2.04,0,.224,.219],[0,2.093,0,.213,.217]],brass,30);
-   for(let j=0;j<12;j++){
-    let a=tau*j/12,x=Math.sin(a),z=Math.cos(a),h=2.3+.065*Math.cos(6*a)+.095*Math.cos(3*a);
-    forge([[x*.185,2.018,z*.189,.064],[x*.21,2.139,z*.205,.055,.055,ember],[x*.239+.018,2.225,z*.206,.034,.036,sun],[x*.215-.017,Math.max(h+.075,2.26),z*.204,.002,.002,white]],ember,10)
-   }
-   group=5;
-   for(let k of [-1,1])grid(fine?64:24,fine?26:10,false,(u,v)=>{
-    const r=k*(u*2-1),w=1-v,fold=Math.cos(r*17+w*3);
-    return [r*(.437*W+w*.397),1.63-w*(1.52-.15*r*r+.076*Math.cos(15*r)),-.187-.42*w+.069*fold+k*.011,Math.abs(r)>.95||v<.04?sun:fold>.7?ember:0xb3210c,.8+.2*fold]
-   });
    }
    for(let i=0;i<faces.length;i+=3){
     const a=3*faces[i],b=3*faces[i+1],c=3*faces[i+2];
@@ -14201,7 +14258,7 @@ if(k!==last){last=k;if(!badge){badge=document.createElement('div');badge.style.c
    }
    return {p:new Float32Array(pos),n:new Float32Array(norm),c:new Float32Array(rgb),g:new Uint8Array(groups),f:new Uint16Array(faces)}
   }
-  function monarchMesh(beast,time,reach,flash,vent,preview){
+  function monarchMesh(beast,time,reach,flash,vent,preview,strike=0){
    const get=fine=>{
     const key=2*Number(beast)+Number(fine);
     if(!royalCache.has(key))royalCache.set(key,forgeKing(beast,fine));
@@ -14210,16 +14267,45 @@ if(k!==last){last=k;if(!badge){badge=document.createElement('div');badge.style.c
    let m=get(preview||lod===2&&count<31000);
    if(count+m.g.length>=max||idx+m.f.length>I.length)m=get(false);
    if(count+m.g.length>=max||idx+m.f.length>I.length)return;
-   const start=count,size=beast?1.42:1.11,breath=.014*Math.sin(time*2.45);
+   const start=count,size=beast?2.272:1.11,breath=.014*Math.sin(time*2.45);
    const arm=Math.max(0,reach)*1.56,cs=Math.cos(arm),sn=Math.sin(arm);
+   // Compose rotations once per joint. All coordinates are relative to the bind pose.
+   const joints=[];
+   if(beast){
+    const rot=(parent,x,y,z,angle,yaw=0,roll=0)=>{
+     const c=Math.cos(angle),s=Math.sin(angle),a=Math.cos(yaw),b=Math.sin(yaw),u=Math.cos(roll),v=Math.sin(roll);
+     let M=[a*u,b*-s*u-v*c,b*c*u-v*s,0,a*v,u*c-v*b*s,u*s+v*b*c,0,-b,-a*s,a*c,0];
+     for(let i=0;i<3;i++){const h=i*4;M[h+3]=[x,y,z][i]-M[h]*x-M[h+1]*y-M[h+2]*z}
+     if(!parent)return M;
+     const R=[];
+     for(let r=0;r<12;r+=4)for(let h=0;h<4;h++)R.push(parent[r]*M[h]+parent[r+1]*M[h+4]+parent[r+2]*M[h+8]+(h===3?parent[r+3]:0));
+     return R
+    };
+    for(let side=0;side<2;side++){
+     const k=2*side-1,ready=preview?0:Math.sin(time*1.85+k*.84);
+     const hit=preview?0:Math.max(0,reach)*(side===strike?1:.12);
+     const fist=preview?(1-side):Math.min(1,.09+.08*ready+hit*2.9);
+     const shoulder=joints[2+side]=rot(null,.634*k,1.534,0,.47*hit+.049*ready*(1-hit),-k*1.12*hit,-k*.126*hit);
+     const elbow=joints[6+side]=rot(shoulder,.83*k,1.12,.042,.11+.09*ready*(1-hit)+.52*fist-.32*hit,-k*.105*hit);
+     const wrist=joints[8+side]=rot(elbow,.956*k,.774,.159,-.07-.13*fist,k*.18*fist);
+     joints[10+side]=rot(wrist,.958*k,.636,.199,-1.41*fist);
+     for(let j=0;j<4;j++)joints[14+2*j+side]=rot(joints[10+side],k*(.895+j*.079),.469+.032*Math.abs(j-1.6),.246,-1.14*fist,k*.89*fist);
+     joints[12+side]=rot(wrist,.84*k,.697,.208,-.93*fist,1.03*k*fist,.42*k*fist)
+    }
+   }
    for(let k=0;k<m.g.length;k++){
-    const j=k*3,r=k*4,g=m.g[k],x=m.p[j];
+    const j=k*3,r=k*4,g=m.g[k];let x=m.p[j];
     let y=m.p[j+1],z=m.p[j+2],nx=m.n[j],ny=m.n[j+1],nz=m.n[j+2];
-    if((g===2||g===3)&&arm){
+    if(joints[g]){
+     const mtx=joints[g],a=x,b=y,c=z,l=nx,h=ny,d=nz;
+     x=mtx[0]*a+mtx[1]*b+mtx[2]*c+mtx[3];y=mtx[4]*a+mtx[5]*b+mtx[6]*c+mtx[7];z=mtx[8]*a+mtx[9]*b+mtx[10]*c+mtx[11];
+     nx=mtx[0]*l+mtx[1]*h+mtx[2]*d;ny=mtx[4]*l+mtx[5]*h+mtx[6]*d;nz=mtx[8]*l+mtx[9]*h+mtx[10]*d
+    }else if((g===2||g===3)&&arm){
      const pivot=beast?1.54:1.74,dy=y-pivot;
      y=pivot+dy*cs+z*sn;z=z*cs-dy*sn;
      const b=ny*cs+nz*sn;nz=nz*cs-ny*sn;ny=b
     }
+    if(beast&&g)z+=.212*reach*Math.min(1,Math.max(0,(m.p[j+1]-.84)*1.5))*(g===1||g===4?1:0)+.212*reach*(g!==1&&g!==4?1:0);
     if(g===5)z+=.087*(1.65-y)*Math.sin(time*3.3-y*4+x*6);
     if(g===4)y+=(beast?.15:.04)*Math.max(0,y-2.1)*Math.sin(x*24+time*6);
     if(g)y+=breath*Math.min(1,Math.max(0,(y-.94)*2));
