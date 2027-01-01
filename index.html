@@ -4995,10 +4995,23 @@ function software(canvas,portrait=false){let motionCopy;
  }}
 }
 
-status73('Building Merryburgh');Nn.background=new Ae(0xc6b8ae);Nn.fog=new Qr(0xc6b8ae,.0068);var ice119={value:0},xi=1,Is=1,low117=1,frames117=0,elapsed117=0,stable117=0;
+status73('Building Merryburgh');Nn.background=new Ae(0xc6b8ae);Nn.fog=new Qr(0xc6b8ae,.0068);var ice119={value:0},xi=1,Is=1,low117=1,mediumScale117=1,frames117=0,elapsed117=0,stable117=0;
 function budget117(seconds){
- if(xi!==1||!ne('graphics').hidden||seconds>.2)return;
+ if((xi!==1&&xi!==2)||!ne('graphics').hidden||seconds>.2)return;
  elapsed117+=seconds;frames117++;
+ if(xi===2){
+  if(elapsed117<1)return;
+  const rate=frames117/elapsed117,previous=mediumScale117;
+  elapsed117=frames117=0;
+  if(rate<58){
+   mediumScale117=Math.max(.65,previous-(rate<45?.14:.06));
+   stable117=0;
+  }else if(rate>=59.5){
+   if(++stable117>=6){mediumScale117=Math.min(1,previous+.04);stable117=0}
+  }else stable117=0;
+  if(previous!==mediumScale117)il();
+  return;
+ }
  if(elapsed117<1.6)return;
  const fps=frames117/elapsed117,old=low117;
  elapsed117=frames117=0;
@@ -5028,7 +5041,7 @@ function il(){let i=innerWidth,e=innerHeight;if(i<2||e<2)return;at.aspect=i/e,at
  const dpr=window.devicePixelRatio||1;
  const maxPixels=[1350000,720000,1250000,1900000,3200000][xi];
  const scale=[1.5,.75,1.5,2,dpr][xi];
- let t=Lt(dpr,scale,gp(maxPixels/(i*e)))*(xi===1&&ne('graphics').hidden?low117:xi?1:Is);Kc.setPixelRatio(t),Kc.setSize(i,e,!1)}let resize73;
+ let t=Lt(dpr,scale,gp(maxPixels/(i*e)))*(xi===1&&ne('graphics').hidden?low117:xi===2&&ne('graphics').hidden?mediumScale117:xi?1:Is);Kc.setPixelRatio(t),Kc.setSize(i,e,!1)}let resize73;
 window.onresize=()=>{clearTimeout(resize73);resize73=setTimeout(()=>{
  if(halt73)return;
  il();if(qo&&Mi)Kc.render(Nn,at)
@@ -15657,7 +15670,7 @@ const visualStage=(()=>{
    shadow.material.depthWrite=false;shadow.material.opacity=0;
    apply();
  }
- function apply(){ne('fxinfo').textContent=(!ne('graphics').hidden?'Software rendering · Select a lower resolution for smoother play':["Adaptive detail, materials and bloom","60 FPS target · Adaptive resolution","Material maps, bloom and colour grading","Adds live planar reflections","Display resolution up to 3.2 MP · Edge smoothing"][xi]);if(high)high.visible=xi!==1;if(ultra)ultra.visible=xi>=3;}
+ function apply(){ne('fxinfo').textContent=(!ne('graphics').hidden?'Software rendering · Select a lower resolution for smoother play':["Adaptive detail, materials and bloom","60 FPS target · Adaptive resolution","60+ FPS target · Adaptive resolution · Bloom and colour grading","Adds live planar reflections","Display resolution up to 3.2 MP · Edge smoothing"][xi]);if(high)high.visible=xi!==1;if(ultra)ultra.visible=xi>=3;}
  function update(dt){
    elapsed+=dt;mantleStep(dt);wardrobe84.animate121();
    for(const mat of materials){mat.uniforms.visualTime.value=elapsed;mat.uniforms.visualMotion.value=Math.min(1,Nt/12);}
