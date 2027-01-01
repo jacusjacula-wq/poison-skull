@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Poison Skull • Story Mode | v11.23</title>
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Poison Skull • Story Mode | v11.24</title>
 <style>
 :root{--gold:#ffcd39;--ink:#131826;--white:#fff8e9}*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}body{font-family:Arial,Helvetica,sans-serif;background:#23263a;color:var(--white);margin:0;overflow:hidden;touch-action:none}canvas{display:block;width:100vw;height:100dvh;outline:none;background:#23263a}button{cursor:pointer;background:var(--ink);color:var(--white);border:0;font:inherit;pointer-events:auto;display:flex;justify-content:center;align-items:center}button:hover,button:focus-visible{color:var(--gold);outline:2px solid var(--gold)}button:active{transform:scale(.94)}
 #hud,#menu,#loading{position:fixed;inset:0;pointer-events:none}#hud{margin:clamp(14px,3.7vh,42px) clamp(14px,3.2vw,64px)}
@@ -115,7 +115,28 @@ body.touch #combatControls .combatBtn{position:static;flex:0 0 var(--combat-size
 @media(max-height:480px){#front9 nav button{padding:7px 14px!important}#front9 nav{gap:3px!important}#bossV{top:16%}}
 </style>
 <div id=panelV hidden><header id=chapterV></header><section><div id=actorV></div><div id=lineV></div></section><button id=skipV>SKIP »</button><button id=nextV>NEXT ▶</button></div>
-<div hidden id=bossV><span id=enemyV></span><div><i id=powerV></i></div></div><div hidden id=cueV></div><button hidden id=actV></button><style>
+<style>#console24{position:fixed;inset:0;display:grid;place-items:center;background:#061020bd;z-index:2200;color:#fff6df;font:700 clamp(12px,2.15vh,18px) Arial;touch-action:none}
+#console24[hidden],.pausedMap #console24{display:none}
+#console24 section{background:linear-gradient(145deg,#1d314d,#0b1322);padding:2.3vh min(4vw,38px);width:min(87vw,650px);box-sizing:border-box;border-top:5px solid #ffcf44;box-shadow:6px 7px #bd2532;max-height:97vh;overflow:auto}
+#console24 header{color:#ffcc43;letter-spacing:.13em;font-size:.9em}
+#console24 h2{font:italic 800 1.13em/1.24 Arial;text-transform:none;letter-spacing:0;margin:1.3vh 0}
+#console24 footer{color:#c1d4e8;font-size:.84em;text-align:center;margin-top:1.6vh}
+.clue24{display:flex;align-items:center;justify-content:center;gap:1em;background:#081324;padding:1.45vh;color:#63edff;white-space:pre-wrap;text-align:center}
+.keys24{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:.7vh;margin:1.6vh auto 0}
+#console24 button{display:flex;align-items:center;justify-content:center;gap:.7em;font:inherit;color:#f4f4ed;background:#2b4260;border:2px solid #455c7a;min-height:min(13vh,68px);padding:.75vh;cursor:pointer;position:relative}
+#console24 button.on24{color:#142235;background:#52f7c9}
+#console24 button.focus24{border-color:#ffcd3c;box-shadow:inset 0 0 0 2px #ffcd3c}
+#console24 button:hover{border-color:#fff}
+.keys24.pipes{width:min(42vh,62vw);gap:1px}
+#console24 .pipes button{padding:0;min-height:0;aspect-ratio:1}
+#console24 .pipes svg{width:100%;height:100%}
+.clue24 svg{width:100%;height:12vh}
+.bars24{display:flex;width:76%;gap:4%;height:min(9vh,54px);align-items:end;justify-content:center}
+.clue24 .bars24{width:38%}
+.bars24 i{width:7%;background:currentColor}
+.tank24{width:28%}
+.tank24 i{display:block;height:1.9vh;margin-top:1vh;background:linear-gradient(to right,transparent calc(var(--goal) - 2px),white calc(var(--goal) - 2px),white var(--goal),transparent var(--goal)),linear-gradient(to right,#ffba31 var(--fill),#24354b var(--fill))}
+</style><div hidden id=bossV><span id=enemyV></span><div><i id=powerV></i></div></div><div hidden id=cueV></div><button hidden id=actV></button><style>
 #effects106{background:transparent;position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:3}
 #powers106{--d:clamp(43px,6.5vmin,72px);position:absolute;bottom:4%;left:0;width:calc(var(--d)*2.64);height:calc(var(--d)*2.64);pointer-events:none;z-index:15}
 #powers106 button{border-radius:50%;border:2px solid #f8cc4a;background:radial-gradient(ellipse at 45% 25%,#314363,#0b1427 76%);color:#ffdf63;padding:0;width:var(--d);height:var(--d);position:absolute;display:grid;justify-items:center;align-content:center;gap:1px;pointer-events:auto;touch-action:none;box-shadow:0 3px 0 #050917b8}
@@ -253,7 +274,7 @@ body.motionOff .impact-word{display:none}
 @media(max-width:540px){#front9{align-items:flex-end;background:linear-gradient(0deg,#0a132b 0%,#121a2ded 24%,transparent 77%)}#front9 section{margin:auto 0 2vh}#front9 h1{font-size:15vw}#front9 button{font-size:11px;padding:9px}#front9 nav{gap:5px}#front9 p{margin:2vh 0}}
 @media(max-height:430px){#front9 button{padding:9px 13px;font-size:11px}#front9 nav{gap:6px}}
 </style>
-<div id=front9 hidden><section><small>FASYNTRA　 /　 MERRYBURGH　 /　 11.23</small><h1>POISON<br><em>SKULL</em></h1><p>MERRYBURGH</p><nav><button id=enter9>ENTER CITY ▶</button><button id=startV>STORY MODE</button><button id=patrol9>PATROL</button><button id=settings9>OPTIONS</button></nav><label><input type=checkbox id=skip9>Go straight to the city next time</label></section></div>
+<div id=front9 hidden><section><small>FASYNTRA　 /　 MERRYBURGH　 /　 11.24</small><h1>POISON<br><em>SKULL</em></h1><p>MERRYBURGH</p><nav><button id=enter9>ENTER CITY ▶</button><button id=startV>STORY MODE</button><button id=patrol9>PATROL</button><button id=settings9>OPTIONS</button></nav><label><input type=checkbox id=skip9>Go straight to the city next time</label></section></div>
 <div id=lens9 hidden><output id=lensTip>Drag to orbit  •  Use + / − to zoom</output><nav><button id=zoomout9>−</button><button id=zoomin9>+</button><button id=filter9>NATURAL</button><button id=snap9>SAVE PHOTO</button><button id=lensBack9>BACK</button></nav></div>
 <div id=ops hidden><div id=office><header><div><small>FASYNTRA  /  MERRYBURGH</small><h2>PATROL DESK</h2></div><button id=back8 hidden>BACK</button><button id=close9>BACK TO CITY ×</button></header><div id=profile9></div><nav id=tabs9></nav><div id=files9></div></div></div>
 <style>
@@ -672,7 +693,7 @@ body.motionOff button{transition:none!important}
 <path fill="#ffc431" stroke="#141725" stroke-width="4" d="M50 8Q83 8 82 40L78 53Q81 61 71 63L66 80 55 88H43L33 80 29 63Q17 61 22 52L18 40Q17 9 50 8Z"/>
 <path fill="#ffe671" d="M23 36Q26 12 50 12L68 18Q38 15 34 35Z"/><path fill="#15151c" d="M25 39L46 48Q44 61 30 54Q24 51 25 39M75 39L54 48Q56 61 70 54Q76 51 75 39M50 52L44 63L50 61L56 63Z"/>
 <path fill=none stroke="#191420" stroke-width="2.2" d="M29 59L36 70Q50 75 64 70L71 59M37 66V74M42 67V76M47 68V77M53 68V77M58 67V76M63 66V74M30 33L47 43M70 33L53 43"/></svg>
-<div class=eyebrow>FASYNTRA　 /　 MERRYBURGH　 /　 11.23</div>
+<div class=eyebrow>FASYNTRA　 /　 MERRYBURGH　 /　 11.24</div>
 <h1>POISON SKULL</h1>
 <p id=progress>If Standard 3D fails, choose a software resolution below, then select Compatibility. Higher resolutions may run slower.</p>
 <div id=launch73><button id=cpu73>COMPATIBILITY</button><button id=gpu73>STANDARD 3D</button><button id=res92>Software resolution · Original</button></div>
@@ -10281,6 +10302,473 @@ const arc=(()=>{
  {m:62,loc:'flat',kind:'fly',enterSite:'flat',from:'central',goal:'Fly home to Crown Court',script:'Dispatch|Night shift’s on, Bryan. I’ve got the radio.|Bryan|You sure?|Dispatch|You’ve asked me that three times. Go home.'},
  {m:62,loc:'flat',kind:'walk',goal:'Change into pyjamas at the wardrobe',script:'Bryan|I’m going to sleep through the first train for once.',points:[[3,5]],change19:true},
  {m:62,loc:'flat',kind:'walk',goal:'Go to bed',script:'',points:[[-3.25,5]],bed19:true});
+ // Story objectives share the existing scene IDs, journal and completion callbacks.
+ const cases24={};
+ function assign24(type,ids,tip){
+  for(const i of ids){
+   const v=list[i];if(!v||cases24[i])throw Error('Objective '+i);
+   cases24[i]={type,tip};
+   if(['photo','intercept','wing','beacons'].includes(type))continue;
+   if(!v.report19&&v.points?.some(p=>p[2]))v.report19=v.points.filter(p=>p[2]).map(p=>'Evidence|'+p[2]).join('|');
+   v.kind='task24';delete v.quiet;delete v.relay;
+   for(const key of ['rescue','gate118','field','challenge','survey','live','seconds','attached16','tune118','sample','cycle','spire','vent','plates','bench'])delete v[key]
+  }
+ }
+ assign24('match',[8,50,147,285,329],'Compare the reference with the records. One record matches every mark, including the gaps.');
+ assign24('pipes',[59,120,215,263,305,344],'Rotate sections until the lit path runs from the left inlet to the right outlet.');
+ assign24('power',[53,66,87,225,269,335],'Choose a combination that meets both targets exactly. Switching a unit again disconnects it.');
+ assign24('radio',[47,128,157,196,290],'Overlay the amber trace on the blue reference by adjusting its frequency and phase.');
+ assign24('pressure',[255,298,327],'Transfer pressure between the three lines. Each arrow moves one unit. Match the white marks.');
+ assign24('echo',[76,154,314],'Watch and listen to the sequence. Repeat the notes in order. Replay it whenever you need.');
+ assign24('shield',[71,119,204,287,338],'Cover the escape lane. Stand in the marked gap and hold Guard through each impact so the group can cross.');
+ assign24('signal',[52,126,259,294,331],'Direct each group through a safe gap. Watch the moving hazard and signal when the crossing is clear.');
+ assign24('follow',[11,138,268,307],'Lead the group between shelters on foot. They stop if you fly, outrun them or leave them in the danger zone.');
+ assign24('thaw',[135,172,203,235,244],'Pulse your beams to split the ice. Release before the heat reaches the red line. Overheating briefly locks the cutter.');
+ assign24('track',[55,113,149,161,291,324],'Find the hidden source using signal strength. Take readings from different places. The pulse speeds up as you approach.');
+ assign24('shunt',[81,190,236,260,309,341],'Charge each station, then return to the hub before the charge decays. The shortest route back may be airborne.');
+ assign24('brace',[206,272,299,326],'Stand at the support and hold Guard to secure it. Release briefly before strain peaks. Move when the latch catches.');
+ assign24('burst',[265,288,318,339],'Watch the pressure wave travel down the line. Jump it and seal the flashing outlet during the quiet interval.');
+ assign24('photo',[45,193,243,257,283],'Fly to the survey sites. Slow down inside the blue frame and hold the shot steady until the scan completes.');
+ assign24('intercept',[80,180,229,330],'Interception course. Cut the incoming obstacles with eye beams before they hit the flight corridor.');
+ assign24('wing',[221,286,316,345],'Fly alongside the moving escort light. Stay inside its band. If you fall behind, it will circle and wait.');
+ assign24('beacons',[114,208,306],'Follow the amber pulses. When a light fades, keep your heading until the next pulse.');
+ // Short sections of live defence inside existing battles.
+ const defenses24={54:'Signal box',78:'Test rig',170:'Bus lane',178:'Relief convoy',205:'Triage line',213:'Recorder',277:'Len’s shelter',284:'Police radio',304:'Transmitter',313:'Bell relay',322:'Detonator',334:'Perimeter'};
+ for(const [i,line] of Object.entries({
+  11:'Bryan|On me. If I stop, you stop. We’re going out together.',
+  53:'Signaller|Half the board is dead. Lock out traction and leave enough power to hold the signals red.',
+  76:'Bryan|Jim never changed that printer code. The keys even play it back.',
+  80:'Bryan|Let’s see if the real thing breaks just as easily.|Dispatch|The storm’s tearing sheets off the warehouses. Clear the air over Central before you bring us those readings.',
+  113:'Control|The survey drone lost its bearings on the platform. Track the strongest cold reading on foot.',
+  135:'Bryan|Stand clear of the hinges. I’ll split the ice in short bursts so I don’t wreck the doors.',
+  138:'Bryan|Single file behind me. I’ll wait at each aisle.',
+  154:'Bryan|They’re tapping back on the lift doors. I’ll repeat the pattern so they know we heard.',
+  180:'Dispatch|We’ve got a convoy committed to the bridge. Knock the falling ice away before it hits the lead truck.',
+  190:'Absurdal Zero  /  relay|Return to your places.|Bryan|They’re following his voice. I’m keeping my beams off them.|Cryon|Ground the blue posts at the centre hub. Don’t hold the charge too long.',
+  196:'Bryan|That evacuation tape keeps looping. Match the carrier and I can trace how far it reaches.',
+  215:'Cryon|That controller was part of my telly yesterday.|Bryan|You sure you don’t want it back?|Cryon|Ask me after the thaw.',
+  236:'Cryon|Take the charge from each receiver and bring it to the hub. The signal will turn back on itself.',
+  255:'Iona|Three lines, one tank. Move the surplus into the spare feed. I’ll watch Sal’s dial.',
+  265:'Iona|It’s kicking back through the floor. Jump the wave, then lock each outlet before the next one.',
+  268:'Dev|They can walk. Stay close, Bryan. I’ll bring the medicine.',
+  324:'Officer|Both loads accounted for. The demolition crew left three locator tags. Find the strongest return and we can cross-check the work order.',
+  307:'Diver|We can make it up the ramp if you lead. The chart’s still bolted under the ladders.'
+ }))list[i].script=line;
+ for(const [i,g] of Object.entries({113:'Find the coldest section of rail',138:'Lead the staff to the front entrance',268:'Guide the patients to the blue doors',287:'Cover the queue as people cross',307:'Lead the dive team off the ramp',331:'Wave the residents through to Sal’s van',339:'Divert the pressure into the empty yard'}))list[i].goal=g;
+ for(const [i,line] of Object.entries({
+  229:'Bryan|I see it. And the chunks of ice coming straight at me.',
+  221:'Bryan|I’ll stick with your approach light. If I lose you in the cloud, hold position.',
+  286:'Dev|I’ve put the clinic shuttle on your tracker. Stay with it until we find out who’s sending that voice.',
+  316:'Bryan|I’ve got her roof beacon. I’ll stay in front where she can see the cape.',
+  330:'Bryan|I’ll clear the falling masonry first. Keep everyone under cover.',
+  345:'Bryan|Tell them to watch the front window. I’ll follow the roof light.'
+ }))list[i].script+='|'+line;
+ let op24=null;
+ const panels24=['match','pipes','power','radio','pressure','echo'];
+ function init24(i){
+  const cfg=cases24[i];if(!cfg||s.visit)return null;
+  const q={...cfg,round:0,focus:0,show:false,clock:0,n:0,meter:0,load:0,wait:0,cycle:0,flag:false,hint:'',flash:0,safe:0,readings:[],at:null};
+  if(panels24.includes(q.type))reset24(q,i);
+  return q
+ }
+ const subjects24={8:'FREIGHT  /  Serial imprints',50:'AUDIT  /  Signature strokes',147:'CRYON  /  Core lattice',285:'CHANNEL 8  /  Lens presets',329:'FOUNDRY  /  Stamp profile',59:'RAIL  /  Earth return',120:'PUMP ROOM  /  Heater loop',215:'CRYON  /  Pulse controller',263:'INTAKE  /  Reverse flow',305:'CHANNEL 8  /  Studio return',344:'RECOVERY  /  Settling pool',53:'RAIL  /  Signal isolation',66:'HOSPITAL  /  ICU reserve',87:'RELAY  /  Bypass load',225:'STEEL BADGER  /  Heater banks',269:'CLINIC  /  Cold storage',335:'WORKS  /  Street isolation',47:'CLINIC  /  Backup recording',128:'DISPATCH  /  Emergency radio',157:'CRYON  /  Control sample',196:'RIDGE  /  Signal boundary',290:'CHANNEL 8  /  Verified feed',255:'MARKET  /  Spare feed',298:'WORKS  /  Equaliser',327:'RIVER  /  Overflow pumps',76:'PARKINS  /  Printer lock',154:'CLINIC  /  Lift knocks',314:'WARNING BELLS  /  Street codes'};
+ const panel24=document.createElement('div');
+ panel24.id='console24';panel24.hidden=true;panel24.innerHTML='<section><header></header><h2></h2><div class="clue24"></div><div class="keys24"></div><footer></footer></section>';
+ document.body.append(panel24);
+ const item24=sel=>panel24.querySelector(sel);
+ const offsets24=[-3,1,3,-1],bits24=[1,2,4,8],turn24=x=>(x*2&15)|(x>>3);
+ function reset24(q,i){
+  let seed=127*(i+7)+q.round*983;
+  const rand=n=>{seed=(seed*16807)%2147483647;return seed%n};
+  q.focus=q.clock=q.n=0;q.hint='';q.flash=0;
+  if(q.type==='match'){
+   const ref=Array.from({length:9},()=>rand(4)+1);q.ref=ref;q.answer=rand(4);
+   q.options=Array.from({length:4},(_,k)=>ref.map((v,j)=>k!==q.answer&&j===(k*2+i+q.round)%9?v%4+1:v))
+  }
+  if(q.type==='pipes'){
+   const routes=[[3,4,1,2,5],[3,0,1,4,7,8,5],[3,6,7,4,1,2,5],[3,0,1,2,5],[3,4,7,8,5],[3,6,7,8,5]];
+   const path=routes[[59,120,215,263,305,344].indexOf(i)];
+   q.tiles=Array.from({length:9},()=>[3,5,6,12][rand(4)]);
+   path.forEach((v,j)=>{const a=j?path[j-1]-v:-1,b=j===path.length-1?1:path[j+1]-v;
+    let mask=bits24[offsets24.indexOf(a)]|bits24[offsets24.indexOf(b)];
+    for(let t=rand(3)+1;t>0;t--)mask=turn24(mask);
+    q.tiles[v]=mask});
+   q.tiles[3]=path[1]===4?5:3
+  }
+  if(q.type==='power'){
+   q.values=Array.from({length:6},()=>[1+rand(6),1+rand(5)]);
+   const pick=[rand(2),2+rand(2),4+rand(2)];q.on=Array(6).fill(false);
+   q.goals=[0,1].map(k=>pick.reduce((a,j)=>a+q.values[j][k],0))
+  }
+  if(q.type==='radio'){q.freq=1;q.shift=0;q.target=[3+rand(4),1+rand(7)]}
+  if(q.type==='pressure'){q.level=[1,6,5];q.goals=[[4,3,5],[4,4,4],[6,4,2]][[255,298,327].indexOf(i)]}
+  if(q.type==='echo'){q.song=Array.from({length:3+q.round},()=>rand(3));q.play=0;q.last=-1}
+ }
+ function path24(q){
+  const lit=new Set(),work=[3];if(!(q.tiles[3]&8))return lit;
+  while(work.length){const p=work.pop();if(lit.has(p))continue;lit.add(p);
+   offsets24.forEach((d,k)=>{const v=p+d;if(v<0||v>8||Math.abs(v%3-p%3)>1)return;
+    if(q.tiles[p]&bits24[k]&&q.tiles[v]&bits24[(k+2)%4])work.push(v)})
+  }return lit
+ }
+ function totals24(q){return [0,1].map(k=>q.values.reduce((a,p,j)=>a+(q.on[j]?p[k]:0),0))}
+ function rounds24(q){return ({echo:2,match:3,radio:2})[q.type]||1}
+ function tone24(j){
+  if(!Pt||!Sn||!zo||!jn)return;
+  const o=Pt.createOscillator(),g=Pt.createGain(),t=Pt.currentTime;
+  o.frequency.value=[330,495,660][j];g.gain.setValueAtTime(.075,t);g.gain.exponentialRampToValueAtTime(.0001,t+.28);
+  o.connect(g);g.connect(zo);o.start(t);o.stop(t+.3)
+ }
+ function render24(){
+  const q=op24;if(!q?.show)return;
+  const keys=item24('.keys24'),clue=item24('.clue24');let buttons=[],cols=3;
+  const bars=v=>'<span class="bars24">'+v.map(x=>'<i style="height:'+x*24+'%"></i>').join('')+'</span>';
+  item24('header').textContent=subjects24[stage]+'    /    '+(q.round+1)+' OF '+rounds24(q);
+  item24('h2').textContent=q.tip;
+  if(q.type==='match'){clue.innerHTML=bars(q.ref);cols=2;buttons=q.options.map((v,j)=>[String.fromCharCode(65+j)+bars(v)])}
+  if(q.type==='pipes'){
+   const lit=path24(q);clue.textContent='IN   >   MIDDLE ROW   >   OUT';
+   buttons=q.tiles.map((mask,j)=>['<svg viewBox="0 0 100 100"><path d="'+['M50 50V0','M50 50H100','M50 50V100','M50 50H0'].filter((_,k)=>mask&bits24[k]).join('')+'" stroke="currentColor" stroke-width="15" fill="none"/><circle cx="50" cy="50" r="11" fill="currentColor"/></svg>',lit.has(j)])
+  }
+  if(q.type==='power'){
+   const t=totals24(q);clue.textContent='LOAD   '+t[0]+' / '+q.goals[0]+'   •   RETURN   '+t[1]+' / '+q.goals[1];
+   buttons=q.values.map(([a,b],j)=>[(q.on[j]?'ON ':'')+a+'  /  '+b,q.on[j]])
+  }
+  if(q.type==='radio'){
+   const wave=(f,p,c)=>'<polyline fill="none" stroke="'+c+'" stroke-width="3" points="'+Array.from({length:241},(_,i)=>[i*2,36+29*Math.sin(2*Math.PI*(i*f/240+p/8))].join(',')).join(' ')+'"/>';
+   clue.innerHTML='<svg viewBox="0 0 480 72">'+wave(...q.target,'#60ddff')+wave(q.freq,q.shift,'#ffba38')+'</svg>';cols=2;buttons=[['- Frequency'],['+ Frequency'],['- Phase'],['+ Phase']]
+  }
+  if(q.type==='pressure'){
+   clue.innerHTML=q.level.map((x,j)=>'<span class="tank24">'+ 'ABC'[j]+'   '+x+' / '+q.goals[j]+'<i style="--fill:'+x*12.5+'%;--goal:'+q.goals[j]*12.5+'%"></i></span>').join('');
+   buttons=['A to B','B to C','C to A','B to A','C to B','A to C'].map(x=>[x])
+  }
+  if(q.type==='echo'){
+   clue.textContent=q.play>=0?'LISTEN    '+q.song.map((v,j)=>j===q.last?['LOW','MID','HIGH'][v]:'-').join('   '):'YOUR TURN    '+q.song.map((v,j)=>j<q.n?'OK':'-').join('   ');
+   buttons=['Low','Mid','High','Repeat'].map((x,j)=>[x,j===q.song[q.last]]);cols=4
+  }
+  keys.className='keys24 '+q.type;keys.style.setProperty('--cols',cols);
+  q.cols=cols;q.count=buttons.length;
+  keys.innerHTML=buttons.map(([v,on],j)=>'<button tabindex="-1" data-id="'+j+'" class="'+(on?'on24 ':'')+(q.focus===j?'focus24':'')+'">'+v+'</button>').join('');
+  item24('footer').textContent=q.flash>0?q.hint:'Arrows / D-pad to select  •  E / Cross or tap to use  •  Esc / Circle or tap outside to leave';
+ }
+ function close24(){if(op24)op24.show=false;panel24.hidden=true;Du();dual.release()}
+ function finish24(){
+  const report=s.report19;armed=false;prompt.hidden=true;setBeam(false);sound(true);dual.pulse(.3,90);
+  if(op24?.show)close24();op24=null;
+  if(report)speak(report,advance);else advance()
+ }
+ function choose24(j){
+  const q=op24;if(!q?.show||Mi||callback||j<0||j>=q.count)return;
+  q.focus=j;let win=false;q.flash=0;
+  const feedback=x=>{q.hint=x;q.flash=1.8};
+  if(q.type==='match'){win=j===q.answer;if(!win)feedback('Mismatch at bar '+(q.options[j].findIndex((v,n)=>q.ref[n]!==v)+1)+' • compare again')}
+  if(q.type==='pipes'){q.tiles[j]=turn24(q.tiles[j]);win=path24(q).has(5)&&!!(q.tiles[5]&2)}
+  if(q.type==='power'){q.on[j]=!q.on[j];const t=totals24(q);win=t.every((v,k)=>v===q.goals[k]);if(t.some((v,k)=>v>q.goals[k]))feedback('Overload • switch off a unit')}
+  if(q.type==='radio'){if(j<2)q.freq=dt(q.freq+(j?1:-1),1,6);else q.shift=(q.shift+(j===2?7:1))%8;
+   win=q.freq===q.target[0]&&q.shift===q.target[1];if(q.freq===q.target[0])feedback('Frequency locked • line up the peaks')}
+  if(q.type==='pressure'){
+   let a=j%3,b=(a+1)%3;if(j>2)[a,b]=[b,a];
+   if(q.level[a]&&q.level[b]<8){q.level[a]--;q.level[b]++}else feedback('Transfer blocked');
+   win=q.level.every((x,k)=>x===q.goals[k])
+  }
+  if(q.type==='echo'){
+   if(q.play>=0)return;
+   if(j===3||q.song[q.n]!==j){q.n=0;q.play=0;q.last=-1;if(j!==3)feedback('Listen again')}
+   else{tone24(j);win=++q.n===q.song.length}
+  }else sound(false);
+  if(win){if(++q.round===rounds24(q)){finish24();return}reset24(q,stage);dual.pulse(.2,80)}
+  render24()
+ }
+ function key24(k){
+  const q=op24;if(!q?.show||Mi)return false;
+  if(k===1||k===9){close24();return true}
+  if(k===0)choose24(q.focus);
+  else if(k>=12&&k<=15){q.focus=(q.focus+[ -q.cols,q.cols,-1,1 ][k-12]+q.count)%q.count;render24()}
+  return true
+ }
+ panel24.addEventListener('click',e=>{const b=e.target.closest('button');if(b)choose24(+b.dataset.id);else if(e.target===panel24)close24()});
+ window.addEventListener('keydown',e=>{
+  if(!op24?.show||Mi)return;
+  e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;
+  key24(({Escape:1,KeyM:1,KeyP:1,KeyE:0,Enter:0,Space:0,ArrowLeft:14,ArrowRight:15,ArrowDown:13,ArrowUp:12,KeyA:14,KeyD:15,KeyW:12,KeyS:13})[e.code])
+ },true);
+ function panelTick24(t){
+  const q=op24;
+  if(q.flash>0&&(q.flash-=t)<=0)render24();
+  if(q.type!=='echo'||q.play<0)return;
+  q.play+=t;const k=Math.floor((q.play-.54)/.72);
+  if(k>=q.song.length){q.play=q.last=-1;render24();return}
+  const j=k>=0&&(q.play-.54)% .72<.46?k:-1;
+  if(j!==q.last){q.last=j;if(j>=0)tone24(q.song[j]);render24()}
+ }
+ function spot24(x,z){
+  const p=point(x,z);if(!indoor())p.y=Dp(p.x,p.z,139);return p
+ }
+ const posts24=[[-4,-3],[4,-2],[3,3]],lanes24=[-3,3,0];
+ const station24=i=>spot24(...posts24[(i+stage)%3]);
+ function find24(q){
+  const a=stage*1.71+q.n*2.24;
+  return spot24(4.7*Math.cos(a),4.7*Math.sin(a))
+ }
+ function say24(line){message(line);dual.pulse(.27,80)}
+ function next24(q){
+  sound(false);dual.pulse(.24,80);burst(mark.x,mark.y+.85,mark.z,0x5af9cf,10);
+  q.n++;q.clock=q.wait=q.meter=q.load=q.cycle=0;q.safe=0;q.flag=false;q.at=null;
+  if(q.n>=3){finish24();return true}
+  return false
+ }
+ function operate24(){
+  const q=op24;if(!q||q.show)return;
+  armed=false;prompt.hidden=true;
+  if(panels24.includes(q.type)){
+   q.show=true;Du();dual.release();setBeam(false);setBlock(false);panel24.hidden=false;render24();return
+  }
+  if(q.type==='signal'){
+   if(!q.safe){say24('Wait for the gap • group holding');return}
+   q.flag=true;q.wait=1.7;sound(false);return
+  }
+  if(q.type==='track'){
+   if(q.at.distanceTo(le)<2.4){if(!next24(q))say24('Reading stored • find the next peak');return}
+   q.readings.push({p:le.clone(),hot:q.load});if(q.readings.length>5)q.readings.shift();
+   say24('Reading  '+Math.round(q.load*100)+'% • hotter means closer');return
+  }
+  if(q.type==='shunt'){
+   if(q.flag)next24(q);
+   else{q.flag=true;q.wait=8;chime93()}
+   return
+  }
+  if(q.type==='burst'){
+   if(q.safe)next24(q);else say24('The next wave opens the lock')
+  }
+ }
+ function put24(task,verb=''){
+  job.task=task;marker=mark;navigate(job,0.04);armed=!!verb;prompt.hidden=!armed;
+  prompt.textContent=(document.body.classList.contains('touch')?'':document.body.classList.contains('psInput')?(ct?'↑  ':'✕  '):'E  ')+verb
+ }
+ function task24(t){
+  const q=op24,k=q.type;let verb='',msg='',no=q.n+1;
+  q.clock+=t;q.wait=Math.max(0,q.wait-t);const a=q.clock;
+  mark=station24(q.n);let d=le.distanceTo(mark);
+  if(panels24.includes(k)){
+   mark=spot24(0,-1.4);msg=s.goal+' • Use the console';if(le.distanceTo(mark)<3)verb='OPEN'
+  }else if(k==='shield'){
+   mark=spot24(lanes24[q.n],0);const ready=le.distanceTo(mark)<2.3&&block;
+   if(!q.flag){
+    q.load+=t;
+    if(q.load>=2&&q.load-t<2)chime93();
+    if(q.load>=3.8){
+     burst(mark.x,mark.y+1,mark.z,ready?0x77fdeb:0xff5b33,16);q.load=0;
+     if(ready){q.flag=true;q.wait=1.65;dual.pulse(.6,130)}
+     else say24('Group ducked back • guard at the marker')
+    }
+   }else if(!q.wait){next24(q);return}
+   msg='Cover '+no+'/3 • '+(q.flag?'Crossing':(ready?'Brace':'Hold Guard on foot')+' • '+(3.8-q.load).toFixed(1)+'s')
+  }else if(k==='signal'){
+   mark=spot24(lanes24[q.n],2.3);q.load=(a*(1+q.n*.11))%5;
+   q.safe=q.load>=1.65&&q.load<4.02;
+   if(q.flag&&!q.wait){next24(q);return}
+   if(!q.flag&&le.distanceTo(mark)<2.6)verb=q.safe?'WAVE THROUGH':'WAIT';
+   msg='Group '+no+'/3 • '+(q.flag?'Moving to safety':q.safe?'Clear • signal now':'Watch the red sweep')
+  }else if(k==='follow'){
+   const p=q.at||(q.at=spot24(-1,1)),dest=[[-4,-1],[3,-4],[0,5]][q.n];mark=spot24(...dest);
+   const near=le.distanceTo(p)<5.1&&!ct,range=p.distanceTo(le),on=a%5.8>4.1;
+   q.load=on?1:0;
+   if(near&&range>.85&&!(on&&Math.abs(p.z-base.z)<1.2)){
+    p.lerp(le,Math.min(1,t*3/range));
+    if(!indoor())p.y=Dp(p.x,p.z,139)
+   }
+   if(p.distanceTo(mark)<2.5&&le.distanceTo(mark)<2.4){
+    if(!next24(q))q.at=p;return
+   }
+   if(!near)mark=p.clone();
+   msg='Escort '+no+'/3 • '+(!near?'Return on foot to the group':on?'Wait for the red strip to clear':'Walk ahead • keep them within 5 m')
+  }else if(k==='thaw'){
+   const cut=d<10&&beamHeld&&!q.wait;
+   q.load=Math.max(0,q.load+t*(cut?.68:-.94));
+   if(cut){q.meter+=t*.41;if(Math.floor(a*9)!==Math.floor((a-t)*9))burst(mark.x,mark.y+1,mark.z,0xb8edff,4)}
+   if(q.load>=1){q.wait=2.1;q.load=1;q.meter=Math.max(0,q.meter-.28);setBeam(false);chime93()}
+   if(q.meter>=1){setBeam(false);next24(q);return}
+   msg='Ice '+no+'/3 • '+(q.wait?'Cooling…':d>=10?'Move within 10 m':'Pulse beams '+Math.floor(q.meter*100)+'% • Heat '+Math.round(q.load*100)+'%')
+  }else if(k==='track'){
+   q.at=find24(q);d=le.distanceTo(q.at);q.load=Math.max(0,1-d/13);
+   if(!q.wait&&d<14){sound(false);q.wait=.24+1.08*(1-q.load)}
+   mark=d<2.4||a>28?q.at.clone():base.clone();
+   if(!ct&&d<14)verb=d<2.4?'SAMPLE':'PIN READING';
+   msg='Trace '+no+'/3 • '+(d>=14?'Return to search area':ct?'Land to scan':Math.round(q.load*100)+'% • move towards stronger pulses')
+  }else if(k==='shunt'){
+   if(q.flag&&!q.wait){q.flag=false;say24('Charge lost • collect again')}
+   if(q.flag)mark=spot24(0,0);
+   if(le.distanceTo(mark)<1.95)verb=q.flag?'DISCHARGE':'TAKE CHARGE';
+   msg='Circuit '+no+'/3 • '+(q.flag?'Back to hub • '+q.wait.toFixed(1)+'s':'Collect an outer charge')
+  }else if(k==='brace'){
+   const guarding=d<2.25&&block&&!q.wait;
+   q.load=dt(q.load+t*(guarding?.54:-.82),0,1);
+   q.meter=dt(q.meter+t*(guarding?.36:-.045),0,1);
+   if(q.load>=1){q.wait=1.65;q.meter=Math.max(0,q.meter-.27);chime93()}
+   if(q.meter>=1){next24(q);return}
+   msg='Latch '+no+'/3 • '+(q.wait?'Recover':d>2.25?'Reach the support':'Guard '+Math.round(q.meter*100)+'% • Rest before strain '+Math.round(q.load*100)+'%')
+  }else if(k==='burst'){
+   const period=4.8-q.n*.3;
+   q.load=a%period;
+   if(q.cycle!==Math.floor(a/period)){q.cycle=Math.floor(a/period);q.safe=false;q.flag=false}
+   if(q.load>=1.3&&q.load-t<1.3)chime93();
+   if(q.load>=2.5&&!q.flag){
+    q.flag=true;q.safe=!ct&&Math.hypot(le.x-mark.x,le.z-mark.z)<3.5&&le.y-mark.y>.32;
+    if(!q.safe)say24('Jump at the outlet as the ring closes')
+   }
+   if(q.safe&&d<2.7)verb='SEAL';
+   msg='Outlet '+no+'/3 • '+(q.safe?'Seal before the next wave':q.flag?'Get ready':ct?'Land first':'Jump in '+(2.5-q.load).toFixed(1)+'s')
+  }
+  put24(msg,verb);
+  if(k==='track'&&d>=2.4&&d<14&&a<=28)ne('lead9').hidden=true
+ }
+ function air24(t){
+  const q=op24,k=q.type,goal=gate93(phase),total=s.route.length;
+  const trace=le.clone().sub(last93),nearest=last93.clone().addScaledVector(trace,dt(goal.clone().sub(last93).dot(trace)/(trace.lengthSq()||1),0,1));
+  const velocity=trace.length()/Math.max(.001,t),d=le.distanceTo(goal);
+  last93.copy(le);q.clock+=t;mark=goal.clone();
+  let ok=false,line='';
+  if(k==='photo'){
+   q.load=ct&&d<14&&velocity<9;
+   q.meter=dt(q.meter+t*(q.load?1:-.6),0,1.35);
+   line=d>=14?'Fly into frame':!ct?'Take flight':!q.load?'Release movement • steady shot':'Scanning '+Math.floor(q.meter/1.35*100)+'%';
+   ok=q.meter>=1.35
+  }else if(k==='intercept'){
+   if(phase%2===0){
+    const close=ct&&d<29;
+    if(close||q.flag){q.flag=true;q.load+=t}
+    if(q.load>8){q.meter=q.load=0;q.flag=false;shock(6);say24('Impact • intercept the next one')}
+    mark.y+=9*(1-q.load/8);mark.x+=5*Math.sin(q.clock*1.7);
+    if(close&&beamHeld){q.meter+=t;if(Math.floor(q.clock*9)!==Math.floor((q.clock-t)*9))burst(mark.x,mark.y,mark.z,0xffb53d,4)}
+    line=!ct?'Take flight':!q.flag?'Close to 29 m':(close?'Beam debris ':'Return to debris ')+Math.floor(q.meter/1.5*100)+'% • '+Math.ceil(8-q.load)+'s';
+    ok=q.meter>=1.5
+   }else{line='Clear the corridor • fly through';ok=ct&&nearest.distanceTo(goal)<12}
+  }else if(k==='wing'){
+   if(!q.at)q.at=phase?gate93(phase-1):le.clone().lerp(goal,Math.min(.65,14/Math.max(1,d)));
+   const range=le.distanceTo(q.at),along=range<35&&ct;
+   if(along)q.at.lerp(goal,Math.min(1,(stage===286?21:16)*t/Math.max(.01,q.at.distanceTo(goal))));
+   mark=q.at.clone();q.load=along;
+   line=along?({221:'Guide the medical flight',286:'Escort the clinic shuttle',316:'Lead the school bus',345:'Follow the first bus'})[stage]:'Regroup within 35 m';
+   ok=along&&mark.distanceTo(goal)<1
+  }else{
+   q.load=(q.clock%4.8<2.2||d<25||q.clock>14);
+   ok=ct&&nearest.distanceTo(goal)<12;line=!ct?'Take flight':q.load?'Beacon visible • pass through':'Signal fading • keep heading'
+  }
+  if(ok){
+   sound(false);burst(goal.x,goal.y,goal.z,0xffce42,12);
+   if(k==='intercept')setBeam(false);
+   if(++phase>=total){finish24();return}
+   q.clock=q.meter=q.load=0;q.flag=false;q.at=null;mark=gate93(phase)
+  }
+  put24((phase+1)+'/'+total+' • '+line);
+  if(k==='beacons'&&!q.load){ne('lead9').hidden=true;radar.hidden=true}else radar.hidden=false
+ }
+ function defense24(t){
+  const q=op24,p=spot24(0,1.5);q.at=p;
+  const danger=foes.filter(f=>f.hp>0&&f.root.position.distanceTo(p)<4.25);
+  const protect=le.distanceTo(p)<3.4;
+  q.load=dt(q.load+t*(protect?-.21:danger.length?.061*danger.length:-.035),0,1);
+  if(q.load>.75&&!q.flag){q.flag=true;chime93();say24('Return to the blue ring to repair')}
+  if(q.load<.48)q.flag=false;
+  if(q.load>=1){retry(defenses24[stage]+' breached • keep attackers outside the ring');return true}
+  return false
+ }
+ function draw24(place,o,M){
+  const q=op24,k=q.type,red=0xff4831,gold=0xffca28,ice=0x60eeff,good=0x43ffc4,steel=0x213452;
+  const pos=p=>place(p.x,p.z,0,p.y);
+  function ring(p,r,c,y=.11){
+   pos(p);for(let i=0;i<24;i++){const a=i*Math.PI/12;o(Math.sin(a)*r,y,Math.cos(a)*r,.23*r,.13,.13*r,c,-1,a)}
+  }
+  function meter(p,f,c){
+   place(p.x,p.z,mt,p.y);o(0,2.58,0,2.1,.26,.14,steel);
+   o(f-1,2.58,.09,Math.max(.035,f*2),.15,.12,c,-1)
+  }
+  function human(p,j,moving){
+   M.human(p.x,p.y,p.z,0,40+j,[0x4b8fbc,0xe67731,0xbb4654][j%3],clockV*7,moving?1:0,moving?'run':'wave')
+  }
+  if(k==='defend'){
+   if(!q.at)return;ring(q.at,3.35,q.flag?red:ice);o(0,.56,0,1.2,1.12,.83,steel);
+   o(0,1.18,0,1.31,.16,.92,q.flag?red:gold,-1);meter(q.at,1-q.load,q.flag?red:ice);return
+  }
+  if(!mark)return;
+  if(s.kind==='route'){
+   if(k==='beacons'&&!q.load)return;
+   if(k==='photo'){
+    place(mark.x,mark.z,Math.atan2(le.x-mark.x,le.z-mark.z),mark.y);
+    for(let a of [-1,1])for(let b of [-1,1]){
+     o(11*a,13*b,0,5,.37,.37,q.load?good:ice,-1);o(13*a,11*b,0,.37,5,.37,q.load?good:ice,-1)
+    }meter(mark,q.meter/1.35,good)
+   }else if(k==='wing'){
+    ring(mark,5,q.load?ice:gold);
+    const dest=gate93(phase),angle=Math.atan2(dest.x-mark.x,dest.z-mark.z);
+    place(mark.x,mark.z,angle,mark.y);
+    if(stage===221){
+     o(0,0,0,1.65,1.41,5.1,0xf6eee1);o(0,.12,.4,8,.21,1.25,0xe6ecfc);o(0,.66,-2.25,.36,1.85,.96,red);
+     o(0,.2,2.42,1.55,.62,.44,steel);o(0,.77,.4,1.76,.07,.43,red);o(0,.77,.4,.46,.07,1.79,red)
+    }else{
+     o(0,0,0,3,.43,1,steel);o(0,.29,0,2,.34,.62,gold,-1)
+    }
+    for(let i of [-1,1])o(i*2.15,0,0,1.7,.22,.42,ice,-1);
+    ring(dest,6,gold)
+   }else if(k==='intercept'&&phase%2===0){
+    place(mark.x,mark.z,q.clock,mark.y);for(let j=0;j<7;j++)o(Math.sin(j*5),Math.cos(j*4),Math.cos(j*3),1.4,1.6,1.6,j%2?stage===180||stage===229?0xc5eafa:0x694538:stage===180||stage===229?0x4ba2de:0xff7541,j%2?0:-1,j);
+    meter(mark,q.meter/1.5,ice)
+   }else{
+    place(mark.x,mark.z,Math.atan2(le.x-mark.x,le.z-mark.z),mark.y);
+    for(let i=0;i<28;i++)o(10*Math.cos(i*.2244),10*Math.sin(i*.2244),0,1.1,1.1,.5,gold,-1)
+   }return
+  }
+  if(k==='track'){
+   for(const pin of q.readings){pos(pin.p);o(0,.58,0,.11,1.15,.11,steel);o(0,1.2,0,.34,.24,.34,pin.hot>.6?gold:ice,-1)}
+   if(q.load>.8||q.clock>28){
+    ring(q.at,1,good);o(0,.45,0,.52,.9,.52,steel);o(0,.96,0,.31,.19,.31,good,-1)
+   }
+   return
+  }
+  ring(mark,1.5,k==='signal'?(q.safe?good:red):gold);
+  if(panels24.includes(k)){
+   o(0,.66,0,1.16,1.32,.75,steel);o(0,1.48,0,1.68,.93,.26,0x0a1727);
+   for(let j=-3;j<=3;j++)o(j*.2,1.48,.16,.13,.37+.2*Math.sin(j+age*3),.07,ice,-1)
+  }else if(k==='signal'||k==='shield'){
+   for(let j=0;j<3;j++){
+    const run=j===q.n&&q.flag,step=j<q.n?1:run?1-q.wait/(k==='shield'?1.65:1.7):0;
+    human(spot24(lanes24[j]+.76,-3.5+step*8),j,run)
+   }
+   pos(mark);
+   if(k==='signal'){
+    o(0,1.7,0,.37,.37,.34,q.safe?good:red,-1);
+    o(0,.52,0,.12,1,.12,steel);
+    o((q.load-1)*3,.4,-2,1.9,.75,1.4,red,-1)
+   }else if(!q.flag){o(0,1,-8+q.load*2.1,2.55,.65,.55,red,-1);meter(mark,q.load/3.8,red)}
+  }else if(k==='follow'&&q.at){
+   const a=Math.atan2(le.x-q.at.x,le.z-q.at.z);
+   for(let j=0;j<3;j++){
+    const p=q.at.clone().add(V((j-1)*.7,0,j*.45)),walk=q.at.distanceTo(le)>1&&q.at.distanceTo(le)<5.1&&!(q.load&&Math.abs(q.at.z-base.z)<1.2);
+    M.human(p.x,p.y,p.z,a,42+j,stage===268?0x6fb3bd:stage===307?0x354763:0xdb6e42,clockV*7,walk?1:0,walk?'run':'wave')
+   }
+   pos(base);o(0,.11,0,10,.12,.48,q.load?red:good,-1)
+  }else if(k==='thaw'){
+   if(stage===135){
+    for(let i of [-1,1])o(i*1.26,1.48,-.61,.16,2.96,.24,steel);
+    o(0,3,-.61,2.64,.32,.24,gold)
+   }
+   for(let j=-2;j<=2;j++){const h=(2.8-Math.abs(j)*.5)*(1-q.meter*.84);o(j*.41,h/2,0,.5,h,.75,j%2?0x73c3ee:0xbefaff,0,j*.14)}
+   meter(mark,q.load,q.load>.7?red:gold)
+  }else if(k==='brace'){
+   for(let j of [-1,1])o(j*1.75,1.75,0,.24,3.5,.24,steel);
+   const h=stage===206?1.8+q.meter*1.65:3.3-3*q.meter;
+   for(let r=0;r<7;r++)o(0,h+(3.5-h)*r/7,0,3.33,(3.5-h)/7+.015,.16,0x45627a);
+   o(0,h,0,3.68,.32,.39,gold);meter(mark,q.load,q.load>.74?red:ice)
+  }else if(k==='shunt'){
+   for(let i=0;i<3;i++){pos(station24(i));o(0,.68,0,.81,1.36,.81,steel);o(0,1.4,0,1,.18,1,i<q.n?good:gold,-1)}
+   ring(spot24(0,0),1.22,ice)
+  }else if(k==='burst'){
+   o(0,.38,0,1.3,.75,1.3,q.safe?good:steel);
+   for(let j=-2;j<=2;j++)o(j*.25,.78,0,.105,.065,1.23,q.safe?good:gold,-1);
+   if(q.load<2.5)ring(mark,(2.5-q.load)*3+.3,red,.28)
+  }
+ }
+
  function upgrade18(){
   const b=save.book119;
   if(b?.edition19)return;
@@ -10431,7 +10919,7 @@ const arc=(()=>{
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop95()});
  const facades116=[];
  function clean(){
-  clearNight19();if(gap18)bend18(0);if(s?.kind==='grab'){Xo.rotation.x=Xo.rotation.z=0}
+  op24=null;panel24.hidden=true;clearNight19();if(gap18)bend18(0);if(s?.kind==='grab'){Xo.rotation.x=Xo.rotation.z=0}
   spanFilm18=field18=null;deadline18=0;prompt.style.background='';
   for(const b of facades116){const k=Vo.indexOf(b);if(k>=0)Vo.splice(k,1)}
   facades116.length=0;
@@ -10916,6 +11404,7 @@ const arc=(()=>{
   if(t>=(f.change?1.58:12.35)){nightFilm19=null;next(true)}
  }
  function intro(t){
+  if(op24?.show){panelTick24(t);return}
   if(nightFilm19){playNight19(t);return}
   if(spanFilm18){playSpan18(t);return}
   if(trip&&callback===trip.done){travel(t);return}
@@ -11203,7 +11692,7 @@ const arc=(()=>{
   if(s?.side){Go('FINISH THE EVACUATION FIRST');return false}
   if(s?.visit){Go('LEAVE CRYON’S HOUSE FIRST');return false}
   if(callback||!s||end112){Go('FINISH THE SCENE FIRST');return false}
-  suspended114={field18,warmth116,heatTick116,stage,phase,age,delay,lock,aim,shot,used,anchor,seq,armed,warning,invuln,crash,order111,lift111,cable111,ruins112,wreck112,pattern112,turn112,rest112,wave93,warn93,hit93,grace114,air114,health,boss,job,foes:foes.slice(),position:le.clone(),ct,Zt,Ut,Ht,Bo,mt,Si};
+  suspended114={op24,field18,warmth116,heatTick116,stage,phase,age,delay,lock,aim,shot,used,anchor,seq,armed,warning,invuln,crash,order111,lift111,cable111,ruins112,wreck112,pattern112,turn112,rest112,wave93,warn93,hit93,grace114,air114,health,boss,job,foes:foes.slice(),position:le.clone(),ct,Zt,Ut,Ht,Bo,mt,Si};
   save.paused114={stage,hurt:!!save.hurt113};saveRecord();return true
  }
  function resume114(){
@@ -11215,7 +11704,7 @@ const arc=(()=>{
   save.hurt113=saved.hurt;saveRecord();
   if(!q||q.stage!==stage)return;
   next(true);clear();
-  ({field18,warmth116,heatTick116,phase,age,delay,lock,aim,shot,used,anchor,seq,armed,warning,invuln,crash,order111,lift111,cable111,ruins112,wreck112,pattern112,turn112,rest112,wave93,warn93,hit93,grace114,air114,health,boss,job}=q);
+  ({op24,field18,warmth116,heatTick116,phase,age,delay,lock,aim,shot,used,anchor,seq,armed,warning,invuln,crash,order111,lift111,cable111,ruins112,wreck112,pattern112,turn112,rest112,wave93,warn93,hit93,grace114,air114,health,boss,job}=q);
   foes.push(...q.foes);targets.push(...q.foes);
   le.copy(q.position);last93=le.clone();nl(q.ct);Ls=false;
   Zt=q.Zt;Ut=q.Ut;Ht=q.Ht;Bo=q.Bo;Xo.rotation.y=Bo;mt=q.mt;Si=q.Si;inv=1.4;Rp();Go('STORY RESUMED')
@@ -11280,7 +11769,7 @@ const arc=(()=>{
   const keep18=s?.field&&list[i]?.field&&s.loc===list[i].loc&&i===stage+1&&!retry&&s.field!=='A'&&!ct?le.clone():null;
   const previousRoom=indoor()?s.loc:null;
   const stay120=s?.loc==='icehome'&&list[i]?.loc==='icehome'&&i===stage+1?le.clone():null;
-  trip=null;clearScene();s=visiting?.side?visiting:visiting?{...list[i],visit:true,goal:'Explore • Inspect the front door to leave',points:[[0,6]],script:'Cryon|Make yourself at home. I’ve saved you the good seat.'}:list[i];order111=s.rescue?s.points.map((_,n)=>n):[];stage=i;grace114=air114=wave93=0;warn93=hit93=false;
+  trip=null;clearScene();s=visiting?.side?visiting:visiting?{...list[i],visit:true,goal:'Explore • Inspect the front door to leave',points:[[0,6]],script:'Cryon|Make yourself at home. I’ve saved you the good seat.'}:list[i];op24=init24(i)||(!s.visit&&defenses24[i]?{type:'defend',load:0}:null);order111=s.rescue?s.points.map((_,n)=>n):[];stage=i;grace114=air114=wave93=0;warn93=hit93=false;
   if(!s.visit){
    if(i===first[s.m])save.hurt113=false;
    remember119(i);saveRecord()
@@ -11442,6 +11931,7 @@ const arc=(()=>{
  }
  function use(){
   if(callback||!s||!armed)return;
+  if(op24){operate24();return}
   if(s.change19||s.bed19){startNight19();return}
   if(s.kind==='grab'){grab18();return}
   if(s.field){field18.pressed=true;return}
@@ -11490,7 +11980,7 @@ const arc=(()=>{
  prompt.addEventListener('pointerdown',e=>{if(deadline18&&s?.kind==='grab'){e.preventDefault();grab18()}});
  prompt.onclick=use;
  window.addEventListener('keydown',e=>{
-  if(!s||Mi)return;
+  if(!s||Mi||op24?.show)return;
   if(callback){
    e.stopImmediatePropagation();if(!e.repeat&&['Enter','Space','Escape'].includes(e.code)){e.preventDefault();next(e.code==='Escape')}
   }else if(e.code==='KeyE'&&armed){e.stopImmediatePropagation();if(!e.repeat)use()}
@@ -11926,6 +12416,10 @@ const arc=(()=>{
     if(u>0&&v>0){if(u<v)le.x+=Math.sign(dx||1)*u;else le.z+=Math.sign(dz||1)*v}
    }
   }
+  if(op24&&op24.type!=='defend'){
+   if(s.kind==='route')air24(t);else task24(t);
+   return
+  }
   if(s.seconds){job.timer=Math.ceil(s.seconds-age);if(job.timer<=0){retry('Time ran out');return}}
   if(s.kind==='grab'){tickGrab18(t);return}
   if(s.field){
@@ -12133,6 +12627,7 @@ const arc=(()=>{
   if(s.change19||s.bed19){button=s.change19?'CHANGE':'SLEEP';range=1.75;task=s.goal}
   if(k==='fly'){range=12;button='LAND';task+='  /  descend to marker'}
   if(k==='fight'){
+   if(op24&&defense24(t))return;
    let f=alive().sort((a,b)=>a.root.position.distanceTo(le)-b.root.position.distanceTo(le));
    for(let enemy of f){
     let q=enemy.root.position;
@@ -12158,7 +12653,8 @@ const arc=(()=>{
    }
    if(s.waves)task+=' • Wave '+(used+1)+'/'+s.waves
    if(f.length)mark=f[0].root.position.clone();
-   task+='  •  '+f.length+' left'
+   task+='  •  '+f.length+' left';
+   if(op24)task=defenses24[stage]+' '+Math.round(100*(1-op24.load))+'% • '+(op24.load>.45?'Repair in blue ring • ':'')+f.length+' left'
   }
   if(k==='chase'){
    mark=van23(used);job.timer=Math.ceil(70-age);
@@ -13316,7 +13812,8 @@ const arc=(()=>{
     if(!grid23()&&i===source111(phase+Number(cable111)))obj(0,1.98+.065*Math.sin(bn*5),0,.53,.08,.53,yellow,-1)
    }
   }
-  if(drones23()&&!callback){
+  if(op24&&!callback)draw24(place,part,M);
+  else if(drones23()&&!callback){
    let q=drone23();place(q.x,q.z,age,q.y);
    obj(0,0,0,1.55,.86,1.42,dark);obj(0,0,0,1.64,.22,1.56,red,-1);
    for(let i of [-1,1]){
@@ -13341,7 +13838,7 @@ const arc=(()=>{
    place(mark.x,mark.z,0,mark.y);
    for(let j=0;j<28;j++)part(1.15*Math.cos(j*.2244),.09,1.15*Math.sin(j*.2244),.22,.08,.22,0xffda58,-1)
   }
-  if(s.m!==62&&!s.field&&s.kind!=='route'&&mark&&!callback&&mark.distanceTo(le)<66&&s.kind!=='fight'&&(!boss||invuln)){
+  if(!op24&&s.m!==62&&!s.field&&s.kind!=='route'&&mark&&!callback&&mark.distanceTo(le)<66&&s.kind!=='fight'&&(!boss||invuln)){
    place(mark.x,mark.z,0,mark.y);
    if(s.challenge){
     const light=s.challenge==='lock'?((age+phase*.63)%2.4>1.42?0x52ff9a:0xff6621):seq?0xff6600:cyan;
@@ -13450,7 +13947,12 @@ const arc=(()=>{
   scene.background=new Ae(0x121d30);
   return {scene,pose:t=>grip19(arms,t,0,0,0),parts:[{phantom20:king.mesh},{phantom20:arms.mesh}]}
  }
- return {galleryPhantom20,get night22(){return s?.m===62},get spanClosed18(){return gap18>0||s?.loc==="span18"},get grabbing18(){return !!deadline18},get seam121(){if(drones23()&&ct&&mark&&!callback&&le.distanceTo(mark)<25)return mark;
+ return {galleryPhantom20,get night22(){return s?.m===62},get spanClosed18(){return gap18>0||s?.loc==="span18"},get grabbing18(){return !!deadline18},get seam121(){
+ if(op24&&mark&&!callback){
+  if(op24.type==='thaw'&&!op24.wait&&le.distanceTo(mark)<10)return mark.clone().add(V(0,1,0));
+  if(op24.type==='intercept'&&phase%2===0&&ct&&le.distanceTo(mark)<35)return mark
+ }
+ if(drones23()&&ct&&mark&&!callback&&le.distanceTo(mark)<25)return mark;
  return (s?.spire||s?.field==='X'||s?.challenge==='cut')&&mark&&!callback&&le.distanceTo(mark)<11?mark.clone().add(V(0,1.47,0)):null},suspend114,resume114,get paused114(){return !!save.paused114},archive118,get counter112(){return !!boss&&rest112>0},trace112,smash112,knock112,count108:titles.length,get protected106(){return !!(s&&boss&&invuln)},get ceil(){return indoor()?base.y+room114()[2]-.48:null},inside114(p){
   if(!indoor())return;
   let [w,d]=room114(),x=p.x-le.x,z=p.z-le.z,k=1;
@@ -13465,6 +13967,7 @@ const arc=(()=>{
  },get brace118(){return s?.gate118&&mark&&le.distanceTo(mark)<2.25?used:0},leads111,stop95,entry,story119,migrate93,briefing(){
   if(!s)return ['',''];
   if(s.m===62)return [s.bed19?'Walk to the bed and select Sleep.':s.change19?'Open the wardrobe by the bedroom window.':'Descend to the Crown Court entrance and land.','Dispatch has taken over the night shift.',s.bed19?'The bed is beside the bedside table.':s.change19?'Your pyjamas are in the wardrobe.':'The radio is quiet.'];
+  if(op24)return [op24.tip||'Keep attackers away from the blue ring. Return to the ring to repair damage.',s.risk||s.script?.split('|')[1]||s.goal,s.lead];
   if(drones23())return ['Fly within 25 m of the jammer. Hold your eye beams and dodge out of the pulse sphere before it fires.','Destroy both jammers to restore the route.'];
   if(grid23())return ['Solve the strip count and plug into the terminal with that many glowing bands.','A wrong connection keeps the cable in your hand.'];
   if(collapse23())return ['Take both workers to the safe point before time runs out.','Red marks falling debris. Move clear when the warning sounds.'];
@@ -13482,7 +13985,9 @@ const arc=(()=>{
   const context=!callback&&lines[1]?lines[0]+' — '+lines[1]:'';
   const tip={route:'Fly through the marked checkpoints in order.',fly:'Follow the marker to your destination.',walk:s.rescue?'Bring each person to the marked safe point.':'Move to each marked spot in sequence.',fight:'Defeat the marked attackers and clear each wave.',wire:'Follow the displayed colour sequence to reconnect the circuit.'}[s.kind];
   return [[s.goal!==job.task?s.goal:'',tip].filter(Boolean).join('  •  '),context]
- }, get vault117(){return s?.loc==="vault117"?base:null},get chamber117(){return s?.loc==="vault117"&&!callback},get invasion116(){return s?.m>=28&&s.m<42},get whiteout116(){if(s?.style==='zero'&&phase===3&&boss?.attack117&&!callback)return .64;return s?.storm116&&!callback?(s.kind==="route"?.51+phase*.047:.73):0},get ashLevel(){return ashLevel()},get cold119(){return save.book119?.cold||0},closed121(x,z){return s?.m>=24&&!indoor()&&s.kind!=='route'&&s.kind!=='fly'&&Math.hypot(x-base.x,z-base.z)<24},launch:()=>startArc(save.book119.last||0),clean,draw,step,intro,get live(){return !!s},get scene(){return !!callback},get locked(){return lock>0},get storm(){return !!s&&s.m>=8&&s.m<14},get covered(){return indoor()},pad(hit){
+ }, get vault117(){return s?.loc==="vault117"?base:null},get chamber117(){return s?.loc==="vault117"&&!callback},get invasion116(){return s?.m>=28&&s.m<42},get whiteout116(){if(s?.style==='zero'&&phase===3&&boss?.attack117&&!callback)return .64;return s?.storm116&&!callback?(s.kind==="route"?.51+phase*.047:.73):0},get ashLevel(){return ashLevel()},get cold119(){return save.book119?.cold||0},closed121(x,z){return s?.m>=24&&!indoor()&&s.kind!=='route'&&s.kind!=='fly'&&Math.hypot(x-base.x,z-base.z)<24},launch:()=>startArc(save.book119.last||0),clean,draw,step,intro,get live(){return !!s},get scene(){return !!callback||!!op24?.show},get locked(){return lock>0},get storm(){return !!s&&s.m>=8&&s.m<14},get covered(){return indoor()},pad(hit){
+  if(op24?.show){for(const k of [0,1,9,12,13,14,15])if(hit(k))return key24(k);return true}
+  if(armed&&op24&&(hit(0)||hit(12))){use();return true}
   if(callback){if(hit(0)||hit(9))next(hit(9));return true}
   if(armed&&(hit(12)||((s?.field||s?.kind==='grab'||s?.kind==='wire'||(s?.kind==='walk'&&!s.live&&!s.rescue))&&hit(0)))){use();return true}return false
  }};
